@@ -3,6 +3,8 @@ import { ArrowRight, BookOpen, CalendarDays, ClipboardList, GraduationCap, Layou
 
 type View = 'dashboard' | 'week'
 
+const appVersion = import.meta.env.VITE_APP_VERSION || 'v0.0.0'
+
 const lessons = [
   { title: 'Lineare Funktionen', subject: 'Mathematik · Klasse 8', status: 'ready' },
   { title: 'Magnetisches Feld', subject: 'Physik · Klasse 11', status: 'experiment' },
@@ -37,7 +39,7 @@ function App() {
             <CalendarDays size={17} /> Wochenansicht
           </button>
         </nav>
-        <div className="topbar-user"><span className="avatar">M</span><span>Mein Bereich</span></div>
+        <div className="topbar-user"><span className="version-badge" title="Build-Version dieser veröffentlichten Anwendung">{appVersion}</span><span className="avatar">M</span><span>Mein Bereich</span></div>
       </header>
 
       {view === 'dashboard' ? (
