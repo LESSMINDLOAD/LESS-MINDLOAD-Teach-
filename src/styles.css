@@ -150,3 +150,9 @@
 .assessment-collapsible[open]>summary::after{content:'−'}
 .assessment-collapsible-content{padding:0 14px 14px}
 .assessment-collapsible-content>.panel{margin:0;border:0;box-shadow:none;padding:0}
+
+
+.assessment-grade-entry{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:76px}
+.assessment-grade-entry input{width:76px;max-width:100%}
+.assessment-grade-entry .edit-button{font-size:10px;padding:4px 7px;white-space:nowrap}
+.assessment-grade-entry .edit-button:disabled{opacity:.4;cursor:not-allowed}
