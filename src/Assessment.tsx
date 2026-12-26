@@ -32,7 +32,6 @@ export default function Assessment({courses,courseLabel}:{courses:Course[];cours
  const setWeight=(id:string,name:'mitarbeit'|'gln'|'kln',value:number)=>setState(s=>({...s,weights:{...s.weights,[key(id)]:{...weights(id),[name]:value}}}))
  const startFeedback=(id:string)=>{const st=state.students.find(s=>s.id===id);if(!st)return;const m=workMean(id),g=mean(id,'GLN'),k=mean(id,'KLN');const lines=[m===null?'':'Mitarbeit: durchschnittlich '+m.toFixed(2)+'.',g===null?'':'GLN: durchschnittlich '+g.toFixed(2)+'.',k===null?'':'KLN: durchschnittlich '+k.toFixed(2)+'.'].filter(Boolean);setFeedback({studentId:id,text:lines.join(' ')+'\n\nStärken und nächste Entwicklungsschritte bitte individuell ergänzen.'})}
  const smileys=[['🤩','Sehr gut',1],['🙂','Gut',2],['😐','Befriedigend',3],['🙁','Ausreichend',4],['😟','Mangelhaft',5]] as const
- const saveObservation=(id:string,rating:number)=>setState(s=>({...s,observations:[...s.observations.filter(o=>!(o.studentId===id&&o.courseId===courseId&&o.date===today())),{id:uid(),studentId:id,courseId,date:today(),rating}]}))
  const [selectedDate,setSelectedDate]=useState(today())
  const addObservationForDate=(id:string,rating:number)=>setState(s=>({...s,observations:[...s.observations.filter(o=>!(o.studentId===id&&o.courseId===courseId&&o.date===selectedDate)),{id:uid(),studentId:id,courseId,date:selectedDate,rating}]}))
  const [showDetails,setShowDetails]=useState(false)
