@@ -10,6 +10,7 @@ type Material={id:string;title:string;kind:string;lessonId:string;fileName:strin
 type Data={courses:Course[];slots:Slot[];daysOff:Off[];units:Unit[];lessons:Lesson[];materials:Material[]}
 type View='dashboard'|'week'|'courses'|'timetable'|'calendar'|'planning'|'materials'
 const blank:Data={courses:[],slots:[],daysOff:[],units:[],lessons:[],materials:[]}
+const appVersion=import.meta.env.VITE_APP_VERSION||'v0.0.0'
 const storageKey='less-mindload-teach-data-v1'
 const uid=()=>Math.random().toString(36).slice(2)+Date.now().toString(36)
 const ds=(d:Date)=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')
@@ -28,7 +29,7 @@ function App(){
  const [material,setMaterial]=useState<Material>({id:'',title:'',kind:'Arbeitsblatt',lessonId:'',fileName:''})
  useEffect(()=>{localStorage.setItem(storageKey,JSON.stringify(data))},[data])
  const go=(v:View)=>{setView(v);setNotice('')}
- const save=<T extends {id:string}>(key:keyof Data,item:T)=>setData(d=>({...d,[key]:[...(d[key] as T[]).filter(x=>x.id!==item.id),item]}))
+ const save=<T extends {id:string}>(key:keyof Data,item:T)=>setData(d=>({...d,[key]:[...(d[key] as unknown as T[]).filter(x=>x.id!==item.id),item]}))
  const del=(key:keyof Data,id:string)=>setData(d=>({...d,[key]:(d[key] as {id:string}[]).filter(x=>x.id!==id)}))
  const cname=(id:string)=>data.courses.find(x=>x.id===id)?.name||'Kurs fehlt'
  const uname=(id:string)=>data.units.find(x=>x.id===id)?.title||'Reihe fehlt'
