@@ -113,3 +113,9 @@
 .spin{animation:assessment-spin 1s linear infinite}
 @keyframes assessment-spin{to{transform:rotate(360deg)}}
 @media(max-width:620px){.assessment-existing-student{align-items:stretch;flex-direction:column}}
+
+/* Editable OCR name preview and course-specific student removal */
+.ocr-name-edit-row{display:grid!important;grid-template-columns:1fr 1fr auto;align-items:center;gap:6px;padding:5px!important}
+.ocr-name-edit-row input{min-width:0;width:100%;padding:7px 8px;border:1px solid #e0e8e1;border-radius:6px;background:#fff;color:#405b49;font:inherit;font-size:11px}
+.assessment-row-actions{display:flex;align-items:center;gap:6px}
+@media(max-width:620px){.ocr-name-edit-row{grid-template-columns:1fr 1fr auto}}
