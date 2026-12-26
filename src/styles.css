@@ -29,3 +29,9 @@
 .day-column>header{min-height:0;box-sizing:border-box;padding:0 0 10px}
 .week-lesson{height:112px;min-height:112px;margin:0;overflow:hidden}
 @media(max-width:620px){.week-grid{grid-template-columns:94px repeat(5,160px);overflow-x:auto;overscroll-behavior-x:contain}}
+
+
+/* Stundenlabels exakt auf die Kartenzeilen ausrichten */
+.week-periods{grid-template-rows:auto;grid-auto-rows:112px;row-gap:10px}
+.week-periods>header{height:auto;min-height:0;padding:0 6px 10px;align-self:start}
+.week-period-label{height:112px;min-height:112px;margin:0}
