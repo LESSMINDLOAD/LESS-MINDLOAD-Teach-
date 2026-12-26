@@ -110,3 +110,13 @@ button { cursor: pointer; }
   .week-toolbar { flex-wrap: wrap; }
   .muted { order: 3; width: 100%; margin: 5px 0 0; }
 }
+
+/* Additional dashboard details */
+.prompt-actions { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.prompt-hint { color: #9aa49e; font-size: 11px; }
+.planning-feedback { margin: 12px 2px 0; color: #397653; font-size: 12px; line-height: 1.5; }
+@media (max-width: 720px) {
+  .prompt-actions { align-items: stretch; flex-direction: column; }
+  .prompt-hint { order: 2; }
+  .prompt-actions .primary-button { align-self: flex-start; }
+}
