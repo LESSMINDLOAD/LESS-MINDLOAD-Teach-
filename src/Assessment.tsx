@@ -7,10 +7,12 @@ type Student={id:string;firstName:string;lastName:string;courseIds:string[]}
 type GradeEntry={id:string;courseId:string;kind:'GLN'|'KLN';number:number;title:string;date:string;semester:1|2;grades:Record<string,number>}
 type Observation={id:string;studentId:string;courseId:string;date:string;rating:number|null;homeworkMissed:boolean}
 type Weights={mitarbeit:number;gln:number;kln:number}
-type SemesterPeriods={firstStart:string;firstEnd:string;secondStart:string;secondEnd:string}\ntype AssessmentData={students:Student[];grades:GradeEntry[];observations:Observation[];slNotes:Record<string,number>;settings:{defaults:Weights;courseWeights:Record<string,Weights>;glnTargets:Record<string,{first:number;second:number}>;periods:SemesterPeriods}}
+type SemesterPeriods={firstStart:string;firstEnd:string;secondStart:string;secondEnd:string}
+type AssessmentData={students:Student[];grades:GradeEntry[];observations:Observation[];slNotes:Record<string,number>;settings:{defaults:Weights;courseWeights:Record<string,Weights>;glnTargets:Record<string,{first:number;second:number}>;periods:SemesterPeriods}}
 const KEY='less-mindload-assessment-private-v1'
 const defaultWeights:Weights={mitarbeit:40,gln:30,kln:30}
-const defaultPeriods:SemesterPeriods={firstStart:'2026-08-01',firstEnd:'2027-01-31',secondStart:'2027-02-01',secondEnd:'2027-07-31'}\nconst empty:AssessmentData={students:[],grades:[],observations:[],slNotes:{},settings:{defaults:defaultWeights,courseWeights:{},glnTargets:{},periods:defaultPeriods}}
+const defaultPeriods:SemesterPeriods={firstStart:'2026-08-01',firstEnd:'2027-01-31',secondStart:'2027-02-01',secondEnd:'2027-07-31'}
+const empty:AssessmentData={students:[],grades:[],observations:[],slNotes:{},settings:{defaults:defaultWeights,courseWeights:{},glnTargets:{},periods:defaultPeriods}}
 const uid=()=>Math.random().toString(36).slice(2)+Date.now().toString(36)
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 const average=(a:number[])=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null
