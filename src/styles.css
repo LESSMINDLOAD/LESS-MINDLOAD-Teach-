@@ -35,3 +35,11 @@
 .week-periods{grid-template-rows:auto;grid-auto-rows:112px;row-gap:10px}
 .week-periods>header{height:auto;min-height:0;padding:0 6px 10px;align-self:start}
 .week-period-label{height:112px;min-height:112px;margin:0}
+
+
+/* Kurse nach Fach gruppieren */
+.subject-course-group{margin-top:18px}
+.subject-course-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-left:3px solid #789c7e;border-radius:7px;background:#f3f7f3}
+.subject-course-heading h3{margin:0;color:#345440;font-size:13px}
+.subject-course-heading span{color:#829087;font-size:10px;font-weight:650}
+.subject-course-group .list-row{padding-left:12px;padding-right:2px}
