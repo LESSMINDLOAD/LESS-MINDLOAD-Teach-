@@ -1,27 +1,28 @@
 import { useState } from 'react'
-import { ArrowRight, BookOpen, CalendarDays, CheckCircle2, ClipboardList, GraduationCap, LayoutDashboard, Menu, Plus, Sparkles, X } from 'lucide-react'
+import { ArrowRight, BookOpen, CalendarDays, ClipboardList, GraduationCap, LayoutDashboard, Menu, Sparkles, X } from 'lucide-react'
 
 type View = 'dashboard' | 'week'
 
 const lessons = [
-  { title: 'Lineare Funktionen', subject: 'Mathematik · Klasse 8', time: '08:00 Uhr', status: 'ready' },
-  { title: 'Magnetisches Feld', subject: 'Physik · Klasse 11', time: '10:00 Uhr', status: 'experiment' },
+  { title: 'Lineare Funktionen', subject: 'Mathematik · Klasse 8', status: 'ready' },
+  { title: 'Magnetisches Feld', subject: 'Physik · Klasse 11', status: 'experiment' },
 ]
 
 function App() {
   const [view, setView] = useState<View>('dashboard')
   const [prompt, setPrompt] = useState('')
+  const [feedback, setFeedback] = useState('')
   const [mobileMenu, setMobileMenu] = useState(false)
 
   const startPlanning = () => {
     if (!prompt.trim()) return
-    setView('week')
+    setFeedback('Dein Planungsvorhaben ist vorbereitet. Die KI-Anbindung folgt im nächsten Entwicklungsschritt.')
   }
 
   return (
     <div className="app-shell">
       <header className="topbar">
-        <a className="brand" href="#" onClick={() => setView('dashboard')} aria-label="LESS MINDLOAD Dashboard">
+        <a className="brand" href="#" onClick={event => { event.preventDefault(); setView('dashboard') }} aria-label="LESS MINDLOAD Dashboard">
           <span className="brand-mark">LM</span>
           <span className="brand-name">LESS MINDLOAD <small>TEACH</small></span>
         </a>
@@ -51,15 +52,16 @@ function App() {
           </section>
 
           <section className="planner-card">
-            <div className="planner-heading"><span className="sparkle"><Sparkles size={19} /></span><div><h2>Was möchtest du heute planen?</h2><p>Deine KI-Unterrichtsplanung unterstützt dich bei deinem nächsten Schritt.</p></div></div>
+            <div className="planner-heading"><span className="sparkle"><Sparkles size={19} /></span><div><h2>Was möchtest du heute planen?</h2></div></div>
             <div className="prompt-box">
-              <textarea value={prompt} onChange={e => setPrompt(e.target.value)} placeholder="Beschreibe dein Vorhaben oder starte eine neue Unterrichtsreihe ..." rows={3} />
-              <button className="primary-button" onClick={startPlanning} disabled={!prompt.trim()}>Planung starten <ArrowRight size={17} /></button>
+              <textarea value={prompt} onChange={event => { setPrompt(event.target.value); setFeedback('') }} placeholder="Beschreibe dein Vorhaben oder starte eine neue Unterrichtsreihe ..." rows={3} />
+              <div className="prompt-actions"><span className="prompt-hint">Dein Vorhaben – der erste Schritt deiner Planung.</span><button className="primary-button" onClick={startPlanning} disabled={!prompt.trim()}>Planung starten <ArrowRight size={17} /></button></div>
             </div>
+            {feedback && <p className="planning-feedback" role="status">{feedback}</p>}
           </section>
 
           <section className="section-block">
-            <div className="section-heading"><div><div className="section-kicker">DEIN ÜBERBLICK</div><h2>Diese Woche</h2></div><button className="text-button" onClick={() => setView('week')}>Zur Wochenansicht <ArrowRight size={16} /></button></div>
+            <div className="section-heading"><div><h2>Diese Woche</h2></div><button className="text-button" onClick={() => setView('week')}>Zur Wochenansicht <ArrowRight size={16} /></button></div>
             <div className="stats-grid">
               <article className="stat-card"><div className="stat-icon green"><GraduationCap size={21} /></div><div className="stat-number">8</div><div className="stat-label">Geplante Stunden</div></article>
               <article className="stat-card"><div className="stat-icon amber"><ClipboardList size={21} /></div><div className="stat-number">3</div><div className="stat-label">Vorbereitungen offen</div></article>
@@ -67,10 +69,9 @@ function App() {
           </section>
 
           <section className="section-block upcoming">
-            <div className="section-heading"><div><div className="section-kicker">DEIN STUNDENPLAN</div><h2>Anstehende Stunden</h2></div><button className="icon-button" aria-label="Wochenansicht öffnen" onClick={() => setView('week')}><ArrowRight size={19} /></button></div>
+            <div className="section-heading"><div><h2>Anstehende Stunden</h2></div><button className="icon-button" aria-label="Wochenansicht öffnen" onClick={() => setView('week')}><ArrowRight size={19} /></button></div>
             <div className="lesson-list">
               {lessons.map(lesson => <article className="lesson-card" key={lesson.title}>
-                <div className="lesson-date"><CalendarDays size={18} /><span>{lesson.time}</span></div>
                 <div className="lesson-main"><h3>{lesson.title}</h3><p>{lesson.subject}</p></div>
                 <span className={lesson.status === 'ready' ? 'status-pill ready' : 'status-pill experiment'}><span />{lesson.status === 'ready' ? 'Material bereit' : 'Experiment vorbereiten'}</span>
                 <ArrowRight className="lesson-arrow" size={18} />
