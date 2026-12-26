@@ -30,7 +30,36 @@ export default function Assessment({courses,courseLabel}:{courses:Course[];cours
  const weights=(id:string)=>state.weights[key(id)]||{mitarbeit:40,gln:30,kln:30}
  const calc=(id:string)=>{const w=weights(id),parts=[{v:workMean(id),w:w.mitarbeit},{v:mean(id,'GLN'),w:w.gln},{v:mean(id,'KLN'),w:w.kln}].filter(p=>p.v!==null&&p.w>0);const total=parts.reduce((a,p)=>a+p.w,0);return total?parts.reduce((a,p)=>a+(p.v as number)*p.w,0)/total:null}
  const addStudent=()=>{if(!firstName.trim()||!lastName.trim()||!courseId)return;setState(s=>({...s,students:[...s.students,{id:uid(),firstName:firstName.trim(),lastName:lastName.trim(),courseIds:[courseId]}]}));setFirstName('');setLastName('')}
- const parseOcrNames=(text:string)=>{const found:{firstName:string;lastName:string}[]=[];for(const raw of text.split(/\\r?\\n/)){let line=raw.replace(/^\\s*(?:\\d+[.)]?|[-•])\\s*/,'').replace(/\\s{2,}/g,' ').trim();if(!line||line.length>90||/^(name|schüler|schueler|klasse|liste|nr\\.?|gesamt)/i.test(line))continue;line=line.replace(/\\s+(?:m|w|d|geb\\.?|datum|bemerkung).*$/i,'').trim();let firstName='',lastName='';if(line.includes(',')){const parts=line.split(',').map(x=>x.trim()).filter(Boolean);if(parts.length>=2){lastName=parts[0];firstName=parts[1].split(/\\s+/)[0]}}else{const parts=line.split(/\\s+/).filter(Boolean);if(parts.length===2){firstName=parts[0];lastName=parts[1]}else if(parts.length===3&&/^(von|van|de|del|zu|zur)$/i.test(parts[1])){firstName=parts[0];lastName=parts.slice(1).join(' ')}else if(parts.length===3){firstName=parts[0];lastName=parts.slice(1).join(' ')}}if(firstName&&lastName&&/[A-Za-zÄÖÜäöüß]/.test(firstName)&&/[A-Za-zÄÖÜäöüß]/.test(lastName))found.push({firstName,lastName})}return found.filter((x,i,a)=>a.findIndex(y=>y.firstName.toLowerCase()===x.firstName.toLowerCase()&&y.lastName.toLowerCase()===x.lastName.toLowerCase())===i)}
+ const parseOcrNames=(text:string)=>{
+  const lines=text.split(/\r?\n/).map(x=>x.trim()).filter(Boolean)
+  const header=lines.slice(0,4).join(' ').toLowerCase()
+  const surnameFirst=/nachname\s+vorname/.test(header)
+  const found:{firstName:string;lastName:string}[]=[]
+  for(const raw of lines){
+   let line=raw.replace(/^\s*(?:\d+[.)]?|[-•])\s*/,'').replace(/\s{2,}/g,' ').trim()
+   if(!line||line.length>90||/^(name|schüler|schueler|klasse|liste|nr\.?|gesamt)/i.test(line))continue
+   line=line.replace(/\s+(?:m|w|d|geb\.?|datum|bemerkung).*$/i,'').trim()
+   let firstName='',lastName=''
+   if(line.includes(',')){
+    const parts=line.split(',').map(x=>x.trim()).filter(Boolean)
+    if(parts.length>=2){lastName=parts[0];firstName=parts[1].split(/\s+/)[0]}
+   }else{
+    const parts=line.split(/\s+/).filter(Boolean)
+    if(parts.length===2){
+     if(surnameFirst){lastName=parts[0];firstName=parts[1]}
+     else{firstName=parts[0];lastName=parts[1]}
+    }else if(parts.length>=3&&/^(von|van|de|del|zu|zur)$/i.test(parts[1])){
+     if(surnameFirst){lastName=parts.slice(0,2).join(' ');firstName=parts.slice(2).join(' ')}
+     else{firstName=parts[0];lastName=parts.slice(1).join(' ')}
+    }else if(parts.length===3){
+     if(surnameFirst){lastName=parts[0];firstName=parts.slice(1).join(' ')}
+     else{firstName=parts[0];lastName=parts.slice(1).join(' ')}
+    }
+   }
+   if(firstName&&lastName&&/[A-Za-zÄÖÜäöüß]/.test(firstName)&&/[A-Za-zÄÖÜäöüß]/.test(lastName))found.push({firstName,lastName})
+  }
+  return found.filter((x,i,a)=>a.findIndex(y=>y.firstName.toLowerCase()===x.firstName.toLowerCase()&&y.lastName.toLowerCase()===x.lastName.toLowerCase())===i)
+ }
  const runOcr=async(file:File)=>{setOcrBusy(true);setOcrProgress(0);setOcrError('');setOcrText('');setOcrNames([]);let worker:Awaited<ReturnType<typeof createWorker>>|undefined;try{worker=await createWorker('deu',1,{logger:m=>{if(m.status==='recognizing text')setOcrProgress(Math.round(m.progress*100))}});const result=await worker.recognize(file);setOcrText(result.data.text);setOcrNames(parseOcrNames(result.data.text));}catch(e){setOcrError(e instanceof Error?e.message:'Texterkennung fehlgeschlagen.');}finally{if(worker)await worker.terminate();setOcrBusy(false)}}
  const importOcrNames=()=>{if(!courseId||!ocrNames.length)return;setState(s=>{const next=[...s.students];for(const n of ocrNames){const existing=next.find(st=>st.firstName.toLowerCase()===n.firstName.toLowerCase()&&st.lastName.toLowerCase()===n.lastName.toLowerCase());if(existing){if(!existing.courseIds.includes(courseId)){const index=next.findIndex(st=>st.id===existing.id);next[index]={...existing,courseIds:[...existing.courseIds,courseId]}}}else next.push({id:uid(),firstName:n.firstName,lastName:n.lastName,courseIds:[courseId]})}return {...s,students:next}});setOcrNames([]);setOcrText('')}
  const addGrade=()=>{if(!grade.studentId||!grade.title.trim()||!courseId)return;setState(s=>({...s,grades:[...s.grades,{id:uid(),studentId:grade.studentId,courseId,kind:grade.kind,title:grade.title,date:grade.date,grade:grade.value}]}));setGrade(g=>({...g,title:''}))}
