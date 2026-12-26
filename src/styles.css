@@ -96,3 +96,20 @@
 .assessment-weight-row>strong{padding-bottom:11px;color:#405b49;font-size:11px}
 .assessment-feedback{min-height:150px;line-height:1.6}
 @media(max-width:620px){.assessment-observation-row{align-items:flex-start;flex-direction:column}.assessment-observation-row>div{width:100%;justify-content:space-between}.smiley-choice{flex:1}.assessment-weight-row{grid-template-columns:1fr 1fr}.assessment-weight-row>strong{grid-column:1/-1}.assessment-private-banner{padding:16px 13px}}
+
+
+.ocr-upload{display:inline-flex;align-items:center;gap:9px;margin:12px 0;padding:11px 15px;border:1px dashed #9bb5a0;border-radius:9px;background:#f7faf7;color:#46634d;font-size:11px;font-weight:650;cursor:pointer}
+.ocr-upload input{display:none}
+.ocr-progress{display:flex;align-items:center;gap:8px;margin:10px 0;color:#526b58;font-size:11px}
+.ocr-progress>div{height:5px;flex:1;overflow:hidden;border-radius:8px;background:#e8eee9}
+.ocr-progress>div span{display:block;height:100%;background:#72947a;transition:width .2s}
+.ocr-error{color:#a63d37;font-size:11px}
+.ocr-review{margin-top:14px;padding:14px;border:1px solid #e3ebe4;border-radius:10px;background:#fafcfa}
+.ocr-name-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:5px;margin:12px 0}
+.ocr-name-list>div{display:flex;align-items:center;justify-content:space-between;padding:6px 9px;border:1px solid #e8eee9;border-radius:7px;background:white;color:#405b49;font-size:11px}
+.assessment-divider{height:1px;margin:18px 0;background:#edf1ed}
+.assessment-existing-student{display:flex;align-items:flex-end;gap:12px;margin-top:12px}
+.assessment-existing-student .field{flex:1}
+.spin{animation:assessment-spin 1s linear infinite}
+@keyframes assessment-spin{to{transform:rotate(360deg)}}
+@media(max-width:620px){.assessment-existing-student{align-items:stretch;flex-direction:column}}
