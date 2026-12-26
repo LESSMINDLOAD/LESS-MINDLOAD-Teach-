@@ -43,7 +43,7 @@ function App(){
  const title:Record<View,string>={dashboard:'Dein Unterrichts-Cockpit',week:'Wochenansicht',courses:'Kurse & Klassen',timetable:'Stundenplan',calendar:'Schulkalender',planning:'Unterrichtsplanung',materials:'Materialverwaltung'}
  const status=(s:string)=><span className={'status '+s}>{labels[s]||s}</span>
  const saveCourse=()=>{if(!course.name.trim()||!course.subject.trim())return;save('courses',{...course,id:course.id||uid()});setCourse({id:'',name:'',subject:'',grade:'',year:'2026/27',students:0,room:''});setNotice('Kurs gespeichert.')}
- const saveSlot=()=>{if(!slot.courseId)return;setData(d=>({...d,slots:[...d.slots.filter(x=>x.id!==slot.id&&!(x.day===slot.day&&x.period===slot.period)),{...slot,id:slot.id||uid()}]}));setSlot({id:'',day:0,period:1,courseId:'',start:'07:45',end:'08:30'});setNotice('Stundenplaneintrag gespeichert.')}
+
  const saveOff=()=>{if(!off.date||!off.title.trim())return;save('daysOff',{...off,id:off.id||uid()});setOff({id:'',date:'',title:'',kind:'Ferien'});setNotice('Kalendereintrag gespeichert.')}
  const saveUnit=()=>{if(!unit.title.trim()||!unit.courseId)return;save('units',{...unit,id:unit.id||uid()});setUnit({id:'',title:'',courseId:'',start:'',end:'',goals:''});setNotice('Unterrichtsreihe gespeichert.')}
  const saveLesson=()=>{if(!lesson.title.trim()||!lesson.unitId)return;save('lessons',{...lesson,id:lesson.id||uid()});setLesson({id:'',title:'',unitId:'',date:'',type:'Übungsstunde',status:'planned',notes:''});setNotice('Unterrichtsstunde gespeichert.')}
