@@ -29,8 +29,10 @@ export default function Assessment({courses,courseLabel}:{courses:Course[];cours
  const [feedback,setFeedback]=useState<{studentId:string;text:string}|null>(null)
  useEffect(()=>{localStorage.setItem(KEY,JSON.stringify(state))},[state])
  const students=state.students.filter(s=>s.courseIds.includes(courseId))
- const obs=(id:string)=>state.observations.filter(o=>o.studentId===id&&o.courseId===courseId)
- const entries=(id:string,kind:'GLN'|'KLN')=>state.grades.filter(g=>g.courseId===courseId&&g.kind===kind&&g.grades[id]!==undefined)
+ const inSemester=(date:string,h:1|2)=>{const p=state.settings.periods;return h===1?date>=p.firstStart&&date<=p.firstEnd:date>=p.secondStart&&date<=p.secondEnd}
+  const semesterForDate=(date:string):1|2|null=>inSemester(date,1)?1:inSemester(date,2)?2:null
+  const obs=(id:string)=>state.observations.filter(o=>o.studentId===id&&o.courseId===courseId&&inSemester(o.date,semester))
+ const entries=(id:string,kind:'GLN'|'KLN')=>state.grades.filter(g=>g.courseId===courseId&&g.kind===kind&&inSemester(g.date,semester)&&g.grades[id]!==undefined)
  const mean=(id:string,kind:'GLN'|'KLN')=>average(entries(id,kind).map(g=>g.grades[id]))
  const workMean=(id:string)=>average(obs(id).filter(o=>o.rating!==null).map(o=>o.rating as number))
  const weights=()=>state.settings.courseWeights[courseId]||state.settings.defaults
