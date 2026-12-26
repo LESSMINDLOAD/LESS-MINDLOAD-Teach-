@@ -61,7 +61,7 @@ function App(){
 
  const saveOff=()=>{if(!off.date||!off.title.trim())return;save('daysOff',{...off,id:off.id||uid()});setOff({id:'',date:'',title:'',kind:'Ferien'});setNotice('Kalendereintrag gespeichert.')}
  const saveUnit=()=>{if(!unit.title.trim()||!unit.courseId)return;save('units',{...unit,id:unit.id||uid()});setUnit({id:'',title:'',courseId:'',start:'',end:'',goals:''});setNotice('Unterrichtsreihe gespeichert.')}
- const saveLesson=()=>{if(!lesson.title.trim()||!lesson.unitId)return;save('lessons',{...lesson,id:lesson.id||uid()});setNotice('Unterrichtsstunde gespeichert.');setLesson({id:'',title:'',unitId:lesson.unitId,date:'',type:'Übungsstunde',status:'planned',goals:'',flow:'',notes:''})}
+ const saveLesson=()=>{if(!lesson.title.trim()||!lesson.unitId)return;const saved={...lesson,id:lesson.id||uid()};save('lessons',saved);setLesson(saved);setNotice('Unterrichtsstunde gespeichert.')}
  const startNewLesson=(unitId:string,date='')=>setLesson({id:'',title:'',unitId,date,type:'Übungsstunde',status:'planned',goals:'',flow:'',notes:''})
  const addMaterialForLesson=(lessonId:string)=>{setMaterial({id:'',title:'',kind:'Arbeitsblatt',lessonId,fileName:''});go('materials')}
  const uploadMaterialFile=async(file:File)=>{const key=uid();await storeFile(key,file);setMaterial(m=>({...m,fileName:file.name,fileKey:key,fileSize:file.size,title:m.title||file.name.replace(/\\.[^.]+$/,'')}))}
