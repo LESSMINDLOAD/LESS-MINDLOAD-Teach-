@@ -9,6 +9,7 @@ type Lesson={id:string;title:string;unitId:string;date:string;period?:number;dur
 type Material={id:string;title:string;kind:string;lessonId:string;fileName:string;fileKey?:string;fileSize?:number}
 type TimetableSettings={startTime:string;lessonDuration:number;shortBreak:number;break1After:number;break1Duration:number;break2After:number;break2Duration:number;lessonsPerDay:number}
 type Data={courses:Course[];slots:Slot[];daysOff:Off[];units:Unit[];lessons:Lesson[];materials:Material[];timetableSettings:TimetableSettings}
+// UI refresh: course detail contains the annual overview only; unit list remains in planning.
 type View='dashboard'|'week'|'courses'|'courseDetail'|'unitDetail'|'timetable'|'calendar'|'planning'|'materials'
 const defaultTimetableSettings:TimetableSettings={startTime:'07:45',lessonDuration:45,shortBreak:5,break1After:2,break1Duration:20,break2After:4,break2Duration:15,lessonsPerDay:8}
 const blank:Data={courses:[],slots:[],daysOff:[],units:[],lessons:[],materials:[],timetableSettings:defaultTimetableSettings}
