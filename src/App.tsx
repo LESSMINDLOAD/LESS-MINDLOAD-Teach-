@@ -10,14 +10,17 @@ type Material={id:string;title:string;kind:string;lessonId:string;fileName:strin
 type TimetableSettings={startTime:string;lessonDuration:number;shortBreak:number;break1After:number;break1Duration:number;break2After:number;break2Duration:number;lessonsPerDay:number}
 type Data={courses:Course[];slots:Slot[];daysOff:Off[];units:Unit[];lessons:Lesson[];materials:Material[];timetableSettings:TimetableSettings}
 type View='dashboard'|'week'|'courses'|'timetable'|'calendar'|'planning'|'materials'
-const defaultTimetableSettings:TimetableSettings={startTime:'07:45',lessonDuration:45,shortBreak:5,break1After:2,break1Duration:20,break2After:4,break2Duration:15,lessonsPerDay:8}\nconst blank:Data={courses:[],slots:[],daysOff:[],units:[],lessons:[],materials:[],timetableSettings:defaultTimetableSettings}
+const defaultTimetableSettings:TimetableSettings={startTime:'07:45',lessonDuration:45,shortBreak:5,break1After:2,break1Duration:20,break2After:4,break2Duration:15,lessonsPerDay:8}
+const blank:Data={courses:[],slots:[],daysOff:[],units:[],lessons:[],materials:[],timetableSettings:defaultTimetableSettings}
 const appVersion=import.meta.env.VITE_APP_VERSION||'v0.0.0'
 const storageKey='less-mindload-teach-data-v1'
 const uid=()=>Math.random().toString(36).slice(2)+Date.now().toString(36)
 const ds=(d:Date)=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')
 const fmt=(s:string)=>s?new Date(s+'T12:00:00').toLocaleDateString('de-DE'):'—'
 const days=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag']
-const toMinutes=(time:string)=>{const [h,m]=time.split(':').map(Number);return h*60+m}\nconst toTime=(minutes:number)=>`${String(Math.floor(minutes/60)%24).padStart(2,'0')}:${String(minutes%60).padStart(2,'0')}`}\nconst makePeriods=(s:TimetableSettings)=>{let cursor=toMinutes(s.startTime);return Array.from({length:s.lessonsPerDay},(_,i)=>{const start=cursor;const end=start+s.lessonDuration;cursor=end+(i+1===s.break1After?s.break1Duration:i+1===s.break2After?s.break2Duration:s.shortBreak);return [toTime(start),toTime(end)] as [string,string]})}
+const toMinutes=(time:string)=>{const [h,m]=time.split(':').map(Number);return h*60+m}
+const toTime=(minutes:number)=>`${String(Math.floor(minutes/60)%24).padStart(2,'0')}:${String(minutes%60).padStart(2,'0')}`
+const makePeriods=(s:TimetableSettings)=>{let cursor=toMinutes(s.startTime);return Array.from({length:s.lessonsPerDay},(_,i)=>{const start=cursor;const end=start+s.lessonDuration;cursor=end+(i+1===s.break1After?s.break1Duration:i+1===s.break2After?s.break2Duration:s.shortBreak);return [toTime(start),toTime(end)] as [string,string]})}
 const labels:Record<string,string>={planned:'Geplant',preparing:'In Vorbereitung',ready:'Material bereit',experiment:'Experiment vorbereiten',missing:'Material fehlt'}
 const load=():Data=>{try{return {...blank,...JSON.parse(localStorage.getItem(storageKey)||'{}')}}catch{return blank}}
 function App(){
@@ -33,7 +36,9 @@ function App(){
  const del=(key:keyof Data,id:string)=>setData(d=>({...d,[key]:(d[key] as {id:string}[]).filter(x=>x.id!==id)}))
  const cname=(id:string)=>{const c=data.courses.find(x=>x.id===id);return c?c.name+' · '+c.subject:'Kurs fehlt'}
  const courseColor=(id:string)=>{const name=data.courses.find(x=>x.id===id)?.name||id;const palette=[['#e3effb','#47749d','#c4dcf2'],['#eee7fa','#765a9b','#d9c9f0'],['#e5f1e5','#4f7d55','#cce3cd'],['#faeee0','#9b7041','#f0d7b6'],['#f9e7e9','#a45f6c','#efcbd1'],['#e5f0ef','#477d78','#c5e0dc'],['#f2eddf','#86743f','#e5dbb6']];let h=0;for(let i=0;i<name.length;i++)h=(h*31+name.charCodeAt(i))>>>0;return palette[h%palette.length]}
- const periods=useMemo(()=>makePeriods(data.timetableSettings),[data.timetableSettings])\n const updateTimetableSettings=(patch:Partial<TimetableSettings>)=>setData(d=>{const settings={...d.timetableSettings,...patch};const generated=makePeriods(settings);return {...d,timetableSettings:settings,slots:d.slots.map(slot=>({...slot,start:generated[slot.period-1]?.[0]||slot.start,end:generated[slot.period-1]?.[1]||slot.end})).filter(slot=>slot.period<=settings.lessonsPerDay)}})\n const assignSlot=(day:number,period:number)=>{if(!selectedCourseId)return;const existing=data.slots.find(x=>x.day===day&&x.period===period);if(existing?.courseId===selectedCourseId){setData(d=>({...d,slots:d.slots.filter(x=>x.id!==existing.id)}));return}const p=periods[period-1];if(!p)return;setData(d=>({...d,slots:[...d.slots.filter(x=>!(x.day===day&&x.period===period)),{id:uid(),day,period,courseId:selectedCourseId,start:p[0],end:p[1]}]}))}
+ const periods=useMemo(()=>makePeriods(data.timetableSettings),[data.timetableSettings])
+ const updateTimetableSettings=(patch:Partial<TimetableSettings>)=>setData(d=>{const settings={...d.timetableSettings,...patch};const generated=makePeriods(settings);return {...d,timetableSettings:settings,slots:d.slots.map(slot=>({...slot,start:generated[slot.period-1]?.[0]||slot.start,end:generated[slot.period-1]?.[1]||slot.end})).filter(slot=>slot.period<=settings.lessonsPerDay)}})
+ const assignSlot=(day:number,period:number)=>{if(!selectedCourseId)return;const existing=data.slots.find(x=>x.day===day&&x.period===period);if(existing?.courseId===selectedCourseId){setData(d=>({...d,slots:d.slots.filter(x=>x.id!==existing.id)}));return}const p=periods[period-1];if(!p)return;setData(d=>({...d,slots:[...d.slots.filter(x=>!(x.day===day&&x.period===period)),{id:uid(),day,period,courseId:selectedCourseId,start:p[0],end:p[1]}]}))}
  const uname=(id:string)=>data.units.find(x=>x.id===id)?.title||'Reihe fehlt'
  const ltitle=(id:string)=>data.lessons.find(x=>x.id===id)?.title||'Nicht zugeordnet'
  const field=(label:string,node:React.ReactNode)=><label className="field"><span>{label}</span>{node}</label>
