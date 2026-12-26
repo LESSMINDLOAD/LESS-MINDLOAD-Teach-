@@ -22,7 +22,6 @@ const load=():Data=>{try{return {...blank,...JSON.parse(localStorage.getItem(sto
 function App(){
  const [data,setData]=useState<Data>(load),[view,setView]=useState<View>('dashboard'),[notice,setNotice]=useState(''),[selectedCourseId,setSelectedCourseId]=useState('')
  const [course,setCourse]=useState<Course>({id:'',name:'',subject:'',grade:'',year:'2026/27',students:0,room:''})
- const [slot,setSlot]=useState<Slot>({id:'',day:0,period:1,courseId:'',start:'07:45',end:'08:30'})
  const [off,setOff]=useState<Off>({id:'',date:'',title:'',kind:'Ferien'})
  const [unit,setUnit]=useState<Unit>({id:'',title:'',courseId:'',start:'',end:'',goals:''})
  const [lesson,setLesson]=useState<Lesson>({id:'',title:'',unitId:'',date:'',type:'Übungsstunde',status:'planned',notes:''})
