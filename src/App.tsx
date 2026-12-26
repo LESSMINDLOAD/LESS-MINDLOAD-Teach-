@@ -1,97 +1,60 @@
-import { useState } from 'react'
-import { ArrowRight, BookOpen, CalendarDays, ClipboardList, GraduationCap, LayoutDashboard, Menu, Sparkles, X } from 'lucide-react'
+import { useEffect, useMemo, useState } from 'react'
+import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, Check, Clock3, FileText, GraduationCap, LayoutDashboard, Plus, Trash2 } from 'lucide-react'
 
-type View = 'dashboard' | 'week'
-
-const appVersion = import.meta.env.VITE_APP_VERSION || 'v0.0.0'
-
-const lessons = [
-  { title: 'Lineare Funktionen', subject: 'Mathematik · Klasse 8', status: 'ready' },
-  { title: 'Magnetisches Feld', subject: 'Physik · Klasse 11', status: 'experiment' },
-]
-
-function App() {
-  const [view, setView] = useState<View>('dashboard')
-  const [prompt, setPrompt] = useState('')
-  const [feedback, setFeedback] = useState('')
-  const [mobileMenu, setMobileMenu] = useState(false)
-
-  const startPlanning = () => {
-    if (!prompt.trim()) return
-    setFeedback('Dein Planungsvorhaben ist vorbereitet. Die KI-Anbindung folgt im nächsten Entwicklungsschritt.')
-  }
-
-  return (
-    <div className="app-shell">
-      <header className="topbar">
-        <a className="brand" href="#" onClick={event => { event.preventDefault(); setView('dashboard') }} aria-label="LESS MINDLOAD Dashboard">
-          <span className="brand-mark">LM</span>
-          <span className="brand-name">LESS MINDLOAD <small>TEACH</small></span>
-        </a>
-        <button className="mobile-menu-button" onClick={() => setMobileMenu(!mobileMenu)} aria-label="Menü öffnen">
-          {mobileMenu ? <X size={21} /> : <Menu size={21} />}
-        </button>
-        <nav className={mobileMenu ? 'main-nav open' : 'main-nav'} aria-label="Hauptnavigation">
-          <button className={view === 'dashboard' ? 'nav-link active' : 'nav-link'} onClick={() => { setView('dashboard'); setMobileMenu(false) }}>
-            <LayoutDashboard size={17} /> Dashboard
-          </button>
-          <button className={view === 'week' ? 'nav-link active' : 'nav-link'} onClick={() => { setView('week'); setMobileMenu(false) }}>
-            <CalendarDays size={17} /> Wochenansicht
-          </button>
-        </nav>
-        <div className="topbar-user"><span className="version-badge" title="Build-Version dieser veröffentlichten Anwendung">{appVersion}</span><span className="avatar">M</span><span>Mein Bereich</span></div>
-      </header>
-
-      {view === 'dashboard' ? (
-        <main className="dashboard">
-          <section className="hero">
-            <div className="hero-copy">
-              <div className="eyebrow">DEIN UNTERRICHTS-COCKPIT</div>
-              <h1>Guten Morgen.</h1>
-              <p>Dein Unterricht. Deine Planung. Alles an einem Ort.</p>
-            </div>
-            <div className="hero-decoration" aria-hidden="true"><BookOpen size={94} strokeWidth={0.8} /></div>
-          </section>
-
-          <section className="planner-card">
-            <div className="planner-heading"><span className="sparkle"><Sparkles size={19} /></span><div><h2>Was möchtest du heute planen?</h2></div></div>
-            <div className="prompt-box">
-              <textarea value={prompt} onChange={event => { setPrompt(event.target.value); setFeedback('') }} placeholder="Beschreibe dein Vorhaben oder starte eine neue Unterrichtsreihe ..." rows={3} />
-              <div className="prompt-actions"><span className="prompt-hint">Dein Vorhaben – der erste Schritt deiner Planung.</span><button className="primary-button" onClick={startPlanning} disabled={!prompt.trim()}>Planung starten <ArrowRight size={17} /></button></div>
-            </div>
-            {feedback && <p className="planning-feedback" role="status">{feedback}</p>}
-          </section>
-
-          <section className="section-block">
-            <div className="section-heading"><div><h2>Diese Woche</h2></div><button className="text-button" onClick={() => setView('week')}>Zur Wochenansicht <ArrowRight size={16} /></button></div>
-            <div className="stats-grid">
-              <article className="stat-card"><div className="stat-icon green"><GraduationCap size={21} /></div><div className="stat-number">8</div><div className="stat-label">Geplante Stunden</div></article>
-              <article className="stat-card"><div className="stat-icon amber"><ClipboardList size={21} /></div><div className="stat-number">3</div><div className="stat-label">Vorbereitungen offen</div></article>
-            </div>
-          </section>
-
-          <section className="section-block upcoming">
-            <div className="section-heading"><div><h2>Anstehende Stunden</h2></div><button className="icon-button" aria-label="Wochenansicht öffnen" onClick={() => setView('week')}><ArrowRight size={19} /></button></div>
-            <div className="lesson-list">
-              {lessons.map(lesson => <article className="lesson-card" key={lesson.title}>
-                <div className="lesson-main"><h3>{lesson.title}</h3><p>{lesson.subject}</p></div>
-                <span className={lesson.status === 'ready' ? 'status-pill ready' : 'status-pill experiment'}><span />{lesson.status === 'ready' ? 'Material bereit' : 'Experiment vorbereiten'}</span>
-                <ArrowRight className="lesson-arrow" size={18} />
-              </article>)}
-            </div>
-          </section>
-        </main>
-      ) : (
-        <main className="week-page">
-          <div className="page-intro"><div className="section-kicker">DEINE UNTERRICHTSPLANUNG</div><h1>Wochenansicht</h1><p>Deine nächsten fünf Unterrichtstage auf einen Blick.</p></div>
-          <div className="week-toolbar"><button className="outline-button"><CalendarDays size={17} /> Heute</button><span className="muted">Nächste 5 Unterrichtstage</span><button className="outline-button" onClick={() => setView('dashboard')}>Zurück zum Dashboard</button></div>
-          <div className="week-empty"><div className="empty-icon"><CalendarDays size={28} /></div><h2>Deine Woche nimmt Gestalt an.</h2><p>Sobald du Kurse, Stundenplan und unterrichtsfreie Tage hinterlegt hast, erscheinen hier deine nächsten fünf Unterrichtstage.</p><button className="primary-button" onClick={() => setView('dashboard')}>Zum Dashboard <ArrowRight size={17} /></button></div>
-        </main>
-      )}
-
-      <footer className="footer"><span>LESS MINDLOAD · TEACH</span><span>Weniger Verwaltungsaufwand. Mehr Zeit für Unterricht.</span></footer>
-    </div>
-  )
+type Course={id:string;name:string;subject:string;grade:string;year:string;students:number;room:string}
+type Slot={id:string;day:number;period:number;courseId:string;start:string;end:string}
+type Off={id:string;date:string;title:string;kind:string}
+type Unit={id:string;title:string;courseId:string;start:string;end:string;goals:string}
+type Lesson={id:string;title:string;unitId:string;date:string;type:string;status:string;notes:string}
+type Material={id:string;title:string;kind:string;lessonId:string;fileName:string}
+type Data={courses:Course[];slots:Slot[];daysOff:Off[];units:Unit[];lessons:Lesson[];materials:Material[]}
+type View='dashboard'|'week'|'courses'|'timetable'|'calendar'|'planning'|'materials'
+const blank:Data={courses:[],slots:[],daysOff:[],units:[],lessons:[],materials:[]}
+const storageKey='less-mindload-teach-data-v1'
+const uid=()=>Math.random().toString(36).slice(2)+Date.now().toString(36)
+const ds=(d:Date)=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')
+const fmt=(s:string)=>s?new Date(s+'T12:00:00').toLocaleDateString('de-DE'):'—'
+const days=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag']
+const periods=[['07:45','08:30'],['08:35','09:20'],['09:40','10:25'],['10:30','11:15'],['11:30','12:15'],['12:20','13:05'],['13:10','13:55'],['14:00','14:45']]
+const labels:Record<string,string>={planned:'Geplant',preparing:'In Vorbereitung',ready:'Material bereit',experiment:'Experiment vorbereiten',missing:'Material fehlt'}
+const load=():Data=>{try{return {...blank,...JSON.parse(localStorage.getItem(storageKey)||'{}')}}catch{return blank}}
+function App(){
+ const [data,setData]=useState<Data>(load),[view,setView]=useState<View>('dashboard'),[notice,setNotice]=useState('')
+ const [course,setCourse]=useState<Course>({id:'',name:'',subject:'',grade:'',year:'2026/27',students:0,room:''})
+ const [slot,setSlot]=useState<Slot>({id:'',day:0,period:1,courseId:'',start:'07:45',end:'08:30'})
+ const [off,setOff]=useState<Off>({id:'',date:'',title:'',kind:'Ferien'})
+ const [unit,setUnit]=useState<Unit>({id:'',title:'',courseId:'',start:'',end:'',goals:''})
+ const [lesson,setLesson]=useState<Lesson>({id:'',title:'',unitId:'',date:'',type:'Übungsstunde',status:'planned',notes:''})
+ const [material,setMaterial]=useState<Material>({id:'',title:'',kind:'Arbeitsblatt',lessonId:'',fileName:''})
+ useEffect(()=>{localStorage.setItem(storageKey,JSON.stringify(data))},[data])
+ const go=(v:View)=>{setView(v);setNotice('')}
+ const save=<T extends {id:string}>(key:keyof Data,item:T)=>setData(d=>({...d,[key]:[...(d[key] as T[]).filter(x=>x.id!==item.id),item]}))
+ const del=(key:keyof Data,id:string)=>setData(d=>({...d,[key]:(d[key] as {id:string}[]).filter(x=>x.id!==id)}))
+ const cname=(id:string)=>data.courses.find(x=>x.id===id)?.name||'Kurs fehlt'
+ const uname=(id:string)=>data.units.find(x=>x.id===id)?.title||'Reihe fehlt'
+ const ltitle=(id:string)=>data.lessons.find(x=>x.id===id)?.title||'Nicht zugeordnet'
+ const field=(label:string,node:React.ReactNode)=><label className="field"><span>{label}</span>{node}</label>
+ const upcoming=useMemo(()=>data.lessons.filter(x=>x.date>=ds(new Date())).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,6),[data.lessons])
+ const teachingDays=useMemo(()=>{const a:Date[]=[];const d=new Date();d.setHours(12,0,0,0);for(let i=0;a.length<5&&i<30;i++){const x=new Date(d);x.setDate(d.getDate()+i);if(x.getDay()!==0&&x.getDay()!==6&&!data.daysOff.some(o=>o.date===ds(x)))a.push(x)}return a},[data.daysOff])
+ const nav:[View,string,any][]=[['dashboard','Dashboard',LayoutDashboard],['week','Wochenansicht',CalendarDays],['courses','Kurse & Klassen',GraduationCap],['timetable','Stundenplan',Clock3],['calendar','Schulkalender',CalendarDays],['planning','Unterrichtsplanung',BookOpen],['materials','Materialien',FileText]]
+ const title:Record<View,string>={dashboard:'Dein Unterrichts-Cockpit',week:'Wochenansicht',courses:'Kurse & Klassen',timetable:'Stundenplan',calendar:'Schulkalender',planning:'Unterrichtsplanung',materials:'Materialverwaltung'}
+ const status=(s:string)=><span className={'status '+s}>{labels[s]||s}</span>
+ const saveCourse=()=>{if(!course.name.trim()||!course.subject.trim())return;save('courses',{...course,id:course.id||uid()});setCourse({id:'',name:'',subject:'',grade:'',year:'2026/27',students:0,room:''});setNotice('Kurs gespeichert.')}
+ const saveSlot=()=>{if(!slot.courseId)return;setData(d=>({...d,slots:[...d.slots.filter(x=>x.id!==slot.id&&!(x.day===slot.day&&x.period===slot.period)),{...slot,id:slot.id||uid()}]}));setSlot({id:'',day:0,period:1,courseId:'',start:'07:45',end:'08:30'});setNotice('Stundenplaneintrag gespeichert.')}
+ const saveOff=()=>{if(!off.date||!off.title.trim())return;save('daysOff',{...off,id:off.id||uid()});setOff({id:'',date:'',title:'',kind:'Ferien'});setNotice('Kalendereintrag gespeichert.')}
+ const saveUnit=()=>{if(!unit.title.trim()||!unit.courseId)return;save('units',{...unit,id:unit.id||uid()});setUnit({id:'',title:'',courseId:'',start:'',end:'',goals:''});setNotice('Unterrichtsreihe gespeichert.')}
+ const saveLesson=()=>{if(!lesson.title.trim()||!lesson.unitId)return;save('lessons',{...lesson,id:lesson.id||uid()});setLesson({id:'',title:'',unitId:'',date:'',type:'Übungsstunde',status:'planned',notes:''});setNotice('Unterrichtsstunde gespeichert.')}
+ const saveMaterial=()=>{if(!material.title.trim())return;save('materials',material.id?material:{...material,id:uid()});setMaterial({id:'',title:'',kind:'Arbeitsblatt',lessonId:'',fileName:''});setNotice('Materialeintrag gespeichert. Ein echter Datei-Upload folgt mit der Cloud-Anbindung.')}
+ return <div className="app-shell">
+ <header className="topbar"><a className="brand" href="#" onClick={e=>{e.preventDefault();go('dashboard')}}><span className="brand-mark">LM</span><span className="brand-name">LESS MINDLOAD <small>TEACH</small></span></a><nav className="main-nav">{nav.map(([id,label,Icon])=><button key={id} className={view===id?'nav-link active':'nav-link'} onClick={()=>go(id)}><Icon size={15}/>{label}</button>)}</nav><span className="version-badge">{appVersion}</span></header>
+ <main className="content"><div className="page-heading"><div><div className="eyebrow-dark">LESS MINDLOAD · TEACH</div><h1>{title[view]}</h1></div>{view!=='dashboard'&&<button className="secondary-button" onClick={()=>go('dashboard')}><ArrowLeft size={15}/> Dashboard</button>}</div>{notice&&<div className="notice"><Check size={15}/>{notice}</div>}
+ {view==='dashboard'&&<><section className="hero"><div><div className="eyebrow">DEIN UNTERRICHTS-COCKPIT</div><h2>Guten Morgen.</h2><p>Dein Unterricht. Deine Planung. Alles an einem Ort.</p></div><BookOpen className="hero-decoration" size={88}/></section><div className="quick-grid">{nav.slice(2).map(([id,label,Icon])=><button className="quick-card" key={id} onClick={()=>go(id)}><Icon size={21}/><strong>{label}</strong><ArrowRight size={15}/></button>)}</div><section className="panel"><h2>Deine nächsten Stunden</h2>{upcoming.length?upcoming.map(l=><div className="list-row" key={l.id}><div className="row-main"><strong>{l.title}</strong><small>{fmt(l.date)} · {uname(l.unitId)}</small></div>{status(l.status)}</div>):<p className="empty-note">Noch keine Stunden geplant. Lege zuerst einen Kurs und eine Unterrichtsreihe an.</p>}</section></>}
+ {view==='courses'&&<><section className="panel"><h2>{course.id?'Kurs bearbeiten':'Neuen Kurs anlegen'}</h2><div className="form-grid">{field('Kurs / Klasse',<input value={course.name} onChange={e=>setCourse({...course,name:e.target.value})} placeholder="8a Mathematik"/>)}{field('Fach',<input value={course.subject} onChange={e=>setCourse({...course,subject:e.target.value})} placeholder="Mathematik"/>)}{field('Jahrgangsstufe',<input value={course.grade} onChange={e=>setCourse({...course,grade:e.target.value})} placeholder="Klasse 8"/>)}{field('Schuljahr',<input value={course.year} onChange={e=>setCourse({...course,year:e.target.value})}/>)}{field('Schülerzahl',<input type="number" min="0" value={course.students||''} onChange={e=>setCourse({...course,students:Number(e.target.value)})}/>)}{field('Standardraum',<input value={course.room} onChange={e=>setCourse({...course,room:e.target.value})} placeholder="R 204"/>)}</div><div className="form-actions"><button className="primary-button" onClick={saveCourse}><Plus size={15}/> Kurs speichern</button></div></section><section className="panel"><h2>Deine Kurse ({data.courses.length})</h2>{data.courses.map(c=><div className="list-row" key={c.id}><div className="row-main"><strong>{c.name}</strong><small>{c.subject} · {c.grade} · {c.year} · {c.students} Lernende</small></div><button className="edit-button" onClick={()=>setCourse(c)}>Bearbeiten</button><button className="delete-button" onClick={()=>del('courses',c.id)}><Trash2 size={15}/></button></div>)}</section></>}
+ {view==='timetable'&&<><section className="panel"><h2>Stundenplaneintrag</h2><div className="form-grid">{field('Wochentag',<select value={slot.day} onChange={e=>setSlot({...slot,day:Number(e.target.value)})}>{days.map((x,i)=><option value={i} key={x}>{x}</option>)}</select>)}{field('Stunde',<select value={slot.period} onChange={e=>{const p=periods[Number(e.target.value)-1];setSlot({...slot,period:Number(e.target.value),start:p[0],end:p[1]})}}>{periods.map((p,i)=><option value={i+1} key={i}>{i+1}. Stunde · {p[0]}–{p[1]}</option>)}</select>)}{field('Kurs',<select value={slot.courseId} onChange={e=>setSlot({...slot,courseId:e.target.value})}><option value="">Kurs auswählen</option>{data.courses.map(c=><option key={c.id} value={c.id}>{c.name} · {c.subject}</option>)}</select>)}{field('Beginn',<input type="time" value={slot.start} onChange={e=>setSlot({...slot,start:e.target.value})}/>)}{field('Ende',<input type="time" value={slot.end} onChange={e=>setSlot({...slot,end:e.target.value})}/>)}</div><div className="form-actions"><button className="primary-button" disabled={!data.courses.length} onClick={saveSlot}><Plus size={15}/> Eintrag speichern</button></div></section><section className="panel"><h2>Stundenplan</h2><div className="timetable">{days.map((day,i)=><div className="timetable-day" key={day}><strong>{day}</strong>{periods.map((p,j)=>{const s=data.slots.find(x=>x.day===i&&x.period===j+1);return <div className={s?'time-cell filled':'time-cell'} key={j}><small>{j+1}. · {s?s.start+'–'+s.end:p[0]+'–'+p[1]}</small><span>{s?cname(s.courseId):'–'}</span></div>})}</div>)}</div>{data.slots.map(s=><div className="list-row" key={s.id}><div className="row-main"><strong>{days[s.day]}, {s.period}. Stunde · {cname(s.courseId)}</strong><small>{s.start}–{s.end}</small></div><button className="edit-button" onClick={()=>setSlot(s)}>Bearbeiten</button><button className="delete-button" onClick={()=>del('slots',s.id)}><Trash2 size={15}/></button></div>)}</section></>}
+ {view==='calendar'&&<><section className="panel"><h2>Unterrichtsfreie Tage hinzufügen</h2><div className="form-grid">{field('Datum',<input type="date" value={off.date} onChange={e=>setOff({...off,date:e.target.value})}/>)}{field('Bezeichnung',<input value={off.title} onChange={e=>setOff({...off,title:e.target.value})} placeholder="Herbstferien"/>)}{field('Art',<select value={off.kind} onChange={e=>setOff({...off,kind:e.target.value})}>{['Ferien','Feiertag','Beweglicher Ferientag','Persönlich'].map(x=><option key={x}>{x}</option>)}</select>)}</div><div className="form-actions"><button className="primary-button" onClick={saveOff}><Plus size={15}/> Eintrag speichern</button></div></section><section className="panel"><h2>Kalendereinträge</h2>{data.daysOff.sort((a,b)=>a.date.localeCompare(b.date)).map(x=><div className="list-row" key={x.id}><div className="row-main"><strong>{x.title}</strong><small>{fmt(x.date)} · {x.kind}</small></div><button className="delete-button" onClick={()=>del('daysOff',x.id)}><Trash2 size={15}/></button></div>)}</section></>}
+ {view==='planning'&&<><section className="panel"><h2>Unterrichtsreihe anlegen</h2><div className="form-grid">{field('Titel',<input value={unit.title} onChange={e=>setUnit({...unit,title:e.target.value})} placeholder="Lineare Funktionen"/>)}{field('Kurs',<select value={unit.courseId} onChange={e=>setUnit({...unit,courseId:e.target.value})}><option value="">Kurs auswählen</option>{data.courses.map(c=><option key={c.id} value={c.id}>{c.name} · {c.subject}</option>)}</select>)}{field('Beginn',<input type="date" value={unit.start} onChange={e=>setUnit({...unit,start:e.target.value})}/>)}{field('Ende',<input type="date" value={unit.end} onChange={e=>setUnit({...unit,end:e.target.value})}/>)}{field('Lernziele / Kompetenzen',<textarea value={unit.goals} onChange={e=>setUnit({...unit,goals:e.target.value})} placeholder="Was sollen die Lernenden können?"/>)}</div><div className="form-actions"><button className="primary-button" disabled={!data.courses.length} onClick={saveUnit}><Plus size={15}/> Reihe speichern</button></div></section><section className="panel"><h2>Unterrichtsstunde planen</h2><div className="form-grid">{field('Stundenthema',<input value={lesson.title} onChange={e=>setLesson({...lesson,title:e.target.value})} placeholder="Steigung bestimmen"/>)}{field('Unterrichtsreihe',<select value={lesson.unitId} onChange={e=>setLesson({...lesson,unitId:e.target.value})}><option value="">Reihe auswählen</option>{data.units.map(u=><option key={u.id} value={u.id}>{u.title} · {cname(u.courseId)}</option>)}</select>)}{field('Datum',<input type="date" value={lesson.date} onChange={e=>setLesson({...lesson,date:e.target.value})}/>)}{field('Stundentyp',<select value={lesson.type} onChange={e=>setLesson({...lesson,type:e.target.value})}>{['Einstieg','Erarbeitung','Übungsstunde','Vertiefung','Experiment','Anwendung','Wiederholung','Leistungsüberprüfung'].map(x=><option key={x}>{x}</option>)}</select>)}{field('Status',<select value={lesson.status} onChange={e=>setLesson({...lesson,status:e.target.value})}>{Object.entries(labels).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select>)}{field('Notizen',<textarea value={lesson.notes} onChange={e=>setLesson({...lesson,notes:e.target.value})} placeholder="Ideen und offene Fragen"/>)}</div><div className="form-actions"><button className="primary-button" disabled={!data.units.length} onClick={saveLesson}><Plus size={15}/> Stunde speichern</button></div></section><section className="panel"><h2>Unterrichtsreihen</h2>{data.units.map(u=><div className="list-row" key={u.id}><div className="row-main"><strong>{u.title}</strong><small>{cname(u.courseId)} · {fmt(u.start)}–{fmt(u.end)}</small>{u.goals&&<small>{u.goals}</small>}</div><button className="edit-button" onClick={()=>setUnit(u)}>Bearbeiten</button><button className="delete-button" onClick={()=>del('units',u.id)}><Trash2 size={15}/></button></div>)}</section><section className="panel"><h2>Unterrichtsstunden</h2>{data.lessons.map(l=><div className="list-row" key={l.id}><div className="row-main"><strong>{l.title}</strong><small>{fmt(l.date)} · {uname(l.unitId)} · {l.type}</small></div>{status(l.status)}<button className="edit-button" onClick={()=>setLesson(l)}>Bearbeiten</button><button className="delete-button" onClick={()=>del('lessons',l.id)}><Trash2 size={15}/></button></div>)}</section></>}
+ {view==='materials'&&<><section className="panel"><h2>Material erfassen</h2><p className="subtle">Die Bibliothek verwaltet zunächst Materialeinträge. Datei-Upload und sichere Ablage folgen mit der Cloud-Speicheranbindung.</p><div className="form-grid">{field('Titel',<input value={material.title} onChange={e=>setMaterial({...material,title:e.target.value})} placeholder="Arbeitsblatt Steigung"/>)}{field('Art',<select value={material.kind} onChange={e=>setMaterial({...material,kind:e.target.value})}>{['Arbeitsblatt','Lösung','Tafelbild','Experimentieranleitung','Materialliste','Test / Lernzielkontrolle','Sonstiges'].map(x=><option key={x}>{x}</option>)}</select>)}{field('Unterrichtsstunde',<select value={material.lessonId} onChange={e=>setMaterial({...material,lessonId:e.target.value})}><option value="">Keine Zuordnung</option>{data.lessons.map(l=><option key={l.id} value={l.id}>{l.title} · {fmt(l.date)}</option>)}</select>)}{field('Dateiname',<input value={material.fileName} onChange={e=>setMaterial({...material,fileName:e.target.value})} placeholder="arbeitsblatt.pdf"/>)}</div><div className="form-actions"><button className="primary-button" onClick={saveMaterial}><Plus size={15}/> Material speichern</button></div></section><section className="panel"><h2>Materialbibliothek ({data.materials.length})</h2>{data.materials.map(m=><div className="list-row" key={m.id}><div className="row-main"><strong>{m.title}</strong><small>{m.kind} · {m.fileName||'Kein Dateiname'} · {ltitle(m.lessonId)}</small></div><button className="delete-button" onClick={()=>del('materials',m.id)}><Trash2 size={15}/></button></div>)}</section></>}
+ {view==='week'&&<><div className="week-grid">{teachingDays.map(d=>{const day=(d.getDay()+6)%7;const date=ds(d);const slots=data.slots.filter(s=>s.day===day).sort((a,b)=>a.period-b.period);return <section className="day-column" key={date}><header><strong>{d.toLocaleDateString('de-DE',{weekday:'long'})}</strong><span>{d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'})}</span></header>{slots.length?slots.map(s=><article className="week-lesson" key={s.id}><small>{s.start}–{s.end}</small><strong>{cname(s.courseId)}</strong>{data.lessons.filter(l=>l.date===date&&data.units.find(u=>u.id===l.unitId)?.courseId===s.courseId).map(l=><div className="lesson-topic" key={l.id}>{l.title}{status(l.status)}</div>)}</article>):<p className="empty-note">Kein Kurs eingetragen.</p>}</section>})}</div><p className="subtle">Fünf nächste Werktage; eingetragene unterrichtsfreie Tage werden übersprungen. Regionale Ferien müssen zunächst manuell eingetragen werden.</p></>}
+ </main><footer className="footer"><strong>LESS MINDLOAD · TEACH</strong><span>Daten aktuell lokal in diesem Browser gespeichert.</span></footer></div>
 }
-
 export default App
