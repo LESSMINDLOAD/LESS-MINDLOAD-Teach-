@@ -141,3 +141,12 @@
 .assessment-grade-chip small{font-size:9px;font-weight:600;letter-spacing:.01em;color:#587461}
 .assessment-grade-chip.kln{background:#f3f5f4;border-color:#e1e6e3;color:#40524a}
 .assessment-grade-chip.kln small{color:#718078}
+
+
+.assessment-collapsible{margin:12px 0;border:1px solid #e3ebe5;border-radius:12px;background:#fff;overflow:hidden}
+.assessment-collapsible>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;cursor:pointer;list-style:none;font-weight:650;color:#315342}
+.assessment-collapsible>summary::-webkit-details-marker{display:none}
+.assessment-collapsible>summary::after{content:'+';font-size:20px;line-height:1;color:#668473}
+.assessment-collapsible[open]>summary::after{content:'−'}
+.assessment-collapsible-content{padding:0 14px 14px}
+.assessment-collapsible-content>.panel{margin:0;border:0;box-shadow:none;padding:0}
