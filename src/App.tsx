@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, Check, FileText, GraduationCap, LayoutDashboard, Plus, Trash2 } from 'lucide-react'
+import { ArrowLeft, ArrowRight, BookOpen, CalendarClock, CalendarDays, Check, FileText, GraduationCap, LayoutDashboard, Plus, Trash2 } from 'lucide-react'
 
 type Course={id:string;name:string;subject:string;grade:string;year:string;students:number;room:string;annualPlan?:string}
 type Slot={id:string;day:number;period:number;courseId:string;start:string;end:string}
@@ -48,7 +48,7 @@ function App(){
  const teachingDays=useMemo(()=>{const a:Date[]=[];const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7)+weekOffset*7);for(let i=0;i<5;i++){const x=new Date(d);x.setDate(d.getDate()+i);if(!data.daysOff.some(o=>o.date===ds(x)))a.push(x)}return a},[data.daysOff,weekOffset])
  const availableLessonDates=useMemo(()=>{const selectedUnit=data.units.find(u=>u.id===lesson.unitId);if(!selectedUnit)return [];const matchingDays=new Set(data.slots.filter(s=>s.courseId===selectedUnit.courseId).map(s=>s.day));if(!selectedUnit.start||!selectedUnit.end||selectedUnit.end<selectedUnit.start)return [];const result:string[]=[];const cursor=new Date(selectedUnit.start+'T12:00:00');const end=new Date(selectedUnit.end+'T12:00:00');for(let guard=0;cursor<=end&&guard<370;guard++,cursor.setDate(cursor.getDate()+1)){const day=(cursor.getDay()+6)%7;const date=ds(cursor);if(day<5&&matchingDays.has(day)&&!data.daysOff.some(o=>o.date===date))result.push(date)}return result},[data.units,data.slots,data.daysOff,lesson.unitId])
  const openWeekLesson=(date:string,courseId:string)=>{const existing=data.lessons.find(l=>l.date===date&&data.units.some(u=>u.id===l.unitId&&u.courseId===courseId));if(existing){setLesson(existing);go('planning');return}const unitForCourse=data.units.find(u=>u.courseId===courseId);if(!unitForCourse){go('planning');setNotice('Lege zuerst eine Unterrichtsreihe für '+timetableName(courseId)+' an.');return}setLesson({id:'',title:'',unitId:unitForCourse.id,date,type:'Übungsstunde',status:'planned',goals:'',flow:'',notes:''});go('planning');setNotice('Neue Stunde für '+timetableName(courseId)+' am '+fmt(date)+' vorbereitet.')}
- const nav:[View,string,any][]=[['dashboard','Dashboard',LayoutDashboard],['week','Wochenplan',CalendarDays],['courses','Kurse',GraduationCap]]
+ const nav:[View,string,any][]=[['dashboard','Dashboard',LayoutDashboard],['week','Wochenplan',CalendarDays],['timetable','Stundenplan',CalendarClock],['courses','Kurse',GraduationCap]]
  const title:Record<View,string>={dashboard:'Dein Unterrichts-Cockpit',week:'Wochenansicht',courses:'Kurse & Klassen',courseDetail:'Kursübersicht',unitDetail:'Unterrichtsreihe',timetable:'Stundenplan',calendar:'Schulkalender',planning:'Unterrichtsplanung',materials:'Material zur Stunde'}
  const status=(s:string)=><span className={'status '+s}>{labels[s]||s}</span>
  const openCourse=(id:string)=>{setSelectedCourseId(id);go('courseDetail')}
