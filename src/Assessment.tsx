@@ -33,7 +33,6 @@ export default function Assessment({courses,courseLabel}:{courses:Course[];cours
  const students=state.students.filter(s=>s.courseIds.includes(courseId))
  const inSemester=(date:string,h:1|2)=>{const p=state.settings.periods;return h===1?date>=p.firstStart&&date<=p.firstEnd:date>=p.secondStart&&date<=p.secondEnd}
  const slPeriod=(date:string,h:1|2):1|2|null=>{if(!inSemester(date,h))return null;const p=state.settings.periods,start=h===1?p.firstStart:p.secondStart,end=h===1?p.firstEnd:p.secondEnd;const a=new Date(start+'T12:00:00').getTime(),b=new Date(end+'T12:00:00').getTime(),mid=a+Math.floor((b-a)/2);return new Date(date+'T12:00:00').getTime()<=mid?1:2}
- const periodBounds=(h:1|2,q:1|2)=>{const p=state.settings.periods,start=h===1?p.firstStart:p.secondStart,end=h===1?p.firstEnd:p.secondEnd,a=new Date(start+'T12:00:00').getTime(),b=new Date(end+'T12:00:00').getTime(),mid=a+Math.floor((b-a)/2),d=new Date(mid);const m=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');return q===1?[start,m]:[new Date(mid+86400000).toISOString().slice(0,10),end]}
   const semesterForDate=(date:string):1|2|null=>inSemester(date,1)?1:inSemester(date,2)?2:null
   const obs=(id:string)=>state.observations.filter(o=>o.studentId===id&&o.courseId===courseId&&inSemester(o.date,semester))
  const obsPeriod=(id:string,q:1|2)=>state.observations.filter(o=>o.studentId===id&&o.courseId===courseId&&slPeriod(o.date,semester)===q)
