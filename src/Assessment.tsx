@@ -47,8 +47,13 @@ export default function Assessment({courses,courseLabel}:{courses:Course[];cours
     const comma=line.split(',').map(x=>x.trim()).filter(Boolean)
     if(comma.length>=2){lastName=comma[0];firstName=comma.slice(1).join(' ')}
    }else if(parts.length>=2){
-    if(surnameFirst){lastName=parts[0];firstName=parts.slice(1).join(' ')}
-    else{firstName=parts[0];lastName=parts.slice(1).join(' ')}
+    if(surnameFirst){
+     const compoundPrefixes=['von der','von dem','von den','van der','van den','van de','van het','de la','de los','zu der','zur']
+     const prefix=compoundPrefixes.find(p=>parts.slice(0,p.split(' ').length).join(' ').toLowerCase()===p)
+     const surnameLength=prefix?prefix.split(' ').length+1:1
+     if(prefix&&parts.length>surnameLength){lastName=parts.slice(0,surnameLength).join(' ');firstName=parts.slice(surnameLength).join(' ')}
+     else{lastName=parts[0];firstName=parts.slice(1).join(' ')}
+    }else{firstName=parts[0];lastName=parts.slice(1).join(' ')}
    }
    if(firstName&&lastName&&/[A-Za-zÄÖÜäöüß]/.test(firstName)&&/[A-Za-zÄÖÜäöüß]/.test(lastName))found.push({firstName,lastName})
   }
