@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, Check, Clock3, FileText, GraduationCap, LayoutDashboard, Plus, Trash2 } from 'lucide-react'
+import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, Check, FileText, GraduationCap, LayoutDashboard, Plus, Trash2 } from 'lucide-react'
 
 type Course={id:string;name:string;subject:string;grade:string;year:string;students:number;room:string;annualPlan?:string}
 type Slot={id:string;day:number;period:number;courseId:string;start:string;end:string}
@@ -25,7 +25,6 @@ const labels:Record<string,string>={planned:'Geplant',preparing:'In Vorbereitung
 const load=():Data=>{try{return {...blank,...JSON.parse(localStorage.getItem(storageKey)||'{}')}}catch{return blank}}
 const fileDb=()=>new Promise<IDBDatabase>((resolve,reject)=>{const req=indexedDB.open('less-mindload-files',1);req.onupgradeneeded=()=>req.result.createObjectStore('files');req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})
 const storeFile=async(key:string,file:File)=>{const db=await fileDb();await new Promise<void>((resolve,reject)=>{const tx=db.transaction('files','readwrite');tx.objectStore('files').put(file,key);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error)});db.close()}
-const retrieveFile=async(key:string)=>{const db=await fileDb();const value=await new Promise<Blob|undefined>((resolve,reject)=>{const req=db.transaction('files','readonly').objectStore('files').get(key);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});db.close();return value}
 function App(){
  const [data,setData]=useState<Data>(()=>{const loaded=load();return {...loaded,timetableSettings:{...defaultTimetableSettings,...loaded.timetableSettings}}}),[view,setView]=useState<View>('dashboard'),[notice,setNotice]=useState(''),[selectedCourseId,setSelectedCourseId]=useState(''),[selectedUnitId,setSelectedUnitId]=useState(''),[showUnitForm,setShowUnitForm]=useState(false),[showCourseForm,setShowCourseForm]=useState(false),[weekOffset,setWeekOffset]=useState(0)
  const [course,setCourse]=useState<Course>({id:'',name:'',subject:'',grade:'',year:'2026/27',students:0,room:''})
@@ -44,7 +43,6 @@ function App(){
  const updateTimetableSettings=(patch:Partial<TimetableSettings>)=>setData(d=>{const settings={...d.timetableSettings,...patch};const generated=makePeriods(settings);return {...d,timetableSettings:settings,slots:d.slots.map(slot=>({...slot,start:generated[slot.period-1]?.[0]||slot.start,end:generated[slot.period-1]?.[1]||slot.end})).filter(slot=>slot.period<=settings.lessonsPerDay)}})
  const assignSlot=(day:number,period:number)=>{if(!selectedCourseId)return;const existing=data.slots.find(x=>x.day===day&&x.period===period);if(existing?.courseId===selectedCourseId){setData(d=>({...d,slots:d.slots.filter(x=>x.id!==existing.id)}));return}const p=periods[period-1];if(!p)return;setData(d=>({...d,slots:[...d.slots.filter(x=>!(x.day===day&&x.period===period)),{id:uid(),day,period,courseId:selectedCourseId,start:p[0],end:p[1]}]}))}
  const uname=(id:string)=>data.units.find(x=>x.id===id)?.title||'Reihe fehlt'
- const ltitle=(id:string)=>data.lessons.find(x=>x.id===id)?.title||'Nicht zugeordnet'
  const field=(label:string,node:React.ReactNode)=><label className="field"><span>{label}</span>{node}</label>
   const upcoming=useMemo(()=>data.lessons.filter(x=>x.date>=ds(new Date())).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,6),[data.lessons])
  const teachingDays=useMemo(()=>{const a:Date[]=[];const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7)+weekOffset*7);for(let i=0;i<5;i++){const x=new Date(d);x.setDate(d.getDate()+i);if(!data.daysOff.some(o=>o.date===ds(x)))a.push(x)}return a},[data.daysOff,weekOffset])
@@ -65,7 +63,6 @@ function App(){
  const startNewLesson=(unitId:string,date='')=>setLesson({id:'',title:'',unitId,date,type:'Übungsstunde',status:'planned',goals:'',flow:'',notes:''})
  const addMaterialForLesson=(lessonId:string)=>{setMaterial({id:'',title:'',kind:'Arbeitsblatt',lessonId,fileName:''});go('materials')}
  const uploadMaterialFile=async(file:File)=>{const key=uid();await storeFile(key,file);setMaterial(m=>({...m,fileName:file.name,fileKey:key,fileSize:file.size,title:m.title||file.name.replace(/\\.[^.]+$/,'')}))}
- const downloadMaterialFile=async(m:Material)=>{if(!m.fileKey)return;const blob=await retrieveFile(m.fileKey);if(!blob)return;const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=m.fileName||'Material';a.click();URL.revokeObjectURL(url)}
  const saveMaterial=()=>{if(!material.title.trim())return;save('materials',material.id?material:{...material,id:uid()});setMaterial({id:'',title:'',kind:'Arbeitsblatt',lessonId:'',fileName:''});setNotice('Material gespeichert.')}
  return <div className="app-shell">
  <header className="topbar"><a className="brand" href="#" onClick={e=>{e.preventDefault();go('dashboard')}}><span className="brand-mark">LM</span><span className="brand-name">LESS MINDLOAD <small>TEACH</small></span></a><nav className="main-nav">{nav.map(([id,label,Icon])=><button key={id} className={view===id?'nav-link active':'nav-link'} onClick={()=>go(id)}><Icon size={15}/>{label}</button>)}</nav><span className="version-badge">{appVersion}</span></header>
