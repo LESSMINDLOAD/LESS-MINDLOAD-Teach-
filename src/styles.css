@@ -43,3 +43,28 @@
 .subject-course-heading h3{margin:0;color:#345440;font-size:13px}
 .subject-course-heading span{color:#829087;font-size:10px;font-weight:650}
 .subject-course-group .list-row{padding-left:12px;padding-right:2px}
+
+
+/* Zentraler KI-Assistent */
+.ai-dashboard-button{display:inline-flex;align-items:center;gap:9px;margin-top:18px;padding:11px 14px;border:1px solid #6f927b;border-radius:9px;background:#244f3e;color:#fff;font-size:11px;font-weight:750;cursor:pointer}
+.ai-dashboard-button:hover{background:#2c604a}
+.ai-assistant-intro{display:flex;align-items:flex-start;gap:17px;border-left:3px solid #789c7e}
+.ai-assistant-icon{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:12px;background:#edf5ee;color:#477d58}
+.ai-assistant-intro h2{margin:7px 0 8px;color:#304536}
+.ai-assistant-intro p,.ai-next-step p{max-width:760px;margin:0;color:#718076;font-size:12px;line-height:1.65}
+.ai-connection-panel{max-width:850px}
+.ai-connection-heading{display:flex;align-items:flex-start;gap:11px;padding-bottom:17px;border-bottom:1px solid #edf1ed}
+.ai-connection-indicator{width:9px;height:9px;flex:none;margin-top:4px;border-radius:50%;background:#c59b52;box-shadow:0 0 0 4px #f7f1e5}
+.ai-connection-heading>div,.ai-setup-list>div>span{display:grid;gap:5px}
+.ai-connection-heading strong{font-size:13px;color:#425b49}
+.ai-connection-heading small,.ai-setup-list small{font-size:10px;line-height:1.5;color:#89958d}
+.ai-setup-list{display:grid;gap:17px;padding:20px 0}
+.ai-setup-list>div{display:flex;align-items:flex-start;gap:12px;color:#63816a}
+.ai-setup-list strong,.ai-next-step strong{font-size:11px;color:#405b49}
+.ai-next-step{padding:15px;border:1px solid #e4ece5;border-radius:9px;background:#f8faf8}
+.ai-next-step p{margin-top:7px}
+.ai-compose-disabled{display:flex;align-items:flex-end;gap:10px;margin-top:17px}
+.ai-compose-disabled textarea{flex:1;min-height:74px;padding:12px;border:1px solid #e1e8e2;border-radius:9px;background:#f7f8f7;color:#78857b;resize:vertical;font:inherit;font-size:11px}
+.ai-compose-disabled button:disabled{opacity:.55;cursor:not-allowed}
+.ai-privacy-note{margin:13px 0 0;color:#929b94;font-size:9px;line-height:1.55}
+@media(max-width:620px){.ai-assistant-intro{gap:12px}.ai-compose-disabled{align-items:stretch;flex-direction:column}.ai-compose-disabled button{align-self:flex-end}.ai-dashboard-button{flex-wrap:wrap}}
