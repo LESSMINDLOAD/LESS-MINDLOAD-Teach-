@@ -25,6 +25,11 @@ Ein zentraler KI-Assistent ist über einen Button im Dashboard erreichbar. Die U
 ## Kontext für jede Anfrage
 
 Nur tatsächlich benötigte Daten übermitteln:
+- **Schuljahres- und Halbjahreszeiträume:** Beginn und Ende des 1. und 2. Halbjahres als reine Kalenderdaten. Die KI darf daraus das Halbjahr eines Datums bestimmen und Unterrichts-/Planungszeiträume korrekt einordnen. Diese Kalenderdaten sind keine Schüler-Leistungsdaten und dürfen als allgemeiner Planungskontext bereitgestellt werden.
+- Die KI darf Halbjahresgrenzen nicht raten, wenn sie nicht im Kontext vorhanden sind; sie fragt dann nach oder kennzeichnet die Zuordnung als unsicher.
+- Leistungsdaten, Schülernamen, Mitarbeitseinträge und Noten aus der separaten Leistungserfassung bleiben grundsätzlich ausgeschlossen.
+
+Nur tatsächlich benötigte Daten übermitteln:
 - aktueller Kurs: Fach, Jahrgang, Schuljahr und vorhandene Jahresplanung;
 - relevante Unterrichtsreihe: Zeitraum, Ziele und bereits geplante Stunden;
 - Stundenstatus und verfügbare Unterrichtszeiten;
