@@ -38,7 +38,7 @@ export default function Assessment({courses,courseLabel}:{courses:Course[];cours
   for(const raw of lines){
    let line=raw.replace(/^\s*(?:\d+[.)]?|[-•])\s*/,'').replace(/[|¦]/g,' ').replace(/\s{2,}/g,' ').trim()
    if(!line||line.length>90||/^(name|schüler|schueler|klasse|liste|nr\.?|gesamt)/i.test(line))continue
-   line=line.replace(/\s+(?:m|w|d|geb\.?|datum|bemerkung).*$/i,'').trim()
+   line=line.replace(/\s+(?:(?:m|w|d)(?=\s|$)|geb\.?|datum|bemerkung).*$/i,'').trim()
    let parts=line.split(/\s+/).filter(Boolean)
    // Häufige OCR-Artefakte am Zeilenende (z. B. "SE" hinter einem Namen) entfernen.
    if(parts.length>=3&&/^[A-Z]{1,2}$/.test(parts[parts.length-1]))parts=parts.slice(0,-1)
