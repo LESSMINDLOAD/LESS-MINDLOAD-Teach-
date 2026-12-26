@@ -18,7 +18,7 @@ Ein zentraler KI-Assistent ist über einen Button im Dashboard erreichbar. Die U
 
 1. **Frontend (GitHub Pages):** Chat-Oberfläche, Dateiauswahl, Gesprächsverlauf, Kontextanzeige, Aktionsvorschau und Freigabe.
 2. **Backend (Supabase Edge Function oder vergleichbarer Serverless-Dienst):** Authentifizierung prüfen, Datenzugriff autorisieren, KI-Aufrufe ausführen, Rate Limits und Größenlimits durchsetzen. Der KI-Schlüssel liegt ausschließlich als Server-Secret.
-3. **Datenbank und Dateispeicher:** PostgreSQL mit Row Level Security (RLS); private Storage-Buckets für Unterrichtsmaterialien. Zunächst persönlicher Betrieb, Schema und Berechtigungen so planen, dass mehrere Lehrkräfte später sauber getrennt werden können.
+3. **Datenbank und Dateispeicher:** PostgreSQL mit Row Level Security (RLS); private Storage-Buckets für Unterrichtsmaterialien. Zunächst ausschließlich persönlicher Betrieb mit einem angemeldeten Nutzerkonto. Die Tabellen besitzen eine owner_id/user_id und RLS-Policies, damit später bei Bedarf eine saubere Erweiterung möglich bleibt; Multi-Tenant-Funktionen werden jetzt nicht gebaut.
 4. **KI-Anbieter:** Cloud-Modell über serverseitige API. Modell und Kostenlimit konfigurierbar; keine direkte Browser-Verbindung mit geheimem Schlüssel.
 5. **Lehrplan-/Materialsuche:** kuratierte Quellen und Saarland-Lehrpläne werden indexiert. Antworten zu Lehrplaninhalten sollen Quellenhinweise enthalten; nicht belegte Aussagen werden als Vorschlag/Unsicherheit gekennzeichnet.
 
@@ -46,8 +46,10 @@ Lesende Werkzeuge können nach Berechtigungsprüfung ausgeführt werden. Schreib
 ### Phase 1 — Grundlage
 - [x] Zentralen Dashboard-Einstieg und Assistentenansicht vorbereiten.
 - [x] Verbindungsstatus transparent darstellen; keine simulierte KI-Antwort.
-- [ ] Entscheidung zum Betriebsmodus (zunächst nur Mike oder ab Start mehrere Lehrkräfte).
-- [ ] Backend-/Datenbankprojekt anlegen und Zugangsdaten als Secrets konfigurieren.
+- [x] Betriebsmodus festgelegt: zunächst nur ein Nutzer (Mike).
+- [x] Supabase-Schema für persönlichen Betrieb vorbereitet: `supabase/migrations/202612260001_single_user_schema.sql`.
+- [x] Authentifizierter KI-Proxy vorbereitet: `supabase/functions/ai-chat/index.ts` (JWT-Prüfung aktiv, API-Key nur als Server-Secret).
+- [ ] Supabase-Projekt anlegen und Zugangsdaten/Secrets konfigurieren.
 - [ ] Authentifizierung, Datenbankschema, RLS und private Dateispeicherung einrichten.
 - [ ] Sichere Chat-API mit Limits, Protokollierung ohne unnötige personenbezogene Inhalte und Kostenkontrolle.
 
@@ -79,9 +81,10 @@ Lesende Werkzeuge können nach Berechtigungsprüfung ausgeführt werden. Schreib
 
 ## Noch benötigte Einrichtung
 
-Die Integration kann erst echte KI-Aufrufe ausführen, wenn ein Backend-Projekt und ein API-Anbieter eingerichtet sind. Dafür werden später benötigt:
+Die Integration kann erst echte KI-Aufrufe ausführen, wenn ein Supabase-Projekt und ein API-Anbieter eingerichtet sind. Das Schema und die Edge Function liegen bereits im Repository; sie sind noch nicht deployed und nicht mit der App verbunden. Dafür werden später benötigt:
 - Backend-Projekt-URL und öffentlicher Client-Key (Frontend-Konfiguration);
 - serverseitiges KI-API-Secret, ausschließlich im Secret-Store des Backends;
-- Entscheidung, ob das System zunächst nur persönlich oder von mehreren Lehrkräften genutzt wird.
+- Supabase-Projekt-URL und öffentlicher Anon-Key für die Anmeldung im Frontend.
+- Server-Secrets `OPENAI_API_KEY` und `OPENAI_MODEL` sowie optional `APP_ORIGIN`.
 
 Bis dahin bleibt die bestehende lokale App unverändert nutzbar und die neue Assistentenansicht behauptet ausdrücklich nicht, bereits mit einer KI verbunden zu sein.
