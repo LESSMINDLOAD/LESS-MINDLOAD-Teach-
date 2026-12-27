@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
-import { Plus, ShieldCheck, Trash2, ClipboardCopy, Upload, LoaderCircle, Settings, X } from 'lucide-react'
+import { Plus, ShieldCheck, Trash2, ClipboardCopy, Upload, LoaderCircle, Settings, X, ArrowRight } from 'lucide-react'
 import { createWorker } from 'tesseract.js'
 
 type Course={id:string;name:string;subject:string;grade:string;year:string;students:number;room:string}
