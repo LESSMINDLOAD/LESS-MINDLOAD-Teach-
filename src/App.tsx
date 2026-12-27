@@ -73,7 +73,6 @@ function App(){
  const updatePhase=(phaseId:string,patch:Partial<Phase>)=>setLesson(l=>({...l,phases:(l.phases?.length?l.phases:defaultPhases()).map(p=>p.id===phaseId?{...p,...patch}:p)}))
  const addPhase=()=>setLesson(l=>({...l,phases:[...(l.phases?.length?l.phases:defaultPhases()),{id:uid(),title:'Neue Phase',duration:5,content:'',socialForm:'Plenum'}]}))
  const addMaterialToPhase=(lessonId:string,phaseId:string)=>{if(!lessonId){setNotice('Speichere die Unterrichtsstunde zuerst, dann kannst du Materialien zuordnen.');return}setMaterial({id:'',title:'',kind:'Arbeitsblatt',lessonId,phaseId,fileName:''});go('materials')}
- const addMaterialForLesson=(lessonId:string)=>{const l=data.lessons.find(x=>x.id===lessonId);const phaseId=l?.phases?.[0]?.id||'';setMaterial({id:'',title:'',kind:'Arbeitsblatt',lessonId,phaseId,fileName:''});go('materials')}
  const uploadMaterialFile=async(file:File)=>{const key=uid();await storeFile(key,file);setMaterial(m=>({...m,fileName:file.name,fileKey:key,fileSize:file.size,title:m.title||file.name.replace(/\\.[^.]+$/,'')}))}
  const saveMaterial=()=>{if(!material.title.trim())return;save('materials',material.id?material:{...material,id:uid()});setMaterial({id:'',title:'',kind:'Arbeitsblatt',lessonId:'',phaseId:'',fileName:''});setNotice('Material gespeichert.')}
  return <div className="app-shell">
