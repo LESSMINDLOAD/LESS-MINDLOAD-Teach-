@@ -156,3 +156,19 @@
 .assessment-grade-entry input{width:76px;max-width:100%}
 .assessment-grade-entry .edit-button{font-size:10px;padding:4px 7px;white-space:nowrap}
 .assessment-grade-entry .edit-button:disabled{opacity:.4;cursor:not-allowed}
+
+
+/* Assessment course dashboard and focused dialogs */
+.assessment-course-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:4px 0 18px}
+.assessment-course-tile{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-height:128px;padding:18px;border:1px solid var(--tile-border);border-radius:16px;background:var(--tile-bg);color:var(--tile-text);text-align:left;cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s}
+.assessment-course-tile:hover{transform:translateY(-2px);box-shadow:0 7px 20px #173c2814}
+.assessment-course-tile.selected{outline:2px solid var(--tile-text);outline-offset:2px}
+.assessment-course-title{font-size:15px;font-weight:750}
+.assessment-course-tile>strong{font-size:28px;line-height:1.1}
+.assessment-course-tile>small{font-size:11px;opacity:.82}
+.assessment-course-toolbar{display:flex;align-items:center;gap:9px;margin:12px 0 16px}
+.assessment-modal-backdrop{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:18px;background:#10251dcc;backdrop-filter:blur(3px)}
+.assessment-modal{width:min(760px,100%);max-height:88vh;overflow:auto;margin:0;padding:22px;border-radius:18px;box-shadow:0 24px 70px #0003}
+.assessment-modal .assessment-add{margin-top:0}
+.settings-gear{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--line,#dce5df);border-radius:11px;background:#fff;color:#355b48;cursor:pointer}
+@media(max-width:650px){.assessment-course-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.assessment-course-tile{min-height:112px;padding:13px}.assessment-course-toolbar{flex-wrap:wrap}.assessment-modal{padding:16px}}
