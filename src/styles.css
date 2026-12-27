@@ -251,3 +251,51 @@
 .material-type-tile strong{font-size:14px}
 .material-type-tile small{color:#7d8980;font-size:11px}
 @media(max-width:620px){.phase-content-edit{grid-template-columns:1fr}.phase-content-edit select{width:100%}.material-type-grid{gap:8px}.material-type-tile{min-height:105px;padding:12px}.material-type-tile strong{font-size:13px}.material-type-tile small{font-size:10px}.lesson-phase-card{padding:12px}.phase-duration{display:none}}
+
+
+/* Focused lesson-script workspace */
+.lesson-workspace{padding:24px 26px;border:1px solid #e5ece6;border-radius:16px;background:#fff;box-shadow:0 3px 14px rgba(32,64,42,.035)}
+.lesson-workspace-top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+.lesson-workspace-top h2{margin:5px 0 4px;color:#294a35;font-size:21px;letter-spacing:-.035em}
+.lesson-workspace-top p{margin:0;color:#829087;font-size:12px}
+.lesson-workspace-actions{display:flex;align-items:center;gap:8px;flex:none}
+.lesson-quick-fields{display:grid;grid-template-columns:1.2fr 1.2fr 1fr;gap:12px;margin-top:22px}
+.lesson-quick-fields .field>span,.lesson-extra-details .field>span{font-size:10px;font-weight:650}
+.lesson-quick-fields input,.lesson-quick-fields select{min-height:39px}
+.lesson-extra-details{margin-top:14px;border:1px solid #edf1ed;border-radius:10px;background:#fafcfa}
+.lesson-extra-details summary{padding:11px 13px;color:#496b51;font-size:11px;font-weight:700;cursor:pointer;list-style:none}
+.lesson-extra-details summary::-webkit-details-marker{display:none}
+.lesson-extra-details summary:after{content:"＋";float:right;color:#63866a}
+.lesson-extra-details[open] summary:after{content:"−"}
+.lesson-extra-details summary span{margin-left:8px;color:#8b978e;font-size:10px;font-weight:400}
+.lesson-extra-details>.form-grid{padding:0 13px 13px}
+.lesson-plan-divider{height:1px;margin:22px 0 0;background:#edf1ed}
+.lesson-phase-editor{margin-top:22px;padding-top:0;border-top:0}
+.lesson-plan-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.lesson-plan-heading h3{margin:4px 0;color:#294a35;font-size:19px}
+.lesson-plan-heading .subtle{margin:3px 0 0;font-size:11px}
+.lesson-timeline{margin-top:18px;padding-left:36px}
+.lesson-phase-card{margin-bottom:11px;padding:0;border-color:#e6ece7;border-radius:12px;background:#fff;overflow:visible}
+.lesson-phase-card.expanded{border-color:#b8cdbb;box-shadow:0 3px 12px rgba(48,83,56,.06)}
+.lesson-phase-summary{display:flex;align-items:center;gap:13px;width:100%;min-height:76px;padding:13px 15px;border:0;border-radius:12px;background:transparent;color:#345440;text-align:left;cursor:pointer}
+.lesson-phase-summary:hover{background:#fbfdfb}
+.lesson-phase-summary .phase-number{left:-36px;top:17px;width:25px;height:25px}
+.phase-summary-main{display:flex;flex:1;flex-direction:column;gap:4px;min-width:0}
+.phase-summary-main strong{color:#2e4d37;font-size:14px}
+.phase-summary-main small{color:#809087;font-size:10px}
+.phase-summary-main>span{overflow:hidden;color:#627369;font-size:11px;text-overflow:ellipsis;white-space:nowrap}
+.phase-summary-meta{padding:5px 8px;border-radius:15px;background:#f0f5f0;color:#6b8170;font-size:9px;white-space:nowrap}
+.phase-chevron{flex:none;color:#819287;transition:transform .15s}
+.phase-chevron.open{transform:rotate(90deg)}
+.phase-expanded-content{padding:0 15px 15px 53px}
+.phase-edit-row{display:grid;grid-template-columns:1.3fr .7fr 1fr;gap:10px;margin-bottom:12px}
+.phase-edit-row .field input,.phase-edit-row .field select{min-height:36px}
+.phase-expanded-content>.field textarea{min-height:70px}
+.phase-edit-footer{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.phase-edit-footer .delete-button{display:flex;align-items:center;gap:5px}
+.phase-materials{margin-top:14px;padding:12px;border:1px solid #e8eee9;border-radius:9px;background:#f7faf7}
+.phase-materials-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.phase-material-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.phase-material-card{min-height:57px}
+.add-phase-button{width:calc(100% - 36px);margin-left:36px}
+@media(max-width:720px){.lesson-workspace{padding:17px 14px}.lesson-workspace-top{flex-direction:column}.lesson-workspace-actions{width:100%;justify-content:flex-end}.lesson-quick-fields{grid-template-columns:1fr}.phase-expanded-content{padding-left:14px}.phase-edit-row{grid-template-columns:1fr 1fr}.phase-edit-row .field:first-child{grid-column:1/-1}.phase-summary-meta{display:none}}
