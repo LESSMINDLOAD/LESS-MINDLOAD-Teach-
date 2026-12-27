@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
-import { Plus, ShieldCheck, Trash2, ClipboardCopy, Upload, LoaderCircle, Copy, RotateCcw, Settings, X } from 'lucide-react'
+import { Plus, ShieldCheck, Trash2, ClipboardCopy, Upload, LoaderCircle, Settings, X } from 'lucide-react'
 import { createWorker } from 'tesseract.js'
 
 type Course={id:string;name:string;subject:string;grade:string;year:string;students:number;room:string}
@@ -45,7 +45,6 @@ export default function Assessment({courses,courseLabel,courseColor,globalSettin
  const entries=(id:string,kind:'GLN'|'KLN')=>state.grades.filter(g=>g.courseId===courseId&&g.kind===kind&&inSemester(g.date,semester)&&g.grades[id]!==undefined)
  const mean=(id:string,kind:'GLN'|'KLN')=>average(entries(id,kind).map(g=>g.grades[id]))
  const workMean=(id:string)=>average(obs(id).filter(o=>o.rating!==null).map(o=>o.rating as number))
- const weights=()=>state.settings.courseWeights[courseId]||state.settings.defaults
  const slWeights=()=>state.settings.courseSLWeights[courseId]||globalSettings.slWeights
  const slBreakdown=(id:string,q:1|2)=>{const o=obsPeriod(id,q),assigned=state.homeworkAssigned[homeworkKey(q)]||0,missed=o.filter(x=>x.homeworkMissed).length;return {ha:assigned>0?Math.max(0,15-(missed/assigned)*15):null,missed,assigned,mitarbeit:average(o.filter(x=>x.rating!==null).map(x=>x.rating as number)),kln:average(gradesPeriod(id,'KLN',q)),sonstige:average(gradesPeriod(id,'SONSTIGE',q))}}
  const slSuggestion=(id:string,q:1|2)=>{const w=slWeights(),d=slBreakdown(id,q),parts=[{v:d.ha,w:w.hausaufgaben},{v:d.mitarbeit,w:w.mitarbeit},{v:d.kln,w:w.kln},{v:d.sonstige,w:w.sonstige}].filter(x=>x.v!==null&&x.w>0),total=parts.reduce((a,x)=>a+x.w,0);return total?parts.reduce((a,x)=>a+(x.v as number)*x.w,0)/total:null}
@@ -58,7 +57,6 @@ export default function Assessment({courses,courseLabel,courseColor,globalSettin
  const removeStudent=(id:string)=>setState(s=>({...s,students:s.students.map(st=>st.id===id?{...st,courseIds:st.courseIds.filter(x=>x!==courseId)}:st).filter(st=>st.id!==id||st.courseIds.length),grades:s.grades.map(g=>{const grades={...g.grades};delete grades[id];return {...g,grades}}),observations:s.observations.filter(o=>!(o.studentId===id&&o.courseId===courseId)),slNotes:Object.fromEntries(Object.entries(s.slNotes).filter(([k])=>k!==id+'::'+courseId))}))
  const saveEvent=()=>{const detected=semesterForDate(event.date);if(!event.title.trim()||!students.length||!detected)return;setState(s=>({...s,grades:[...s.grades,{id:uid(),courseId,kind:event.kind,number:event.number,title:event.title.trim(),date:event.date,semester:detected,grades:Object.fromEntries(students.filter(st=>event.grades[st.id]!==undefined).map(st=>[st.id,Math.max(0,Math.min(15,event.grades[st.id]))]))}]}));setEvent(e=>({...e,title:'',number:e.number+1,grades:{}}))}
  const saveObservation=(id:string,rating?:number,homework?:boolean)=>setState(s=>{const old=s.observations.find(o=>o.studentId===id&&o.courseId===courseId&&o.date===selectedDate);const next={id:old?.id||uid(),studentId:id,courseId,date:selectedDate,rating:rating??old?.rating??null,homeworkMissed:homework??old?.homeworkMissed??false};return {...s,observations:[...s.observations.filter(o=>o.id!==old?.id&&!(o.studentId===id&&o.courseId===courseId&&o.date===selectedDate)),next]}})
- const setWeight=(part:keyof Weights,value:number)=>patchSettings(s=>({...s,courseWeights:{...s.courseWeights,[courseId]:{...(s.courseWeights[courseId]||s.defaults),[part]:value}}}))
  const startFeedback=(id:string)=>{const m=workMean(id),g=mean(id,'GLN'),k=mean(id,'KLN');setFeedback({studentId:id,text:[m===null?'':'Mitarbeit: '+m.toFixed(1)+' Punkte.',g===null?'':'GLN: '+g.toFixed(1)+' Punkte.',k===null?'':'KLN: '+k.toFixed(1)+' Punkte.'].filter(Boolean).join(' ')+'\n\nStärken und nächste Entwicklungsschritte individuell ergänzen.'})}
  const allGrades=useMemo(()=>state.grades.filter(g=>g.courseId===courseId).sort((a,b)=>b.date.localeCompare(a.date)),[state.grades,courseId])
  const field=(label:string,child:ReactNode)=><label className="field">{label}{child}</label>
