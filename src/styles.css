@@ -299,3 +299,10 @@
 .phase-material-card{min-height:57px}
 .add-phase-button{width:calc(100% - 36px);margin-left:36px}
 @media(max-width:720px){.lesson-workspace{padding:17px 14px}.lesson-workspace-top{flex-direction:column}.lesson-workspace-actions{width:100%;justify-content:flex-end}.lesson-quick-fields{grid-template-columns:1fr}.phase-expanded-content{padding-left:14px}.phase-edit-row{grid-template-columns:1fr 1fr}.phase-edit-row .field:first-child{grid-column:1/-1}.phase-summary-meta{display:none}}
+
+
+/* Clickable lesson rows in the sequence overview */
+.lesson-library-row{display:flex;width:100%;align-items:center;gap:14px;padding:14px 12px;border:0;border-top:1px solid #edf1ed;background:transparent;color:inherit;text-align:left;cursor:pointer}
+.lesson-library-row:hover{background:#f7faf7}
+.lesson-library-row .row-main{flex:1;min-width:0}
+.lesson-library-row .lesson-open-hint{display:flex;align-items:center;gap:5px;color:#52765a;font-size:11px;font-weight:650;white-space:nowrap}
