@@ -516,3 +516,44 @@
  .worksheet-print-sheet .worksheet-print-table td{padding:5px 7px!important}
  .worksheet-print-sheet>footer{margin-top:auto!important;padding-top:7px!important}
 }
+
+
+/* Bildzuschnitt */
+.image-crop-backdrop{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:18px;background:#142018a8}
+.image-crop-dialog{width:min(100%,560px);max-height:92vh;overflow:auto;display:grid;gap:14px;padding:20px;border-radius:14px;background:#fff;box-shadow:0 18px 60px #0004}
+.image-crop-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.image-crop-heading h3{margin:0 0 5px;color:#26382d;font-size:17px}
+.image-crop-heading p{margin:0;color:#77857a;font-size:11px;line-height:1.45}
+.image-crop-preview{width:100%;max-height:340px;overflow:hidden;display:grid;place-items:center;background:repeating-conic-gradient(#edf0ed 0% 25%,#fff 0% 50%) 50% / 18px 18px;border:1px solid #dfe7df;border-radius:8px}
+.image-crop-preview img{display:block;width:100%;height:100%;max-height:340px;object-fit:cover;transform-origin:center;}
+.image-crop-dialog .field{gap:7px}
+.image-crop-dialog input[type=range]{width:100%;accent-color:#477d58}
+.crop-open-button{width:max-content}
+@media(max-width:600px){.image-crop-dialog{padding:15px}.image-crop-preview{max-height:260px}.image-crop-preview img{max-height:260px}}
+
+/* A4: Druckfläche näher an den oberen und linken Seitenrand ziehen */
+@media print{
+ @page{size:A4;margin:0}
+ html,body{width:210mm!important;margin:0!important;padding:0!important;background:#fff!important}
+ .worksheet-print-sheet{
+  box-sizing:border-box!important;
+  width:210mm!important;
+  height:270mm!important;
+  min-height:270mm!important;
+  margin:0!important;
+  padding:6mm 8mm 7mm!important;
+  gap:6mm!important;
+  justify-content:flex-start!important;
+  overflow:hidden!important;
+ }
+ .worksheet-print-sheet>header{gap:4px!important;padding-bottom:7px!important}
+ .worksheet-print-sheet>header strong{font-size:21px!important;line-height:1.2!important}
+ .worksheet-print-sheet .worksheet-meta{padding:2px 0 4px!important;margin-bottom:0!important}
+ .worksheet-print-sheet .worksheet-block{gap:5px!important;padding:7px 9px!important;break-inside:avoid!important}
+ .worksheet-print-sheet .worksheet-print-title{font-size:12px!important;line-height:1.3!important}
+ .worksheet-print-sheet .worksheet-print-content{font-size:10.5px!important;line-height:1.45!important}
+ .worksheet-print-sheet .worksheet-inserted-image{max-height:100mm!important;margin:4px auto!important}
+ .worksheet-print-sheet .worksheet-print-table{margin:3px 0!important;font-size:10px!important}
+ .worksheet-print-sheet .worksheet-print-table td{padding:5px 7px!important}
+ .worksheet-print-sheet>footer{margin-top:auto!important;padding-top:6px!important}
+}
