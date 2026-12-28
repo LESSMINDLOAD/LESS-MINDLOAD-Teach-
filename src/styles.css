@@ -1057,3 +1057,14 @@
 .document-content-editor{min-height:340px;padding:22px 24px;border:1px solid #e5e9e5;border-top:3px solid var(--subject-accent,#789c7e);border-radius:4px;background:#fff;color:#303c33;font-family:Inter,Arial,sans-serif;font-size:14px;line-height:1.8;box-shadow:0 4px 18px rgba(35,55,40,.045);resize:vertical}
 .document-editor>small{color:#7b897e;font-size:10px;line-height:1.5}
 @media(max-width:620px){.document-editor{padding:12px}.document-content-editor{min-height:280px;padding:15px;font-size:13px}}
+
+/* Einheitliche Merkkästen im Merkheft und in der Leseansicht */
+.merktext-callout{padding:15px 17px;border:1px solid var(--subject-accent,#477d58);border-radius:10px;background:color-mix(in srgb,var(--subject-accent,#477d58) 8%,white);color:#171717;font-size:14px;line-height:1.7;overflow-wrap:anywhere}
+.merktext-callout>strong{display:block;margin:0 0 7px;color:var(--subject-accent,#477d58);font-size:14px;font-weight:800;line-height:1.45}
+.merktext-callout>div{color:#171717}
+.merktext-callout .katex-display{margin:10px 0;text-align:left;overflow-x:auto}
+.compiled-merkheft-preview{padding:22px 24px;border:1px solid #e5e9e5;border-radius:8px;background:#fff;color:#171717}
+.compiled-merkheft-preview>h2{margin:0 0 20px;color:#26382c;font-size:23px}
+.compiled-lesson{margin:0 0 22px;padding:0 0 18px;border-bottom:1px solid #e9eee9}
+.compiled-lesson>h3{margin:0 0 12px;color:#26382c;font-size:16px}
+@media(max-width:620px){.compiled-merkheft-preview{padding:15px}.merktext-callout{padding:12px 13px}}
