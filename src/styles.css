@@ -407,3 +407,15 @@
 .material-video-preview{display:block;width:min(100%,850px);max-height:520px;margin:6px auto;border-radius:9px;background:#111}
 .material-video-embed{width:min(100%,850px);margin:5px auto;aspect-ratio:16/9;background:#111;border-radius:9px;overflow:hidden}
 .material-video-embed iframe{width:100%;height:100%;border:0}
+
+.worksheet-print-pages{display:none}
+.note-preview{border-left-color:var(--subject-accent,#789c7e)}
+@media print{
+ .worksheet-sheet:not(.worksheet-print-sheet){display:none!important}
+ .worksheet-print-pages{display:block!important;visibility:visible!important}
+ .worksheet-print-sheet{position:relative!important;left:auto!important;top:auto!important;width:210mm!important;min-height:297mm!important;margin:0!important;padding:16mm 17mm 13mm!important;display:flex!important;page-break-after:always!important;break-after:page!important}
+ .worksheet-print-sheet:last-child{page-break-after:auto!important;break-after:auto!important}
+ .worksheet-print-sheet *{visibility:visible!important}
+ .worksheet-print-title{color:#222;font-size:13px}
+ .worksheet-print-content{white-space:pre-wrap;color:#303830;font-size:11px;line-height:1.55}
+}
