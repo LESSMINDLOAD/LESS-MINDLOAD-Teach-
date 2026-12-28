@@ -1036,3 +1036,14 @@
 .lesson-readonly-merktext-body{margin-top:10px;color:#405247;font-size:13px;line-height:1.65;overflow-wrap:anywhere}
 .lesson-readonly-merktext-body .katex-display{margin:9px 0;text-align:left}
 .lesson-readonly-merktext-body .katex{font-size:1.02em}
+
+
+/* Einheitliches Merktext-Design in gespeicherten Ansichten */
+.lesson-readonly-merktext{--merktext-accent:var(--subject-accent,#789c7e);padding:16px 17px;border:1px solid #dfe8df;border-radius:11px;background:#fff;box-shadow:0 2px 8px rgba(37,68,45,.035)}
+.lesson-readonly-merktext-heading{padding-bottom:10px;border-bottom:1px solid #edf1ed;color:var(--merktext-accent)}
+.lesson-readonly-merktext-heading strong{font-size:13px;color:#304638}
+.lesson-readonly-merktext-heading span{padding:4px 8px;border-radius:5px;background:#edf5ee;color:var(--merktext-accent);font-size:9px;font-weight:800;letter-spacing:.09em}
+.lesson-readonly-merktext-body{margin-top:12px;padding:13px 15px;border-left:3px solid var(--merktext-accent);border-radius:0 8px 8px 0;background:#f7faf7;color:#34483a;font-size:13px;line-height:1.75;overflow-wrap:anywhere}
+.lesson-readonly-merktext-body p{margin:0 0 9px}.lesson-readonly-merktext-body p:last-child{margin-bottom:0}.lesson-readonly-merktext-body strong{color:var(--merktext-accent);font-weight:750}
+.lesson-readonly-merktext-body .katex-display{margin:12px 0;padding:7px 9px;border-radius:6px;background:#fff;text-align:left;overflow-x:auto}.lesson-readonly-merktext-body .katex{font-size:1.04em}
+@media(max-width:620px){.lesson-readonly-merktext{padding:12px}.lesson-readonly-merktext-body{padding:11px;font-size:12px}}
