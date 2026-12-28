@@ -852,3 +852,43 @@
     page-break-after: auto !important;
   }
 }
+
+
+/* Natürlicher PDF-Umbruch: keine künstliche Fünf-Blöcke-Seitenaufteilung */
+@media print {
+  body[data-print-mode="teacher"] .worksheet-print-pages,
+  body[data-print-mode="student"] .worksheet-print-pages {
+    display: block !important;
+    position: static !important;
+    width: 210mm !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  body[data-print-mode="teacher"] .worksheet-print-sheet,
+  body[data-print-mode="student"] .worksheet-print-sheet {
+    display: flex !important;
+    position: static !important;
+    width: 210mm !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 8mm 9mm !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    gap: 4mm !important;
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+    break-before: auto !important;
+    page-break-before: auto !important;
+    break-after: auto !important;
+    page-break-after: auto !important;
+  }
+  .worksheet-print-sheet .worksheet-block {
+    flex: 0 0 auto !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+}
