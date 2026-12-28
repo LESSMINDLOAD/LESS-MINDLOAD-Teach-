@@ -1068,3 +1068,20 @@
 .compiled-lesson{margin:0 0 22px;padding:0 0 18px;border-bottom:1px solid #e9eee9}
 .compiled-lesson>h3{margin:0 0 12px;color:#26382c;font-size:16px}
 @media(max-width:620px){.compiled-merkheft-preview{padding:15px}.merktext-callout{padding:12px 13px}}
+
+
+/* Merktext: eingebettete Bilder, Graphen und Diagramme */
+.merktext-media-tools{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:18px 0 12px;padding:14px;border:1px solid #dfe8e1;border-radius:12px;background:#f8faf8}
+.merktext-media-tools>div:first-child{display:grid;gap:4px}
+.merktext-media-tools strong{color:#294334;font-size:14px}
+.merktext-media-tools small{color:#77877c;font-size:12px}
+.merktext-media-block{display:grid;gap:10px;margin:12px 0;padding:14px;border:1px solid #dfe8e1;border-radius:12px;background:#fff}
+.merktext-media-block-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.merktext-media-block-head strong{color:#477d58}
+.merktext-inserted-visual{display:block;width:auto;max-width:100%;max-height:340px;object-fit:contain;margin:4px auto;border-radius:8px}
+.merktext-media-render{display:grid;gap:14px;margin-top:12px}
+.merktext-media-figure{margin:0;padding:10px;border:1px solid #e1e9e2;border-radius:10px;background:#fff;break-inside:avoid}
+.merktext-media-figure img{display:block;width:auto;max-width:100%;max-height:360px;object-fit:contain;margin:0 auto}
+.merktext-media-figure figcaption{margin-top:8px;color:#66766b;font-size:.9em;text-align:center;line-height:1.45}
+.merktext-media-loading{padding:18px;color:#7a887e;text-align:center;font-size:13px}
+@media print{.merktext-media-figure{break-inside:avoid}.merktext-media-figure img{max-height:150mm}}
