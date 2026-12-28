@@ -16,7 +16,9 @@
     "react-dom": "latest",
     "lucide-react": "latest",
     "tesseract.js": "^6.0.1",
-    "katex": "^0.16.22"
+    "katex": "^0.16.22",
+    "jspdf": "^3.0.3",
+    "jspdf-autotable": "^5.0.2"
   },
   "devDependencies": {
     "@types/react": "latest",
