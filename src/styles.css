@@ -660,3 +660,15 @@
     page-break-after: auto !important;
   }
 }
+
+
+/* LaTeX-Formeleditor und Ausgabe */
+.worksheet-formula-editor{display:grid;gap:8px}
+.worksheet-formula-editor textarea{min-height:74px!important;padding:9px!important;border:1px solid #dfe7df!important;border-radius:6px!important;background:#fff!important;color:#26352d!important;font-family:ui-monospace,SFMono-Regular,Consolas,monospace!important;font-size:12px!important;text-align:left!important}
+.worksheet-formula-preview{display:grid;gap:7px;min-height:54px;padding:12px;border:1px solid #e6ebe6;border-radius:6px;background:#fafcf9}
+.worksheet-formula-preview>small{color:#879187;font-size:9px;text-transform:uppercase;letter-spacing:.06em}
+.worksheet-formula-preview>.katex-display{margin:4px 0}
+.worksheet-formula-editor>p{margin:0;color:#7a887e;font-size:10px}
+.worksheet-formula-render{display:flex;justify-content:center;align-items:center;min-height:34px;padding:5px 0;color:#202720;overflow-wrap:anywhere}
+.worksheet-formula-render .katex-display{max-width:100%;margin:0;overflow-x:auto;overflow-y:hidden}
+@media print{.worksheet-formula-render{font-size:12pt!important}.worksheet-formula-render .katex{font-size:1.05em!important}}
