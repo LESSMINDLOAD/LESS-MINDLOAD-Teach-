@@ -993,3 +993,36 @@
 .merktext-live-formula .katex-display{margin:5px 0}
 .merktext-live-formula:empty{color:#8a968e}
 @media(max-width:420px){.phase-edit-footer .delete-button{font-size:11px !important;padding:8px 8px !important;gap:4px !important}.phase-edit-footer .edit-button{font-size:11px !important;padding:8px 8px !important}}
+
+
+/* Fertige Stundenplanung: bewusst als ruhige, schreibgeschützte Ablaufkarte */
+.lesson-readonly-hero h2{margin:7px 0 8px;color:#234a36;font-size:26px;letter-spacing:-.035em}
+.lesson-readonly-hero>p{margin:0;color:#7a897f;font-size:13px}
+.lesson-readonly-goal{margin-top:18px;padding:13px 15px;border-left:3px solid #789c7e;border-radius:7px;background:#f6faf6}
+.lesson-readonly-goal strong{color:#477d58;font-size:11px}
+.lesson-readonly-goal p{margin:5px 0 0;color:#42564a;font-size:13px;line-height:1.55}
+.lesson-readonly-total{display:inline-flex;margin-top:16px;padding:8px 13px;border-radius:20px;background:#edf5ee;color:#477653;font-size:12px;font-weight:750}
+.lesson-readonly-timeline{display:grid;gap:0}
+.lesson-readonly-phase{display:grid;grid-template-columns:34px minmax(0,1fr);gap:13px;padding:18px 0;border-top:1px solid #edf1ed}
+.lesson-readonly-phase-number{width:30px;height:30px;display:grid;place-items:center;border-radius:10px;background:#edf5ee;color:#477653;font-size:12px;font-weight:800}
+.lesson-readonly-phase-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.lesson-readonly-phase-heading h3{margin:1px 0 0;color:#2c4735;font-size:16px}
+.lesson-readonly-phase-heading span{color:#6e8174;font-size:11px;font-weight:650;white-space:nowrap}
+.lesson-readonly-phase-main>p{margin:8px 0 0;color:#53645a;font-size:13px;line-height:1.6;white-space:pre-wrap}
+.lesson-readonly-materials{display:grid;gap:7px;margin-top:13px}
+.lesson-readonly-materials>strong{color:#718078;font-size:10px;text-transform:uppercase;letter-spacing:.08em}
+.lesson-readonly-material{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:1px solid #e3ebe4;border-radius:9px;background:#fbfdfb;color:#416b54;text-align:left}
+.lesson-readonly-material>span{display:grid;gap:3px;flex:1;min-width:0}
+.lesson-readonly-material b{color:#34483a;font-size:12px}
+.lesson-readonly-material small{color:#89958d;font-size:10px;overflow-wrap:anywhere}
+.lesson-readonly-actions{display:flex;justify-content:flex-start;margin:0 0 24px}
+.saved-merktext-card{margin-top:13px;padding:16px;border:1px solid #e0e9e1;border-radius:11px;background:#fff}
+.saved-merktext-heading{display:flex;align-items:center;gap:9px;color:#477653}
+.saved-merktext-heading>div{display:grid;gap:3px;flex:1;min-width:0}
+.saved-merktext-heading strong{color:#304638;font-size:13px}
+.saved-merktext-heading small{color:#89958d;font-size:10px}
+.saved-merktext-label{padding:4px 7px;border-radius:5px;background:#edf5ee;color:#477653;font-size:9px;font-weight:800;letter-spacing:.07em}
+.saved-merktext-body{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;margin-top:13px;padding:13px;border-left:3px solid #789c7e;border-radius:7px;background:#f7faf7;color:#34483a;font-size:13px;line-height:1.65}
+.saved-merktext-body>strong{color:#477d58}
+.saved-merktext-body .katex-display{margin:8px 0;text-align:left}
+@media(max-width:620px){.lesson-readonly-hero h2{font-size:23px}.lesson-readonly-phase-heading{align-items:flex-start;flex-direction:column;gap:4px}.saved-merktext-body{grid-template-columns:1fr;gap:5px}}
