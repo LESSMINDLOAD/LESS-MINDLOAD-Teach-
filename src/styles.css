@@ -983,3 +983,13 @@
 .phase-edit-footer .delete-button{flex:0 0 auto;min-height:38px;padding:8px 12px;border:1px solid #eadbd7;border-radius:9px;background:#fff;color:#a45e50;font-size:12px;font-weight:600;line-height:1.2;white-space:nowrap;word-break:normal}
 .phase-edit-footer .edit-button{flex:0 0 auto;min-height:38px;padding:8px 12px;font-size:12px;white-space:nowrap}
 @media(max-width:620px){.merktext-formula-tools{grid-template-columns:1fr}.merktext-formula-tools .edit-button{justify-self:start}.phase-edit-footer{align-items:center;justify-content:space-between;gap:8px}.phase-edit-footer .delete-button{font-size:12px;padding:8px 10px}}
+
+
+/* Mobile-Feinschliff: Phasenaktionen bleiben kompakt und einzeilig */
+.phase-edit-footer{display:flex !important;flex-direction:row !important;align-items:center !important;justify-content:space-between !important;flex-wrap:nowrap !important;gap:8px !important;width:100% !important}
+.phase-edit-footer .delete-button{display:inline-flex !important;align-items:center !important;justify-content:center !important;gap:6px !important;width:auto !important;height:auto !important;min-width:0 !important;min-height:38px !important;flex:0 1 auto !important;padding:8px 11px !important;white-space:nowrap !important;overflow-wrap:normal !important;word-break:keep-all !important;font-size:12px !important;line-height:1.15 !important}
+.phase-edit-footer .edit-button{display:inline-flex !important;align-items:center !important;justify-content:center !important;flex:0 0 auto !important;min-height:38px !important;padding:8px 11px !important;white-space:nowrap !important}
+.merktext-live-formula{min-height:42px;display:flex;align-items:center;justify-content:flex-start;overflow-x:auto;font-size:17px;color:#34483a}
+.merktext-live-formula .katex-display{margin:5px 0}
+.merktext-live-formula:empty{color:#8a968e}
+@media(max-width:420px){.phase-edit-footer .delete-button{font-size:11px !important;padding:8px 8px !important;gap:4px !important}.phase-edit-footer .edit-button{font-size:11px !important;padding:8px 8px !important}}
