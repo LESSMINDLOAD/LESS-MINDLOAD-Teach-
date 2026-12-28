@@ -448,3 +448,29 @@
 
 .library-board-materials{margin:18px 0 20px;padding:14px;border:1px solid #e3ebe4;border-left:3px solid #789c7e;border-radius:9px;background:#fafcfa}
 .library-board-materials h3{margin:0;color:#405b49;font-size:13px}
+
+
+/* Worksheet media, formulas and tables are neutral content blocks */
+.worksheet-image,.worksheet-diagram,.worksheet-table,.worksheet-formula{border-left:0!important}
+.worksheet-image,.worksheet-diagram,.worksheet-table{background:#fff}
+.worksheet-formula textarea{border:0;background:#fff;color:#202720;font-size:17px;font-weight:600;text-align:center}
+.worksheet-visual-editor{display:grid;gap:8px}
+.worksheet-visual-editor .field{margin:0}
+.worksheet-visual-editor input[type=file]{max-width:100%;font-size:10px}
+.worksheet-inserted-image{display:block;width:auto;max-width:100%;max-height:360px;object-fit:contain;margin:8px auto;background:#fff}
+.worksheet-table-editor{display:grid;gap:8px}
+.worksheet-table-size{display:flex;gap:12px;flex-wrap:wrap}
+.worksheet-table-size label{display:flex;align-items:center;gap:6px;color:#6b796e;font-size:10px}
+.worksheet-table-size input{width:58px;padding:5px;border:1px solid #dfe7df;border-radius:5px}
+.worksheet-table-scroll{max-width:100%;overflow-x:auto}
+.worksheet-edit-table,.worksheet-print-table{width:100%;border-collapse:collapse;table-layout:fixed}
+.worksheet-edit-table td,.worksheet-print-table td{min-width:70px;border:1px solid #aeb9af;padding:0}
+.worksheet-edit-table input{width:100%;min-width:70px;padding:8px;border:0;border-radius:0;background:#fff;color:#26352a;font-size:10px}
+.worksheet-edit-table tr:first-child input{font-weight:700;background:#f5f7f5}
+.worksheet-print-table{margin:8px 0;color:#222;font-size:11px}
+.worksheet-print-table td{padding:7px 8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.worksheet-image .worksheet-block-tools,.worksheet-diagram .worksheet-block-tools,.worksheet-table .worksheet-block-tools,.worksheet-formula .worksheet-block-tools{border-bottom:0}
+@media print{
+ .worksheet-inserted-image{max-height:115mm;break-inside:avoid}
+ .worksheet-print-table{break-inside:avoid}
+}
