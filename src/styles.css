@@ -817,3 +817,38 @@
   .worksheet-print-sheet .worksheet-formula-render { font-size: 13pt !important; }
   .worksheet-print-sheet > footer { display: none !important; }
 }
+
+
+/* Safari/iOS-PDF: Seitenhöhe bewusst unter A4 halten, Umbruch nur zwischen Blättern */
+@media print {
+  body[data-print-mode="teacher"] .worksheet-print-pages,
+  body[data-print-mode="student"] .worksheet-print-pages {
+    position: static !important;
+    display: block !important;
+    width: 210mm !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  body[data-print-mode="teacher"] .worksheet-print-sheet,
+  body[data-print-mode="student"] .worksheet-print-sheet {
+    display: flex !important;
+    position: relative !important;
+    width: 210mm !important;
+    height: 280mm !important;
+    min-height: 280mm !important;
+    max-height: 280mm !important;
+    margin: 0 !important;
+    padding: 8mm 9mm !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+    break-before: auto !important;
+    page-break-before: auto !important;
+    break-after: page !important;
+    page-break-after: always !important;
+  }
+  body[data-print-mode="teacher"] .worksheet-print-sheet:last-child,
+  body[data-print-mode="student"] .worksheet-print-sheet:last-child {
+    break-after: auto !important;
+    page-break-after: auto !important;
+  }
+}
