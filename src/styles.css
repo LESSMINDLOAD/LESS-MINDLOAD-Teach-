@@ -721,3 +721,15 @@
     justify-content: space-between !important;
   }
 }
+
+
+/* LaTeX in einzelnen Tabellenzellen */
+.worksheet-table-cell-editor{display:grid;gap:4px;min-width:105px}
+.worksheet-table-cell-editor textarea{width:100%;min-height:42px;resize:vertical;padding:6px;border:1px solid #dfe7df;border-radius:4px;background:#fff;color:#26352d;font:11px/1.35 ui-monospace,SFMono-Regular,Consolas,monospace}
+.worksheet-table-cell-preview{min-height:24px;padding:5px 3px;overflow-x:auto;border-top:1px dashed #e2e8e2;color:#25332a;text-align:center;background:#fafcf9}
+.worksheet-table-cell-render{display:inline-block;max-width:100%;vertical-align:middle}
+.worksheet-table-cell-render .katex{font-size:1em}
+@media print{
+ .worksheet-table-cell-render{white-space:normal}
+ .worksheet-print-table td{vertical-align:middle}
+}
