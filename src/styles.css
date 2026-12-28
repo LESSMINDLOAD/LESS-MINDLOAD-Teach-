@@ -733,3 +733,25 @@
  .worksheet-table-cell-render{white-space:normal}
  .worksheet-print-table td{vertical-align:middle}
 }
+
+
+/* Letzte Druckabstimmung: Schrift eine Stufe größer, nutzbare Fläche vergrößert */
+@media print {
+  body[data-print-mode="teacher"] .worksheet-print-sheet,
+  body[data-print-mode="student"] .worksheet-print-sheet {
+    padding: 8mm 9mm 8mm !important;
+    gap: 4mm !important;
+  }
+  .worksheet-print-sheet > header { gap: 5px !important; padding-bottom: 8px !important; }
+  .worksheet-print-sheet > header span { font-size: 11px !important; }
+  .worksheet-print-sheet > header strong { font-size: 22px !important; }
+  .worksheet-print-sheet .worksheet-meta { font-size: 11px !important; }
+  .worksheet-print-sheet .worksheet-block { gap: 6px !important; padding: 7px 8px !important; }
+  .worksheet-print-sheet .worksheet-print-title { font-size: 13px !important; line-height: 1.35 !important; }
+  .worksheet-print-sheet .worksheet-print-content { font-size: 11.5px !important; line-height: 1.5 !important; }
+  .worksheet-print-sheet .worksheet-choice-print,
+  .worksheet-print-sheet .worksheet-matching-print p { font-size: 12px !important; line-height: 1.5 !important; }
+  .worksheet-print-sheet .worksheet-print-table { font-size: 11px !important; }
+  .worksheet-print-sheet .worksheet-print-table td { padding: 6px 7px !important; }
+  .worksheet-print-sheet .worksheet-formula-render { font-size: 13pt !important; }
+}
