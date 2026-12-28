@@ -114,7 +114,7 @@ create table if not exists public.unit_documents (
   title text not null,
   content text not null default '',
   status text not null default 'draft' check (status in ('draft','finalized','conducted')),
-  source_material_ids uuid[] not null default '{}',
+  source_material_ids text[] not null default '{}',
   source_fingerprint text not null default '',
   stale boolean not null default false,
   created_at timestamptz not null default now(),
