@@ -474,3 +474,17 @@
  .worksheet-inserted-image{max-height:115mm;break-inside:avoid}
  .worksheet-print-table{break-inside:avoid}
 }
+
+
+/* Zuordnungsaufgaben */
+.worksheet-matching-editor{display:grid;gap:8px}
+.worksheet-matching-editor>p{margin:0;color:#7a887e;font-size:10px;line-height:1.5}
+.worksheet-matching-row{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(0,1fr) 28px;align-items:center;gap:6px}
+.worksheet-matching-row>span{color:#7d897f;font-size:10px;text-align:center}
+.worksheet-matching-row input{width:100%;min-width:0;padding:8px;border:1px solid #e1e8e1;border-radius:5px;background:#fff;font-size:10px}
+.worksheet-matching-row button{display:grid;place-items:center;width:27px;height:28px;border:1px solid #e5e9e5;border-radius:5px;background:#fff;color:#65766a}
+.worksheet-matching-print{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.worksheet-matching-print>div{display:grid;align-content:start;gap:7px}
+.worksheet-matching-print p{min-height:26px;margin:0;padding:5px 7px;border:1px solid #cfd7cf;border-radius:3px;color:#303830;font-size:11px;line-height:1.4}
+.worksheet-matching-print>div:last-child p{margin-left:12px}
+@media(max-width:520px){.worksheet-matching-row{grid-template-columns:20px 1fr 1fr 25px;gap:4px}.worksheet-matching-row input{padding:7px 4px;font-size:9px}}
