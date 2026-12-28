@@ -445,3 +445,6 @@
  body[data-print-mode="material"] .worksheet-print-pages{display:none!important}
  body[data-print-mode="material"] .material-print-sheet{display:block!important}
 }
+
+.library-board-materials{margin:18px 0 20px;padding:14px;border:1px solid #e3ebe4;border-left:3px solid #789c7e;border-radius:9px;background:#fafcfa}
+.library-board-materials h3{margin:0;color:#405b49;font-size:13px}
