@@ -933,3 +933,40 @@
     page-break-inside: avoid !important;
   }
 }
+
+
+/* Druckansicht: Bildschirm-Container vollständig aus dem Seitenlayout nehmen */
+@media print {
+  body[data-print-mode="teacher"] .app-shell,
+  body[data-print-mode="student"] .app-shell,
+  body[data-print-mode="teacher"] .content,
+  body[data-print-mode="student"] .content,
+  body[data-print-mode="teacher"] .material-editor,
+  body[data-print-mode="student"] .material-editor,
+  body[data-print-mode="teacher"] .worksheet-builder,
+  body[data-print-mode="student"] .worksheet-builder {
+    display: block !important;
+    width: 210mm !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #fff !important;
+    transform: none !important;
+  }
+  body[data-print-mode="teacher"] .content,
+  body[data-print-mode="student"] .content {
+    position: static !important;
+    inset: auto !important;
+  }
+  body[data-print-mode="teacher"] .worksheet-print-pages,
+  body[data-print-mode="student"] .worksheet-print-pages {
+    margin: 0 !important;
+    padding: 0 !important;
+    left: 0 !important;
+    right: auto !important;
+  }
+}
