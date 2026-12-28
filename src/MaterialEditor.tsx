@@ -28,7 +28,7 @@ export default function MaterialEditor({material,subject,onBack,onSave,onUpload}
  const [uploadName,setUploadName]=useState(material.fileName||'')
  const [mediaPreview,setMediaPreview]=useState('')
  const [uploading,setUploading]=useState(false)
- useEffect(()=>{if(!material.fileKey)return;let active=true,objectUrl='';const request=indexedDB.open('less-mindload-files',1);request.onsuccess=()=>{const db=request.result;const get=db.transaction('files','readonly').objectStore('files').get(material.fileKey);get.onsuccess=()=>{if(active&&get.result instanceof Blob){objectUrl=URL.createObjectURL(get.result);setMediaPreview(objectUrl)}};db.close()};return()=>{active=false;if(objectUrl)URL.revokeObjectURL(objectUrl)}},[material.fileKey])
+ useEffect(()=>{const fileKey=material.fileKey;if(!fileKey)return;let active=true,objectUrl='';const request=indexedDB.open('less-mindload-files',1);request.onsuccess=()=>{const db=request.result;const get=db.transaction('files','readonly').objectStore('files').get(fileKey);get.onsuccess=()=>{if(active&&get.result instanceof Blob){objectUrl=URL.createObjectURL(get.result);setMediaPreview(objectUrl)}};db.close()};return()=>{active=false;if(objectUrl)URL.revokeObjectURL(objectUrl)}},[material.fileKey])
  const subjectColor=subject==='Mathematik'?'#b34c4c':'#477d58'
  const updateExperiment=(key:string,value:string)=>setExperiment((old:any)=>({...old,[key]:value}))
  const addBlock=(type:BlockKind)=>setBlocks(old=>[...old,newBlock(type)])
