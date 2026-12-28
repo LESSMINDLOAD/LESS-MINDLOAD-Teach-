@@ -892,3 +892,44 @@
     page-break-inside: avoid !important;
   }
 }
+
+
+/* PDF-Feinpositionierung: echter Blockfluss statt Flex-Fragmentierung */
+@media print {
+  @page { size: A4 portrait; margin: 0 !important; }
+  html, body, #root { width: 210mm !important; margin: 0 !important; padding: 0 !important; }
+  body[data-print-mode="teacher"] .worksheet-print-pages,
+  body[data-print-mode="student"] .worksheet-print-pages {
+    display: block !important;
+    position: static !important;
+    width: 210mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  body[data-print-mode="teacher"] .worksheet-print-sheet,
+  body[data-print-mode="student"] .worksheet-print-sheet {
+    display: block !important;
+    position: static !important;
+    width: 210mm !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 4mm 5mm !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+    break-before: auto !important;
+    page-break-before: auto !important;
+    break-after: auto !important;
+    page-break-after: auto !important;
+  }
+  .worksheet-print-sheet > header,
+  .worksheet-print-sheet .worksheet-meta,
+  .worksheet-print-sheet .worksheet-block { flex: none !important; }
+  .worksheet-print-sheet .worksheet-block {
+    display: block !important;
+    margin: 0 0 4mm !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+}
