@@ -130,7 +130,8 @@ create index if not exists idx_unit_documents_owner_unit on public.unit_document
 alter table public.materials add column if not exists phase_id uuid;
 alter table public.materials add column if not exists content text not null default '';
 alter table public.materials add column if not exists updated_at timestamptz not null default now();
-\n-- Enable RLS and owner-only access for every personal table.
+
+-- Enable RLS and owner-only access for every personal table.
 do $$
 declare t text;
 begin
