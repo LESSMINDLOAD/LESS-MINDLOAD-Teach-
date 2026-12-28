@@ -102,11 +102,39 @@ create table if not exists public.ai_messages (
   created_at timestamptz not null default now()
 );
 
--- Enable RLS and owner-only access for every personal table.
+
+-- Reusable documents generated from lesson materials (compiled book, KLN, GLN).
+create table if not exists public.unit_documents (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  unit_id uuid not null references public.units(id) on delete cascade,
+  lesson_id uuid references public.lessons(id) on delete set null,
+  phase_id uuid,
+  kind text not null check (kind in ('compiled-book','kln','gln')),
+  title text not null,
+  content text not null default '',
+  status text not null default 'draft' check (status in ('draft','finalized','conducted')),
+  source_material_ids uuid[] not null default '{}',
+  source_fingerprint text not null default '',
+  stale boolean not null default false,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+alter table public.unit_documents enable row level security;
+drop policy if exists owner_all on public.unit_documents;
+create policy owner_all on public.unit_documents for all to authenticated
+  using (user_id = auth.uid()) with check (user_id = auth.uid());
+create index if not exists idx_unit_documents_owner_unit on public.unit_documents(user_id, unit_id);
+
+-- Keep the phase relationship explicit while preserving existing material rows.
+alter table public.materials add column if not exists phase_id uuid;
+alter table public.materials add column if not exists content text not null default '';
+alter table public.materials add column if not exists updated_at timestamptz not null default now();
+\n-- Enable RLS and owner-only access for every personal table.
 do $$
 declare t text;
 begin
-  foreach t in array array['teacher_profile','courses','timetable_slots','days_off','units','lessons','materials','ai_conversations','ai_messages']
+  foreach t in array array['teacher_profile','courses','timetable_slots','days_off','units','lessons','materials','unit_documents','ai_conversations','ai_messages']
   loop
     execute format('alter table public.%I enable row level security', t);
     execute format('drop policy if exists owner_all on public.%I', t);
