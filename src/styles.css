@@ -1026,3 +1026,13 @@
 .saved-merktext-body>strong{color:#477d58}
 .saved-merktext-body .katex-display{margin:8px 0;text-align:left}
 @media(max-width:620px){.lesson-readonly-hero h2{font-size:23px}.lesson-readonly-phase-heading{align-items:flex-start;flex-direction:column;gap:4px}.saved-merktext-body{grid-template-columns:1fr;gap:5px}}
+
+
+/* Vollständige Merktexte direkt in der schreibgeschützten Stundenansicht */
+.lesson-readonly-merktext{margin-top:5px;padding:13px 14px;border:1px solid #e1eae2;border-radius:9px;background:#f8fbf8}
+.lesson-readonly-merktext-heading{display:flex;align-items:center;gap:8px;color:#477653}
+.lesson-readonly-merktext-heading strong{flex:1;color:#34483a;font-size:12px}
+.lesson-readonly-merktext-heading span{padding:3px 6px;border-radius:4px;background:#e8f1e9;color:#477653;font-size:9px;font-weight:800;letter-spacing:.07em}
+.lesson-readonly-merktext-body{margin-top:10px;color:#405247;font-size:13px;line-height:1.65;overflow-wrap:anywhere}
+.lesson-readonly-merktext-body .katex-display{margin:9px 0;text-align:left}
+.lesson-readonly-merktext-body .katex{font-size:1.02em}
