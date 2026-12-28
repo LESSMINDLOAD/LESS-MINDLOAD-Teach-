@@ -755,3 +755,65 @@
   .worksheet-print-sheet .worksheet-print-table td { padding: 6px 7px !important; }
   .worksheet-print-sheet .worksheet-formula-render { font-size: 13pt !important; }
 }
+
+
+/* Stabiler Mehrseiten-Druck: Druckseiten im normalen Dokumentfluss halten */
+@media print {
+  @page { size: A4 portrait; margin: 0; }
+  html, body, #root { width: 210mm !important; margin: 0 !important; padding: 0 !important; }
+  body[data-print-mode="teacher"] .worksheet-print-pages,
+  body[data-print-mode="student"] .worksheet-print-pages {
+    display: block !important;
+    position: static !important;
+    width: 210mm !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+  body[data-print-mode="teacher"] .worksheet-print-sheet,
+  body[data-print-mode="student"] .worksheet-print-sheet {
+    display: flex !important;
+    position: relative !important;
+    box-sizing: border-box !important;
+    width: 210mm !important;
+    height: 297mm !important;
+    min-height: 297mm !important;
+    max-height: 297mm !important;
+    margin: 0 !important;
+    padding: 8mm 9mm !important;
+    overflow: hidden !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: stretch !important;
+    gap: 4mm !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    break-before: auto !important;
+    page-break-before: auto !important;
+    break-after: page !important;
+    page-break-after: always !important;
+  }
+  body[data-print-mode="teacher"] .worksheet-print-sheet:last-child,
+  body[data-print-mode="student"] .worksheet-print-sheet:last-child {
+    break-after: auto !important;
+    page-break-after: auto !important;
+  }
+  .worksheet-print-sheet > header,
+  .worksheet-print-sheet .worksheet-meta,
+  .worksheet-print-sheet .worksheet-block { flex: 0 0 auto !important; }
+  .worksheet-print-sheet > header { gap: 5px !important; padding-bottom: 8px !important; }
+  .worksheet-print-sheet > header span { font-size: 11px !important; }
+  .worksheet-print-sheet > header strong { font-size: 22px !important; line-height: 1.2 !important; }
+  .worksheet-print-sheet .worksheet-meta { display: flex !important; flex-direction: row !important; justify-content: space-between !important; align-items: center !important; width: 100% !important; margin: 0 !important; padding: 0 0 2mm !important; font-size: 11px !important; white-space: nowrap !important; }
+  .worksheet-print-sheet .worksheet-block { gap: 6px !important; padding: 7px 8px !important; break-inside: avoid !important; page-break-inside: avoid !important; }
+  .worksheet-print-sheet .worksheet-print-title { font-size: 13px !important; line-height: 1.35 !important; }
+  .worksheet-print-sheet .worksheet-print-content { font-size: 11.5px !important; line-height: 1.5 !important; }
+  .worksheet-print-sheet .worksheet-choice-print,
+  .worksheet-print-sheet .worksheet-matching-print p { font-size: 12px !important; line-height: 1.5 !important; }
+  .worksheet-print-sheet .worksheet-print-table { margin: 3px 0 !important; font-size: 11px !important; }
+  .worksheet-print-sheet .worksheet-print-table td { padding: 6px 7px !important; }
+  .worksheet-print-sheet .worksheet-inserted-image { max-height: 95mm !important; margin: 3px auto !important; }
+  .worksheet-print-sheet .worksheet-formula-render { font-size: 13pt !important; }
+  .worksheet-print-sheet > footer { display: none !important; }
+}
