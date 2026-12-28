@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import Assessment from './Assessment'
 import MaterialEditor from './MaterialEditor'
-import { ArrowLeft, ArrowRight, BookOpen, CalendarClock, CalendarDays, Check, FileText, GraduationCap, LayoutDashboard, Plus, Trash2, Sparkles, ShieldCheck, Send, Settings, Image, Video, FlaskConical, ClipboardList, Presentation } from 'lucide-react'
+import { ArrowLeft, ArrowRight, BookOpen, CalendarClock, CalendarDays, Check, FileText, GraduationCap, LayoutDashboard, Plus, Trash2, Sparkles, ShieldCheck, Send, Settings, FlaskConical, ClipboardList } from 'lucide-react'
 
 type Course={id:string;name:string;subject:string;grade:string;year:string;students:number;room:string;annualPlan?:string}
 type Slot={id:string;day:number;period:number;courseId:string;start:string;end:string}
