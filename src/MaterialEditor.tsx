@@ -74,7 +74,6 @@ export default function MaterialEditor({material,subject,merktextSources,onBack,
   const left=12,right=198,usable=right-left,bottom=284;let y=12;
   const accent=subjectColor;
   const addPage=()=>{doc.addPage();y=12};
-  const ensure=(height:number)=>{if(y+height>bottom)addPage()};
   const imageData=async(url:string)=>new Promise<string|undefined>(resolve=>{const img=new window.Image();img.onload=()=>{try{const canvas=document.createElement('canvas');canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;const ctx=canvas.getContext('2d');if(!ctx){resolve(undefined);return}ctx.drawImage(img,0,0);resolve(canvas.toDataURL('image/png'))}catch{resolve(undefined)}};img.onerror=()=>resolve(undefined);img.src=url});
   doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(accent);doc.text(subject.toUpperCase(),left,y);y+=6;
   doc.setTextColor(25,35,29);doc.setFontSize(21);doc.text(title||'Arbeitsblatt',left,y);y+=5;
