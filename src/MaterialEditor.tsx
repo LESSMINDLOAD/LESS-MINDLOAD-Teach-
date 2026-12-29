@@ -174,7 +174,6 @@ export default function MaterialEditor({material,subject,merktextSources,onBack,
   <div className="form-actions"><button className="secondary-button" onClick={onBack}>Abbrechen</button><button className="primary-button" disabled={!title.trim()||(kind==='Video'&&!description.trim())||uploading} onClick={save}><Save size={14}/> Material speichern</button></div>
  </section>
 }
-))return katex.renderToString(part.slice(1,-1),{displayMode:false,throwOnError:false,strict:'ignore'});return part.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br/>')}).join('')
 const isLatexCell=(source:string)=>/\\[a-zA-Z]+|\$[^$]+\$/.test(source)
 const renderTableFormula=(source:string)=>katex.renderToString(source.replace(/^\$|\$/g,''),{displayMode:false,throwOnError:false,strict:'ignore'})
 const kinds=[{kind:'Bild',label:'Bilder',desc:'Fotos, Grafiken und Abbildungen',Icon:Image},{kind:'Video',label:'Videos',desc:'Eigene Videodateien und externe Videos',Icon:Video},{kind:'Experiment',label:'Experimente',desc:'Material, Aufbau, Durchführung und Auswertung',Icon:FlaskConical},{kind:'Aufgabe',label:'Aufgaben',desc:'Arbeitsblätter und interaktive Aufgabenblöcke',Icon:ClipboardList},{kind:'Merktext',label:'Merktexte',desc:'Erklärungen, Definitionen und Merksätze',Icon:BookOpen},{kind:'Tafelbild / Sicherung',label:'Sicherungen',desc:'Ergebnisse, Tafelbilder und Zusammenfassungen',Icon:Presentation}]
