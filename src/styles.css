@@ -1085,3 +1085,5 @@
 .merktext-media-figure figcaption{margin-top:8px;color:#66766b;font-size:.9em;text-align:center;line-height:1.45}
 .merktext-media-loading{padding:18px;color:#7a887e;text-align:center;font-size:13px}
 @media print{.merktext-media-figure{break-inside:avoid}.merktext-media-figure img{max-height:150mm}}
+
+.worksheet-merktext-callout{border:1.2px solid var(--subject-accent);border-radius:10px;background:#f0f5f1;padding:14px 16px;color:#171717;line-height:1.65;white-space:pre-wrap}.worksheet-merktext-callout>strong{display:block;color:var(--subject-accent);font-size:1.05em;margin-bottom:6px}.worksheet-merktext-editor{display:grid;gap:10px}.worksheet-merktext-editor .note-preview{border:1px solid var(--subject-accent);border-radius:10px;background:#f0f5f1;padding:12px 14px;white-space:pre-wrap}.worksheet-merktext-editor .note-preview strong{display:block;color:var(--subject-accent);margin-bottom:6px}
