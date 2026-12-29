@@ -1087,3 +1087,8 @@
 @media print{.merktext-media-figure{break-inside:avoid}.merktext-media-figure img{max-height:150mm}}
 
 .worksheet-merktext-callout{border:1.2px solid var(--subject-accent);border-radius:10px;background:#f0f5f1;padding:14px 16px;color:#171717;line-height:1.65;white-space:pre-wrap}.worksheet-merktext-callout>strong{display:block;color:var(--subject-accent);font-size:1.05em;margin-bottom:6px}.worksheet-merktext-editor{display:grid;gap:10px}.worksheet-merktext-editor .note-preview{border:1px solid var(--subject-accent);border-radius:10px;background:#f0f5f1;padding:12px 14px;white-space:pre-wrap}.worksheet-merktext-editor .note-preview strong{display:block;color:var(--subject-accent);margin-bottom:6px}
+
+
+/* Lückentext: Schreiblinien im PDF doppelt so breit wie das ursprüngliche Wort */
+.cloze-blank{display:inline-block;vertical-align:baseline;height:1.05em;min-width:2ch;border-bottom:1.2px solid currentColor;margin:0 .08em;box-sizing:border-box;break-inside:avoid;white-space:nowrap}
+@media print{.cloze-blank{border-bottom:1.2pt solid #222;height:1.1em}}
