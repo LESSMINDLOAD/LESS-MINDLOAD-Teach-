@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import katex from 'katex'
+import { jsPDF } from 'jspdf'
 import 'katex/dist/katex.min.css'
 import { ArrowLeft, ArrowUp, ArrowDown, Copy, FileText, Image, Link2, Plus, Printer, Save, Trash2, Video, FlaskConical, ClipboardList, BookOpen, Presentation } from 'lucide-react'
 
@@ -68,8 +69,52 @@ export default function MaterialEditor({material,subject,merktextSources,onBack,
  const save=()=>{let payload:any={description};if(kind==='Bild')payload={description,imageMode};if(kind==='Video')payload={description,url};if(kind==='Experiment')payload={description,experiment};if(kind==='Aufgabe')payload={description,blocks};if(kind==='Merktext')payload={description,blocks:merktextBlocks};if(kind==='Tafelbild / Sicherung')payload={description,caption};onSave({...material,title:title.trim(),kind,content:JSON.stringify(payload)})}
  const upload=async(file?:File)=>{if(!file)return;setUploading(true);if(file.type.startsWith('image/')||file.type.startsWith('video/')||file.type==='application/pdf')setMediaPreview(URL.createObjectURL(file));try{const result=await onUpload(file);setUploadName(result.fileName)}finally{setUploading(false)}}
  const videoEmbed=(()=>{try{const u=new URL(url);if(u.hostname.includes('youtu.be'))return 'https://www.youtube.com/embed/'+u.pathname.slice(1);if(u.hostname.includes('youtube.com')){const id=u.searchParams.get('v');if(id)return 'https://www.youtube.com/embed/'+id;if(u.pathname.startsWith('/embed/'))return url}if(u.hostname.includes('vimeo.com'))return 'https://player.vimeo.com/video/'+u.pathname.split('/').filter(Boolean).pop();return ''}catch{return ''}})()
- const print=()=>{const mode=teacherVersion?'teacher':'student';document.body.setAttribute('data-print-mode',mode);const cleanup=()=>{document.body.removeAttribute('data-print-mode')};window.addEventListener('afterprint',cleanup,{once:true});window.print();window.setTimeout(cleanup,1500)}
-
+ const print=async()=>{
+  const doc=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
+  const left=12,right=198,usable=right-left,bottom=284;let y=12;
+  const accent=subjectColor;
+  const addPage=()=>{doc.addPage();y=12};
+  const ensure=(height:number)=>{if(y+height>bottom)addPage()};
+  const imageData=async(url:string)=>new Promise<string|undefined>(resolve=>{const img=new window.Image();img.onload=()=>{try{const canvas=document.createElement('canvas');canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;const ctx=canvas.getContext('2d');if(!ctx){resolve(undefined);return}ctx.drawImage(img,0,0);resolve(canvas.toDataURL('image/png'))}catch{resolve(undefined)}};img.onerror=()=>resolve(undefined);img.src=url});
+  doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(accent);doc.text(subject.toUpperCase(),left,y);y+=6;
+  doc.setTextColor(25,35,29);doc.setFontSize(21);doc.text(title||'Arbeitsblatt',left,y);y+=5;
+  doc.setDrawColor(accent);doc.setLineWidth(.8);doc.line(left,y,right,y);y+=8;
+  doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(80,85,80);doc.text('Name: __________________________________',left,y);doc.text('Datum: ______________',right,y,{align:'right'});y+=10;
+  const renderBlock=async(b:WorksheetBlock,x:number,w:number,top:number)=>{
+   let cy=top;const pad=2,inner=Math.max(15,w-2*pad);
+   const addText=(value:string,size=10,bold=false)=>{doc.setFont('helvetica',bold?'bold':'normal');doc.setFontSize(size);doc.setTextColor(35,45,38);const lines=doc.splitTextToSize(String(value||''),inner);doc.text(lines,x+pad,cy+size*.35);cy+=lines.length*size*.48+2};
+   doc.setDrawColor(225,232,226);doc.setLineWidth(.25);
+   if(b.title||blockLabels[b.kind])addText(b.title||blockLabels[b.kind],11,true);
+   if(b.kind==='table'){
+    const cells=b.cells||[];const cols=Math.max(1,...cells.map(row=>row.length));const cellW=inner/cols;
+    for(const row of cells){const wrapped=row.map(v=>doc.splitTextToSize(String(v||''),Math.max(8,cellW-3)));const rh=Math.max(8,...wrapped.map(lines=>Math.min(3,lines.length)*4+3));for(let col=0;col<cols;col++){const xx=x+pad+col*cellW;doc.rect(xx,cy,cellW,rh);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(35,45,38);doc.text(wrapped[col].slice(0,3),xx+1.5,cy+4)}cy+=rh}cy+=2;
+   }else if(b.kind==='matching'){
+    const pairs=b.pairs||[];const colW=(inner-5)/2;for(let i=0;i<pairs.length;i++){doc.setFontSize(8.5);doc.text(doc.splitTextToSize((i+1)+'. '+(pairs[i].left||''),colW-2).slice(0,2),x+pad,cy+4);doc.text(doc.splitTextToSize(String.fromCharCode(65+i)+'. '+(pairs[i].right||''),colW-2).slice(0,2),x+pad+colW+5,cy+4);cy+=8}cy+=2;
+   }else if(b.kind==='multiple-choice'){
+    const choices=b.choices||[];const cols=Math.max(1,Math.min(2,b.columns||2));const cw=inner/cols;for(let i=0;i<choices.length;i++){const col=i%cols;if(col===0&&i>0)cy+=8;doc.setFontSize(8.5);doc.text(doc.splitTextToSize(String.fromCharCode(65+i)+'. '+(choices[i]||''),cw-3).slice(0,2),x+pad+col*cw,cy+4)}cy+=10;
+   }else if(b.kind==='image'||b.kind==='diagram'||b.kind==='graph'){
+    const url=blockPreviews[b.id];if(url){const data=await imageData(url);if(data){try{const props=doc.getImageProperties(data);const ratio=Math.min(inner/props.width,65/props.height);const iw=props.width*ratio,ih=props.height*ratio;doc.addImage(data,'PNG',x+pad+(inner-iw)/2,cy,iw,ih);cy+=ih+3}catch{}}}if(b.content)addText(b.content,9);
+   }else if(b.kind==='formula'){
+    const raw=(b.content||'').replace(/\$\$/g,'').replace(/\$/g,'');addText(raw,12,false);
+   }else if(b.kind==='cloze'||b.kind==='merktext'){
+    const source=clozeMerktext(b.content,b.choices||[],teacherVersion).replace(/\[\[CLOZE:(\d+)\]\]/g,(_marker,length)=>'_'.repeat(Math.max(4,Number(length)*2)));
+    if(b.kind==='merktext'){const lines=source.split(String.fromCharCode(10)).flatMap(p=>doc.splitTextToSize(p,inner-8));const h=Math.max(15,lines.length*5+10);doc.setFillColor(240,245,241);doc.setDrawColor(accent);doc.roundedRect(x+pad,cy,inner,h,2,2,'FD');doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(accent);doc.text('Merke:',x+pad+4,cy+6);doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(35,45,38);doc.text(lines,x+pad+4,cy+11);cy+=h+2}else addText(source,9);
+   }else if(b.content)addText(b.content,b.kind==='heading'?13:10,b.kind==='heading');
+   return Math.max(9,cy-top+3);
+  };
+  let row:WorksheetBlock[]=[];let used=0;
+  const flushRow=async()=>{
+   if(!row.length)return;
+   const heights:number[]=[];const positions:number[]=[];let xcol=0;
+   for(const b of row){const span=Math.max(3,Math.min(12,b.colSpan||12));positions.push(xcol);xcol+=span}
+   const rowTop=y;
+   for(let i=0;i<row.length;i++){const b=row[i];const span=Math.max(3,Math.min(12,b.colSpan||12));const x=left+positions[i]*usable/12;const w=span*usable/12-(row.length>1?2:0);heights.push(await renderBlock(b,x,w,rowTop))}
+   y=rowTop+Math.max(...heights)+4;row=[];used=0;
+  };
+  for(const b of visibleBlocks){const span=Math.max(3,Math.min(12,b.colSpan||12));if(row.length&&used+span>12){await flushRow();if(y>bottom-30)addPage()}if(!row.length&&y>bottom-35)addPage();row.push(b);used+=span;if(used>=12)await flushRow()}
+  await flushRow();
+  doc.save((title.trim()||'Arbeitsblatt').replace(/[^a-z0-9äöüß_-]+/gi,'_')+'.pdf');
+ }
  const printMaterial=()=>{window.print()}
  return <section className="panel material-editor">
   <div className="material-editor-head"><div><div className="eyebrow-dark">UNTERRICHTSMATERIAL</div><h2>{material.id?'Material bearbeiten':'Material erstellen'}</h2><p className="subtle">Das Material bleibt mit dieser Unterrichtsstunde und Phase verknüpft.</p></div><button className="secondary-button" onClick={onBack}><ArrowLeft size={14}/> Zurück</button></div>
