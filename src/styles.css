@@ -1104,3 +1104,42 @@
 .worksheet-block-width select{max-width:145px;padding:4px 5px;border:1px solid #e0e7e1;border-radius:5px;background:#fff;color:#405247;font-size:9px;}
 .worksheet-print-sheet.worksheet-grid-canvas{background-image:none!important;}
 @media(max-width:700px){.worksheet-grid-canvas{column-gap:6px!important;row-gap:9px!important}.worksheet-block-width select{max-width:112px}}
+
+
+/* Arbeitsblatt-Baukasten: direkte Breitenwahl statt verstecktem Dropdown */
+.worksheet-block-width{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-left:auto}
+.worksheet-width-label{color:#718075;font-size:9px;font-weight:700}
+.worksheet-width-options{display:inline-flex;gap:2px;padding:2px;border:1px solid #dfe7e1;border-radius:7px;background:#f7faf7}
+.worksheet-width-options button{min-width:31px;height:26px;padding:0 5px;border:0;border-radius:5px;background:transparent;color:#607267;font-size:10px;font-weight:750}
+.worksheet-width-options button.active{background:#477d58;color:#fff;box-shadow:0 1px 3px #173b3220}
+.worksheet-block-tools>span>button{display:inline-grid;place-items:center;width:27px;height:27px;border:1px solid #e3e9e4;border-radius:6px;background:#fff;color:#55715e}
+.worksheet-block-tools>span>button:hover,.worksheet-width-options button:hover{background:#eaf2eb;color:#315d3d}
+.worksheet-toolbar>div:first-child p{max-width:680px;line-height:1.55}
+@media(max-width:620px){.worksheet-block-width{gap:4px}.worksheet-width-label{display:none}.worksheet-width-options button{min-width:27px;height:25px}.worksheet-block-tools{align-items:flex-start!important;flex-wrap:wrap!important}.worksheet-block-width{margin-left:0!important}}
+/* Der PDF-Druck verwendet dieselbe 12-Spalten-Anordnung wie die Bearbeitungsvorschau. */
+@media print{
+  body[data-print-mode="teacher"] .worksheet-print-sheet,
+  body[data-print-mode="student"] .worksheet-print-sheet{
+    display:grid!important;
+    grid-template-columns:repeat(12,minmax(0,1fr))!important;
+    grid-auto-flow:row!important;
+    align-content:start!important;
+    column-gap:3mm!important;
+    row-gap:4mm!important;
+  }
+  body[data-print-mode="teacher"] .worksheet-print-sheet>header,
+  body[data-print-mode="student"] .worksheet-print-sheet>header,
+  body[data-print-mode="teacher"] .worksheet-print-sheet>.worksheet-meta,
+  body[data-print-mode="student"] .worksheet-print-sheet>.worksheet-meta,
+  body[data-print-mode="teacher"] .worksheet-print-sheet>footer,
+  body[data-print-mode="student"] .worksheet-print-sheet>footer{grid-column:1/-1!important}
+  body[data-print-mode="teacher"] .worksheet-print-sheet .worksheet-block,
+  body[data-print-mode="student"] .worksheet-print-sheet .worksheet-block{
+    min-width:0!important;
+    width:auto!important;
+    margin:0 0 2mm!important;
+    align-self:start!important;
+    break-inside:avoid!important;
+    page-break-inside:avoid!important;
+  }
+}
