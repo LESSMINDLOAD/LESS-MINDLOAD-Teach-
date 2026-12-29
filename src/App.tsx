@@ -183,7 +183,6 @@ function App(){
  </main><footer className="footer"><strong>LESS MINDLOAD · TEACH</strong><span>Daten aktuell lokal in diesem Browser gespeichert.</span></footer></div>
 }
 export default App
-))return katex.renderToString(part.slice(1,-1),{displayMode:false,throwOnError:false,strict:'ignore'});return escapeHtml(part).replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br/>')}).join('');
 const renderSavedMerktext=(raw?:string)=>renderMerktextBody(getMerktext(raw).body);
 const renderCompiledMerkheft=(content:string)=>content.split(/\n(?=## )/).map(section=>{const lines=section.split('\n');const heading=lines.shift()?.replace(/^## /,'')||'';const match=lines.join('\n').match(/^:::merke(?:\s+(.*))?\n([\s\S]*?)\n:::/);if(!match)return '<section class="compiled-lesson"><h3>'+escapeHtml(heading)+'</h3><p>'+renderMerktextBody(lines.join('\n'))+'</p></section>';return '<section class="compiled-lesson"><h3>'+escapeHtml(heading)+'</h3><div class="merktext-callout"><strong>Merke: '+escapeHtml(match[1]||'')+'</strong><div>'+renderMerktextBody(match[2])+'</div></div></section>'}).join('');
 const defaultGlobalSettings:GlobalSettings={firstStart:'2026-08-01',firstEnd:'2027-01-31',secondStart:'2027-02-01',secondEnd:'2027-07-31',notenschluss1:'2027-01-31',notenschluss2:'2027-07-31',ratingScale:[14,11,8,5,2],slWeights:{hausaufgaben:25,mitarbeit:25,kln:25,sonstige:25}}
