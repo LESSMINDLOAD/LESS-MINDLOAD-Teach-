@@ -35,7 +35,6 @@ export default function MaterialEditor({material,subject,merktextSources,onBack,
  const [experiment,setExperiment]=useState(initial.experiment||{question:'',materials:'',setup:'',procedure:'',observation:'',evaluation:'',safety:''})
  const [blocks,setBlocks]=useState<WorksheetBlock[]>(Array.isArray(initial.blocks)?initial.blocks:[])
  const [page,setPage]=useState(1)
- const [draggedId,setDraggedId]=useState('')
  const [teacherVersion,setTeacherVersion]=useState(true)
  const [uploadName,setUploadName]=useState(material.fileName||'')
  const [mediaPreview,setMediaPreview]=useState('')
@@ -59,7 +58,6 @@ export default function MaterialEditor({material,subject,merktextSources,onBack,
  const removeMerktextBlock=(id:string)=>setMerktextBlocks(old=>old.filter(b=>b.id!==id))
  const updateBlock=(id:string,patch:Partial<WorksheetBlock>)=>setBlocks(old=>old.map(b=>b.id===id?{...b,...patch}:b))
  const moveBlock=(id:string,direction:number)=>setBlocks(old=>{const i=old.findIndex(b=>b.id===id),j=i+direction;if(i<0||j<0||j>=old.length)return old;const next=[...old];[next[i],next[j]]=[next[j],next[i]];return next})
- const dropBlock=(targetId:string)=>setBlocks(old=>{const from=old.findIndex(b=>b.id===draggedId),to=old.findIndex(b=>b.id===targetId);if(from<0||to<0||from===to)return old;const next=[...old];const [item]=next.splice(from,1);next.splice(to,0,item);return next})
  const visibleBlocks=useMemo(()=>blocks.filter(b=>teacherVersion||b.kind!=='solution'),[blocks,teacherVersion])
  const pages=useMemo(()=>Math.max(1,Math.ceil(visibleBlocks.length/5)),[visibleBlocks.length])
  const openCrop=(file:File|undefined,target:CropTarget)=>{if(!file)return;const nextUrl=URL.createObjectURL(file);if(cropUrl)URL.revokeObjectURL(cropUrl);setCropFile(file);setCropUrl(nextUrl);setCropTarget(target);setCropZoom(1);setCropX(0);setCropY(0);setCropAspect('original');const image=new window.Image();image.onload=()=>setCropNaturalRatio(image.naturalWidth/image.naturalHeight);image.src=nextUrl}
