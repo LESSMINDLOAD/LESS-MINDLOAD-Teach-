@@ -1090,7 +1090,7 @@
 
 
 /* Lückentext: Schreiblinien im PDF doppelt so breit wie das ursprüngliche Wort */
-.cloze-blank{display:inline-block;vertical-align:baseline;height:1.05em;min-width:2ch;border-bottom:1.2px solid currentColor;margin:0 .08em;box-sizing:border-box;break-inside:avoid;white-space:nowrap}
+.cloze-blank{display:inline-block;vertical-align:middle;height:2em;min-width:2ch;border-bottom:1.2px solid currentColor;margin:0 .08em;box-sizing:border-box;break-inside:avoid;white-space:nowrap}
 @media print{.cloze-blank{border-bottom:1.2pt solid #222;height:1.1em}}
 
 /* Build verification after duplicate module cleanup */
