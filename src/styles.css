@@ -1094,3 +1094,13 @@
 @media print{.cloze-blank{border-bottom:1.2pt solid #222;height:1.1em}}
 
 /* Build verification after duplicate module cleanup */
+
+/* Intelligentes 12-Spalten-Raster für den Arbeitsblatt-Baukasten */
+.worksheet-grid-canvas{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;align-content:start;column-gap:9px!important;row-gap:12px!important;background-image:linear-gradient(to right,rgba(80,110,88,.045) 1px,transparent 1px);background-size:calc(100% / 12) 100%;}
+.worksheet-grid-canvas>header,.worksheet-grid-canvas>.worksheet-meta,.worksheet-grid-canvas>footer{grid-column:1/-1!important;}
+.worksheet-grid-canvas>.worksheet-block{min-width:0;align-self:start;}
+.worksheet-block-width{display:flex;align-items:center;margin-right:auto;margin-left:8px;}
+.worksheet-block-width label{display:flex;align-items:center;gap:4px;color:#718075;font-size:9px;}
+.worksheet-block-width select{max-width:145px;padding:4px 5px;border:1px solid #e0e7e1;border-radius:5px;background:#fff;color:#405247;font-size:9px;}
+.worksheet-print-sheet.worksheet-grid-canvas{background-image:none!important;}
+@media(max-width:700px){.worksheet-grid-canvas{column-gap:6px!important;row-gap:9px!important}.worksheet-block-width select{max-width:112px}}
