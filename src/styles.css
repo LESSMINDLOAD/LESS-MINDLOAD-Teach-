@@ -1325,3 +1325,51 @@
     flex-wrap:wrap!important;
   }
 }
+
+
+/* Experiment documentation: structured DIN-A4 protocol */
+.experiment-document-editor{display:grid;gap:14px}
+.experiment-editor-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.experiment-editor-heading h3{margin:0 0 5px;color:#304536;font-size:14px}
+.experiment-editor-heading p{margin:0;color:#849087;font-size:11px;line-height:1.5}
+.experiment-paper{width:min(100%,794px);min-height:1123px;margin:0 auto;padding:42px 48px;background:#fff;border:1px solid #dfe7e0;box-shadow:0 4px 18px #203b2510;color:#26382d;display:flex;flex-direction:column;gap:13px}
+.experiment-paper-header{padding-bottom:13px;border-bottom:2px solid var(--subject-accent,#477d58)}
+.experiment-paper-header>span{font-size:9px;font-weight:800;letter-spacing:.13em;color:var(--subject-accent,#477d58);text-transform:uppercase}
+.experiment-paper-header h2{margin:6px 0 13px;font-size:23px;letter-spacing:-.03em;color:#20372a}
+.experiment-student-meta{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:10px;color:#718076;font-size:10px}
+.experiment-section{display:grid;gap:7px;break-inside:avoid;page-break-inside:avoid}
+.experiment-section h3{margin:0;padding-left:9px;border-left:3px solid var(--subject-accent,#477d58);font-size:12px;color:#304b39}
+.experiment-section>textarea,.experiment-section .field textarea{width:100%;min-height:48px;padding:9px 10px;border:1px solid #dfe7e1;border-radius:6px;background:#fff;color:#26382d;font-size:11px;line-height:1.5;resize:vertical}
+.experiment-section>.field{margin-top:3px}
+.experiment-image-upload{display:flex;align-items:center;gap:8px;width:max-content;max-width:100%;padding:8px 10px;border:1px dashed #b9c9bc;border-radius:7px;color:#52745a;font-size:10px;font-weight:700;cursor:pointer}
+.experiment-image-upload input{display:none}
+.experiment-setup-image{display:block;width:auto;max-width:100%;max-height:230px;object-fit:contain;justify-self:start;border-radius:5px}
+.experiment-section-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.experiment-mode-switch{display:flex;gap:3px;padding:3px;border:1px solid #e0e8e1;border-radius:7px;background:#f7faf7}
+.experiment-mode-switch button{padding:5px 9px;border:0;border-radius:5px;background:transparent;color:#607267;font-size:10px;font-weight:700}
+.experiment-mode-switch button.active{background:#e2eee4;color:#315d3d}
+.experiment-table-controls{display:flex;gap:12px}
+.experiment-table-controls label{display:flex;align-items:center;gap:5px;color:#758278;font-size:10px}
+.experiment-table-controls input{width:55px;padding:5px;border:1px solid #dfe7e1;border-radius:5px;font-size:10px}
+.experiment-table-wrap{width:100%;overflow-x:auto}
+.experiment-table-wrap table{width:100%;border-collapse:collapse;table-layout:fixed}
+.experiment-table-wrap td{border:1px solid #d5dfd7;padding:3px;vertical-align:top}
+.experiment-table-wrap textarea{width:100%;min-height:35px;padding:5px;border:0;background:transparent;resize:vertical;font-size:10px;line-height:1.4}
+.experiment-formula-preview{padding:9px 12px;border:1px solid #e2e9e3;border-radius:6px;background:#fbfdfb;overflow-x:auto}
+@media(max-width:700px){.experiment-editor-heading{flex-direction:column}.experiment-paper{min-height:unset;padding:22px 16px}.experiment-student-meta{grid-template-columns:1fr;gap:6px}.experiment-section-heading{align-items:flex-start;flex-direction:column}}
+@media print{
+ @page{size:A4 portrait;margin:12mm}
+ body *{visibility:hidden!important}
+ .experiment-paper,.experiment-paper *{visibility:visible!important}
+ .experiment-paper{position:absolute!important;left:0!important;top:0!important;width:186mm!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;gap:5mm!important}
+ .experiment-paper-header{padding-bottom:4mm}
+ .experiment-paper-header h2{font-size:19pt}
+ .experiment-student-meta{font-size:9pt}
+ .experiment-section{gap:2mm;break-inside:avoid;page-break-inside:avoid}
+ .experiment-section h3{font-size:10pt}
+ .experiment-section>textarea,.experiment-section .field textarea{min-height:13mm;padding:2mm;border:0.25mm solid #cbd5cd;font-size:9pt;resize:none}
+ .experiment-image-upload,.experiment-table-controls,.experiment-mode-switch{display:none!important}
+ .experiment-setup-image{max-height:48mm}
+ .experiment-table-wrap textarea{min-height:8mm;font-size:8pt}
+ .experiment-formula-preview{padding:2mm}
+}
