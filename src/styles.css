@@ -1501,3 +1501,11 @@
 .experiment-builder .worksheet-edit-stage.is-document-preview .experiment-merkbox-editor>textarea{display:none!important}
 .experiment-builder .worksheet-edit-stage.is-document-preview .experiment-merkbox-preview{display:block!important}
 @media print{.experiment-builder .experiment-merkbox-editor>textarea{display:none!important}.experiment-builder .experiment-merkbox-preview{display:block!important}}
+
+/* Aufgaben-Graph: SVG follows the responsive width of its grid block. */
+.worksheet-block.worksheet-graph{min-width:0;align-self:start}
+.worksheet-block.worksheet-graph .experiment-coordinate-grid{display:block;width:100%;height:auto!important;min-width:0;max-width:100%;box-sizing:border-box}
+.worksheet-block.worksheet-graph .experiment-coordinate-grid svg{display:block;width:100%;height:auto!important;max-width:100%;aspect-ratio:inherit}
+.worksheet-block.worksheet-graph .experiment-graph-settings,
+.worksheet-block.worksheet-graph .experiment-function-manager{min-width:0;max-width:100%}
+.worksheet-block.worksheet-graph .experiment-function-row{min-width:0}
