@@ -1198,164 +1198,18 @@
 .worksheet-edit-stage.is-document-preview .worksheet-inserted-image{display:block;width:auto;max-width:100%;height:auto;object-fit:contain}
 .worksheet-edit-stage.is-document-preview .worksheet-block.worksheet-has-vertical-divider:after{top:0;bottom:0}
 
-/* Worksheet blocks: ordering statements and 5 mm answer grids */
-.worksheet-order-editor{display:grid;gap:7px}
-.worksheet-order-row{display:grid;grid-template-columns:24px minmax(0,1fr) 28px;align-items:center;gap:7px}
+/* Worksheet ordering statements */
+.worksheet-order-editor{display:flex;flex-direction:column;gap:7px;width:100%;min-width:0}
+.worksheet-order-item{display:flex;flex-direction:column;gap:5px;width:100%;min-width:0}
+.worksheet-order-row{display:grid;grid-template-columns:34px 28px minmax(0,1fr) 32px;align-items:center;gap:7px;width:100%;min-width:0;touch-action:pan-y}
 .worksheet-order-row>span{display:grid;place-items:center;width:22px;height:22px;border:1px solid #d5ded6;border-radius:50%;font-size:10px;color:#607267}
-.worksheet-order-row textarea{width:100%;min-width:0;box-sizing:border-box;padding:7px;border:1px solid #e1e8e2;border-radius:5px;font:inherit;font-size:11px}
+.worksheet-order-row textarea{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;resize:vertical;padding:8px 10px;border:1px solid #dce5dd;border-radius:7px;font:inherit;font-size:13px;line-height:1.4}
+.worksheet-order-grip{display:grid;place-items:center;width:34px;min-width:34px;min-height:42px;border:1px solid #dce5dd;border-radius:6px;background:#f7faf7;color:#627568;font-size:19px;cursor:grab;touch-action:none;user-select:none}
+.worksheet-order-grip:active{cursor:grabbing;background:#eaf1eb}
+.worksheet-inline-add{align-self:flex-start;margin-left:40px}
 .worksheet-order-print{display:grid;gap:6px;width:100%;min-width:0}
 .worksheet-order-print>div{display:grid;grid-template-columns:7mm minmax(0,1fr);align-items:start;gap:3mm;min-width:0;color:#303830;font-size:11px;line-height:1.45}
 .worksheet-order-number{display:block;width:6mm;height:6mm;box-sizing:border-box;border:1px solid #879389;border-radius:1mm}
-.worksheet-answer-grid-editor{display:grid;gap:8px;min-width:0}
-.worksheet-answer-grid-editor>p{margin:0;color:#77857a;font-size:10px;line-height:1.5}
-.worksheet-answer-grid{display:grid;grid-auto-rows:5mm;width:max-content;max-width:100%;overflow:hidden}
-.worksheet-answer-grid>div{width:5mm;height:5mm;box-sizing:border-box;border:0.2mm solid #b8c2ba;margin-right:-0.2mm;margin-bottom:-0.2mm}
-.worksheet-grid-row-actions{display:flex;flex-wrap:wrap;gap:6px}
-.worksheet-edit-stage.is-document-preview .worksheet-order-print{width:100%;min-width:0}
-.worksheet-edit-stage.is-document-preview .worksheet-answer-grid{max-width:100%}
-
-/* Answer-grid: show the complete editable grid; allow horizontal scrolling on narrow screens */
-.worksheet-answer-grid-editor{min-width:0;width:100%}
-.worksheet-answer-grid-editor .worksheet-answer-grid{width:max-content;max-width:none;overflow:visible}
-.worksheet-answer-grid-editor{overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:4px}
-.worksheet-answer-grid-editor .worksheet-grid-row-actions{position:sticky;left:0}
-.worksheet-order-row{touch-action:pan-y}
-.worksheet-order-grip{display:grid;place-items:center;min-width:30px;min-height:36px;border:1px solid #dce5dd;border-radius:6px;background:#f7faf7;color:#627568;font-size:19px;cursor:grab;touch-action:none;user-select:none}
-.worksheet-order-grip:active{cursor:grabbing;background:#eaf1eb}
-
-/* Stable editor layout for ordering statements */
-.worksheet-order-editor{display:flex;flex-direction:column;gap:7px;width:100%;min-width:0}
-.worksheet-order-item{display:flex;flex-direction:column;gap:5px;width:100%;min-width:0}
-.worksheet-order-row{display:grid;grid-template-columns:34px 28px minmax(0,1fr) 32px;align-items:center;gap:7px;width:100%;min-width:0}
-.worksheet-order-row textarea{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;resize:vertical;padding:8px 10px;border:1px solid #dce5dd;border-radius:7px;font:inherit;font-size:13px;line-height:1.4}
-.worksheet-order-grip{width:34px;min-width:34px;min-height:42px;touch-action:none;cursor:grab}
-.worksheet-inline-add{align-self:flex-start;margin-left:40px}
-.worksheet-answer-grid-editor{display:block;width:100%;min-width:0;overflow-x:auto;overflow-y:hidden}
-.worksheet-answer-grid-editor .worksheet-answer-grid{display:grid;grid-auto-rows:5mm;grid-auto-flow:row;width:max-content;max-width:none;overflow:visible}
-.worksheet-answer-grid-editor .worksheet-answer-grid>div{display:block;width:5mm;height:5mm;min-width:5mm;min-height:5mm;box-sizing:border-box;margin:0;border:0.2mm solid #b8c2ba}
-
-/* Answer-grid: isolate the physical 5 mm cells from worksheet block sizing rules */
-.worksheet-answer-grid-scroll{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;overflow-x:auto!important;overflow-y:hidden!important;box-sizing:border-box!important;overscroll-behavior-x:contain}
-.worksheet-answer-grid-scroll>.worksheet-answer-grid{display:grid!important;grid-auto-rows:5mm!important;grid-auto-flow:row!important;gap:0!important;width:max-content!important;min-width:max-content!important;max-width:none!important;overflow:visible!important;box-sizing:content-box!important}
-.worksheet-answer-grid-scroll>.worksheet-answer-grid>div{display:block!important;float:none!important;position:static!important;width:5mm!important;height:5mm!important;min-width:5mm!important;min-height:5mm!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;box-sizing:border-box!important;border:0.2mm solid #b8c2ba!important}
-.worksheet-edit-stage.is-document-preview .worksheet-answer-grid-scroll{max-width:100%!important}
-
-
-/* Answer-grid: one scroll container, explicit 5 mm row tracks, Safari-safe layout */
-.worksheet-answer-grid-editor{
-  display:grid!important;
-  grid-template-columns:minmax(0,1fr)!important;
-  gap:8px!important;
-  width:100%!important;
-  min-width:0!important;
-  overflow:visible!important;
-  box-sizing:border-box!important;
-}
-.worksheet-answer-grid-editor>.worksheet-answer-grid-scroll{
-  display:block!important;
-  width:100%!important;
-  min-width:0!important;
-  max-width:100%!important;
-  overflow-x:auto!important;
-  overflow-y:hidden!important;
-  -webkit-overflow-scrolling:touch;
-}
-.worksheet-answer-grid-scroll>.worksheet-answer-grid{
-  display:grid!important;
-  grid-auto-flow:row!important;
-  gap:0!important;
-  width:max-content!important;
-  min-width:max-content!important;
-  max-width:none!important;
-  overflow:visible!important;
-  box-sizing:content-box!important;
-}
-.worksheet-answer-grid-scroll>.worksheet-answer-grid>div{
-  display:block!important;
-  width:5mm!important;
-  height:5mm!important;
-  min-width:5mm!important;
-  min-height:5mm!important;
-  max-width:5mm!important;
-  max-height:5mm!important;
-  margin:0!important;
-  padding:0!important;
-  box-sizing:border-box!important;
-  border:0.2mm solid #b8c2ba!important;
-}
-.worksheet-answer-grid-editor>.worksheet-grid-row-actions{
-  position:static!important;
-  display:flex!important;
-  flex-wrap:wrap!important;
-  gap:6px!important;
-  width:100%!important;
-  min-width:0!important;
-}
-
-
-/* Rechenkästchen: robustes Flex-Zeilenlayout statt CSS Grid/max-content tracks */
-.worksheet-answer-grid-editor{
-  display:flex!important;
-  flex-direction:column!important;
-  align-items:flex-start!important;
-  gap:8px!important;
-  width:100%!important;
-  min-width:0!important;
-  overflow:visible!important;
-}
-.worksheet-answer-grid-editor>.worksheet-grid-row-actions{
-  order:0!important;
-  display:flex!important;
-  align-items:center!important;
-  flex-wrap:wrap!important;
-  gap:7px!important;
-  width:100%!important;
-  min-height:34px!important;
-  position:static!important;
-  overflow:visible!important;
-}
-.worksheet-answer-grid-editor>.worksheet-answer-grid{
-  order:1!important;
-  display:flex!important;
-  flex-direction:column!important;
-  align-items:flex-start!important;
-  gap:0!important;
-  width:max-content!important;
-  max-width:none!important;
-  min-width:0!important;
-  overflow:visible!important;
-}
-.worksheet-answer-grid-row{
-  display:flex!important;
-  flex-direction:row!important;
-  flex-wrap:nowrap!important;
-  gap:0!important;
-  width:max-content!important;
-  height:5mm!important;
-  min-height:5mm!important;
-  max-height:5mm!important;
-}
-.worksheet-answer-grid-cell{
-  display:block!important;
-  flex:0 0 5mm!important;
-  width:5mm!important;
-  min-width:5mm!important;
-  max-width:5mm!important;
-  height:5mm!important;
-  min-height:5mm!important;
-  max-height:5mm!important;
-  box-sizing:border-box!important;
-  margin:0!important;
-  padding:0!important;
-  border:0.2mm solid #b8c2ba!important;
-}
-.worksheet-edit-stage.is-document-preview .worksheet-answer-grid{
-  display:flex!important;
-  flex-direction:column!important;
-  align-items:flex-start!important;
-  gap:0!important;
-}
-
 
 /* Narrow worksheet blocks: prevent intrinsic child widths from overlapping neighbors */
 .worksheet-grid-canvas>.worksheet-block{
@@ -1390,8 +1244,10 @@
   flex-wrap:wrap!important;
 }
 
-/* Rechenkästchen: nur das Raster selbst dimensionieren.
-   Werkzeugleiste und Blocklayout verwenden wieder die gemeinsamen Worksheet-Regeln. */
+/* Rechenkästchen: eigene Rasterdarstellung, gemeinsames Block- und Toolbar-Layout */
+.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid{
+  container-type:inline-size;
+}
 .worksheet-answer-grid-table-wrap{
   display:block;
   width:100%;
@@ -1399,16 +1255,35 @@
   max-width:100%;
   height:auto;
 }
+.worksheet-answer-grid-controls{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:7px;
+  width:100%;
+  min-width:0;
+  margin:2px 0 9px;
+}
+.worksheet-answer-grid-scroll{
+  display:block;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  overflow-x:auto;
+  overflow-y:hidden;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;
+}
 .worksheet-answer-grid-table{
+  display:table;
   border-collapse:collapse;
   border-spacing:0;
   width:max-content;
   margin:0;
 }
-.worksheet-answer-grid-table tr{
-  height:5mm;
-}
+.worksheet-answer-grid-table tr{height:5mm}
 .worksheet-answer-grid-table td{
+  display:table-cell;
   width:5mm;
   min-width:5mm;
   max-width:5mm;
@@ -1416,76 +1291,37 @@
   min-height:5mm;
   padding:0;
   line-height:0;
+  vertical-align:top;
   box-sizing:border-box;
   border:0.2mm solid #b8c2ba;
+  background:#fff;
 }
 
-
-/* Rechenkästchen: bei schmalen Spalten die gemeinsame Toolbar umbrechen lassen,
-   statt Breitenwahl und Blockaktionen in dieselbe Zeile zu pressen. */
-.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid>.worksheet-block-tools{
-  display:flex!important;
-  flex-direction:row!important;
-  align-items:center!important;
-  justify-content:space-between!important;
-  flex-wrap:wrap!important;
-  gap:7px 8px!important;
-  width:100%!important;
-  min-width:0!important;
-}
-.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid>.worksheet-block-tools>strong{
-  flex:0 1 auto!important;
-  min-width:0!important;
-  white-space:normal!important;
-}
-.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid>.worksheet-block-tools>span{
-  display:flex!important;
-  flex:1 1 100%!important;
-  flex-direction:row!important;
-  align-items:center!important;
-  justify-content:flex-start!important;
-  flex-wrap:wrap!important;
-  gap:5px!important;
-  width:100%!important;
-  min-width:0!important;
-}
-.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid .worksheet-block-width{
-  display:flex!important;
-  flex:0 1 auto!important;
-  flex-direction:row!important;
-  align-items:center!important;
-  justify-content:flex-start!important;
-  flex-wrap:wrap!important;
-  gap:4px!important;
-  width:auto!important;
-  min-width:0!important;
-  margin:0!important;
-}
-.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid .worksheet-width-options{
-  display:inline-flex!important;
-  flex:0 1 auto!important;
-  flex-wrap:wrap!important;
-  align-items:center!important;
-  gap:2px!important;
-  min-width:0!important;
-}
-.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid>.worksheet-block-tools>span>button{
-  flex:0 0 27px!important;
-}
-.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid>.worksheet-block-title{
-  display:block!important;
-  position:static!important;
-  clear:both!important;
-  width:100%!important;
-  min-width:0!important;
-  margin:0!important;
-}
-.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid .worksheet-answer-grid-controls{
-  display:flex!important;
-  flex-wrap:wrap!important;
-  align-items:center!important;
-  gap:7px!important;
-  width:100%!important;
-  min-width:0!important;
-  margin:2px 0 9px!important;
+/* Container query: reagiert auf die Breite des einzelnen Blocks, nicht auf das Gerät */
+@container (max-width: 360px){
+  .worksheet-block-tools{
+    align-items:flex-start!important;
+    justify-content:flex-start!important;
+    flex-wrap:wrap!important;
+    row-gap:7px!important;
+  }
+  .worksheet-block-tools>strong{
+    flex:1 0 100%!important;
+    width:100%!important;
+  }
+  .worksheet-block-tools>span{
+    flex:1 1 100%!important;
+    width:100%!important;
+    min-width:0!important;
+    flex-wrap:wrap!important;
+    justify-content:flex-start!important;
+  }
+  .worksheet-block-width{
+    flex:0 1 auto!important;
+    margin:0!important;
+    flex-wrap:wrap!important;
+  }
+  .worksheet-width-options{
+    flex-wrap:wrap!important;
+  }
 }
