@@ -1522,3 +1522,60 @@
   margin-top:8px!important;
   margin-bottom:12px!important;
 }
+
+
+/* Rechenkästchen: Werkzeugleiste wie bei den übrigen Materialblöcken */
+.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid>.worksheet-block-tools{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  flex-wrap:wrap!important;
+  gap:8px 12px!important;
+  width:100%!important;
+  padding:0!important;
+  margin:0 0 10px!important;
+}
+.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid>.worksheet-block-tools>strong{
+  display:block!important;
+  flex:0 0 auto!important;
+  width:auto!important;
+  margin:0!important;
+  padding:0!important;
+  line-height:1.35!important;
+}
+.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid>.worksheet-block-tools>span{
+  display:flex!important;
+  flex:0 1 auto!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  gap:6px!important;
+  width:auto!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+}
+.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid .worksheet-block-width{
+  display:flex!important;
+  flex:0 1 auto!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  flex-wrap:nowrap!important;
+  gap:5px!important;
+  width:auto!important;
+  margin:0!important;
+}
+.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid .worksheet-width-options{
+  display:flex!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  gap:3px!important;
+}
+.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid>.worksheet-block-title{
+  display:block!important;
+  clear:both!important;
+  width:100%!important;
+  margin:0 0 10px!important;
+}
