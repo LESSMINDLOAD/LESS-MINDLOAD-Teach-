@@ -1171,3 +1171,8 @@
 .worksheet-preview-tools button[title="Trennlinie davor"],.worksheet-preview-tools button[title="Linken Akzentstrich"]{font-size:14px;line-height:1}
 .worksheet-preview-tools button.active{background:var(--subject-accent);border-color:var(--subject-accent);color:#fff}
 .worksheet-preview-tools button:not(.active){opacity:.72}
+
+/* Vertical separators span only the rendered height of their own block */
+.worksheet-grid-canvas>.worksheet-block.worksheet-has-vertical-divider{position:relative}
+.worksheet-grid-canvas>.worksheet-block.worksheet-has-vertical-divider:after{content:"";position:absolute;left:-6px;top:0;bottom:0;border-left:1px solid #aeb8b0;pointer-events:none}
+.worksheet-preview-tools button[title="Vertikale Trennlinie davor"]{font-size:15px;line-height:1}
