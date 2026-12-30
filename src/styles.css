@@ -1390,3 +1390,25 @@
  .experiment-coordinate-grid{max-height:unset;break-inside:avoid;page-break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  .experiment-coordinate-grid svg{width:100%;height:100%}
 }
+
+
+/* Experimente-Baukasten: 12-Spalten-A4-Arbeitsfläche */
+.experiment-builder .experiment-paper{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-content:start;gap:3mm;padding:12mm;background-color:#fff;background-image:linear-gradient(to right,rgba(190,205,192,.25) 1px,transparent 1px),linear-gradient(to bottom,rgba(190,205,192,.25) 1px,transparent 1px);background-size:5mm 5mm}
+.experiment-builder .experiment-paper-header{grid-column:1/-1;min-width:0}
+.experiment-builder-block{min-width:0;align-self:start;padding:2.5mm;background:rgba(255,255,255,.96);border:1px solid #dce6dd;border-radius:5px;break-inside:avoid;page-break-inside:avoid}
+.experiment-builder-block>textarea{width:100%;min-height:22mm;padding:8px;border:1px solid #dce5dd;border-radius:5px;background:#fff;color:#26382d;font:inherit;resize:vertical}
+.experiment-builder-block .worksheet-block-title{width:100%;margin:0 0 7px;padding:5px 7px;border:1px solid #e0e8e1;border-radius:4px;background:#fff;color:#304536;font-weight:700}
+.experiment-builder-block .worksheet-block-tools{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin:-2mm -2mm 7px;padding:5px 6px;background:#f3f7f3;border-radius:4px}
+.experiment-builder-block .worksheet-block-tools>strong{font-size:10px;color:#496b53}
+.experiment-height-control{display:inline-flex;align-items:center;gap:3px;color:#647469;font-size:9px}
+.experiment-height-control input{width:48px;padding:3px;border:1px solid #d7e1d8;border-radius:4px;font-size:10px}
+.experiment-builder-block .experiment-coordinate-grid{width:100%;max-height:none;aspect-ratio:var(--graph-cols,32)/var(--graph-rows,24)}
+.experiment-builder-block .experiment-graph-settings{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:700px){.experiment-builder .experiment-paper{padding:5mm;gap:2mm}.experiment-builder-block .worksheet-block-tools{align-items:flex-start}}
+@media print{
+ .experiment-builder .experiment-paper{position:absolute!important;left:0!important;top:0!important;display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;width:186mm!important;min-height:0!important;padding:0!important;gap:3mm!important;background-image:none!important}
+ .experiment-builder-block .worksheet-block-tools,.experiment-builder-block .worksheet-block-title,.experiment-builder .worksheet-toolbar,.experiment-builder .worksheet-controls{display:none!important}
+ .experiment-builder-block{padding:2mm;background:#fff;border:.2mm solid #dce6dd}
+ .experiment-builder-block>textarea{min-height:15mm;border:.2mm solid #dce5dd;font-size:9pt}
+ .experiment-builder-block .experiment-coordinate-grid{max-height:none}
+}
