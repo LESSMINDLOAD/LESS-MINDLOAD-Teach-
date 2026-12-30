@@ -1579,3 +1579,62 @@
   width:100%!important;
   margin:0 0 10px!important;
 }
+
+
+/* Rechenkästchen: responsive Werkzeugleiste bei schmalen Blockbreiten */
+.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid>.worksheet-block-tools{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  align-items:start!important;
+  justify-items:stretch!important;
+  gap:8px!important;
+  width:100%!important;
+  margin:0 0 12px!important;
+}
+.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid>.worksheet-block-tools>strong{
+  grid-column:1!important;
+  grid-row:1!important;
+  min-width:0!important;
+  white-space:normal!important;
+  line-height:1.4!important;
+}
+.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid>.worksheet-block-tools>span{
+  grid-column:1!important;
+  grid-row:2!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  justify-content:flex-start!important;
+  flex-wrap:nowrap!important;
+  gap:7px!important;
+  width:100%!important;
+  min-width:0!important;
+}
+.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid .worksheet-block-width{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:5px!important;
+  width:100%!important;
+  min-width:0!important;
+}
+.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid .worksheet-width-options{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:3px!important;
+  min-width:0!important;
+}
+.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid>.worksheet-block-tools>span>button{
+  flex:0 0 auto!important;
+}
+.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid>.worksheet-block-title{
+  display:block!important;
+  clear:both!important;
+  position:relative!important;
+  width:100%!important;
+  margin:0 0 12px!important;
+}
