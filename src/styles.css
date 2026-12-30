@@ -1390,251 +1390,32 @@
   flex-wrap:wrap!important;
 }
 
-
-/* Rechenkästchen: Tabellenhöhe explizit aus den 5-mm-Zeilen ableiten */
-.worksheet-block.worksheet-answer-grid{
-  display:grid!important;
-  grid-auto-rows:max-content!important;
-  align-content:start!important;
-  min-height:0!important;
-  height:auto!important;
-  overflow:visible!important;
-}
+/* Rechenkästchen: nur das Raster selbst dimensionieren.
+   Werkzeugleiste und Blocklayout verwenden wieder die gemeinsamen Worksheet-Regeln. */
 .worksheet-answer-grid-table-wrap{
-  display:block!important;
-  align-self:start!important;
-  height:auto!important;
-  min-height:0!important;
-  overflow:visible!important;
+  display:block;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  height:auto;
 }
 .worksheet-answer-grid-table{
-  display:table!important;
-  border-collapse:collapse!important;
-  border-spacing:0!important;
-  height:auto!important;
-  min-height:0!important;
-  max-height:none!important;
-  overflow:visible!important;
-}
-.worksheet-answer-grid-table tbody{
-  display:table-row-group!important;
-  height:auto!important;
+  border-collapse:collapse;
+  border-spacing:0;
+  width:max-content;
+  margin:0;
 }
 .worksheet-answer-grid-table tr{
-  display:table-row!important;
-  height:5mm!important;
-  min-height:5mm!important;
-  max-height:5mm!important;
+  height:5mm;
 }
 .worksheet-answer-grid-table td{
-  display:table-cell!important;
-  width:5mm!important;
-  min-width:5mm!important;
-  max-width:5mm!important;
-  height:5mm!important;
-  min-height:5mm!important;
-  max-height:5mm!important;
-  padding:0!important;
-  line-height:0!important;
-  vertical-align:top!important;
-  box-sizing:border-box!important;
-}
-
-
-/* Rechenkästchen: Werkzeugleiste und Zeilensteuerung sauber voneinander trennen */
-.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid>.worksheet-block-tools{
-  display:flex!important;
-  flex-direction:column!important;
-  align-items:stretch!important;
-  justify-content:flex-start!important;
-  gap:7px!important;
-  width:100%!important;
-}
-.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid>.worksheet-block-tools>strong{
-  display:block!important;
-  line-height:1.35!important;
-}
-.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid>.worksheet-block-tools>span{
-  display:flex!important;
-  align-items:center!important;
-  flex-wrap:wrap!important;
-  gap:6px!important;
-  width:100%!important;
-}
-.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid .worksheet-block-width{
-  display:flex!important;
-  align-items:center!important;
-  flex-wrap:wrap!important;
-  gap:6px!important;
-  margin:0!important;
-  width:100%!important;
-}
-.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid .worksheet-width-options{
-  display:flex!important;
-  align-items:center!important;
-  flex-wrap:wrap!important;
-  gap:4px!important;
-}
-.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid .worksheet-answer-grid-controls{
-  display:flex!important;
-  align-items:center!important;
-  flex-wrap:wrap!important;
-  gap:7px!important;
-  margin:3px 0 9px!important;
-  line-height:1.4!important;
-}
-.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid .worksheet-answer-grid-table-wrap{
-  clear:both!important;
-  margin-top:2px!important;
-}
-
-
-/* Rechenkästchen: mehr vertikaler Abstand zwischen Blockname, Werkzeugen und Titel */
-.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid>.worksheet-block-tools{
-  display:flex!important;
-  flex-direction:column!important;
-  align-items:stretch!important;
-  gap:12px!important;
-  padding-bottom:5px!important;
-}
-.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid>.worksheet-block-tools>strong{
-  display:block!important;
-  margin:0 0 2px!important;
-  padding:0!important;
-  line-height:1.5!important;
-}
-.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid>.worksheet-block-tools>span{
-  display:flex!important;
-  flex-wrap:wrap!important;
-  align-items:center!important;
-  gap:8px!important;
-  margin:0!important;
-  padding:0!important;
-  min-height:34px!important;
-}
-.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid>.worksheet-block-title{
-  display:block!important;
-  margin-top:7px!important;
-  margin-bottom:10px!important;
-  clear:both!important;
-}
-.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid .worksheet-answer-grid-controls{
-  margin-top:8px!important;
-  margin-bottom:12px!important;
-}
-
-
-/* Rechenkästchen: Werkzeugleiste wie bei den übrigen Materialblöcken */
-.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid>.worksheet-block-tools{
-  display:flex!important;
-  flex-direction:row!important;
-  align-items:center!important;
-  justify-content:space-between!important;
-  flex-wrap:wrap!important;
-  gap:8px 12px!important;
-  width:100%!important;
-  padding:0!important;
-  margin:0 0 10px!important;
-}
-.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid>.worksheet-block-tools>strong{
-  display:block!important;
-  flex:0 0 auto!important;
-  width:auto!important;
-  margin:0!important;
-  padding:0!important;
-  line-height:1.35!important;
-}
-.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid>.worksheet-block-tools>span{
-  display:flex!important;
-  flex:0 1 auto!important;
-  flex-direction:row!important;
-  flex-wrap:wrap!important;
-  align-items:center!important;
-  justify-content:flex-end!important;
-  gap:6px!important;
-  width:auto!important;
-  min-width:0!important;
-  margin:0!important;
-  padding:0!important;
-}
-.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid .worksheet-block-width{
-  display:flex!important;
-  flex:0 1 auto!important;
-  flex-direction:row!important;
-  align-items:center!important;
-  flex-wrap:nowrap!important;
-  gap:5px!important;
-  width:auto!important;
-  margin:0!important;
-}
-.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid .worksheet-width-options{
-  display:flex!important;
-  flex-wrap:nowrap!important;
-  align-items:center!important;
-  gap:3px!important;
-}
-.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid>.worksheet-block-title{
-  display:block!important;
-  clear:both!important;
-  width:100%!important;
-  margin:0 0 10px!important;
-}
-
-
-/* Rechenkästchen: responsive Werkzeugleiste bei schmalen Blockbreiten */
-.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid>.worksheet-block-tools{
-  display:grid!important;
-  grid-template-columns:minmax(0,1fr)!important;
-  align-items:start!important;
-  justify-items:stretch!important;
-  gap:8px!important;
-  width:100%!important;
-  margin:0 0 12px!important;
-}
-.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid>.worksheet-block-tools>strong{
-  grid-column:1!important;
-  grid-row:1!important;
-  min-width:0!important;
-  white-space:normal!important;
-  line-height:1.4!important;
-}
-.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid>.worksheet-block-tools>span{
-  grid-column:1!important;
-  grid-row:2!important;
-  display:flex!important;
-  flex-direction:column!important;
-  align-items:flex-start!important;
-  justify-content:flex-start!important;
-  flex-wrap:nowrap!important;
-  gap:7px!important;
-  width:100%!important;
-  min-width:0!important;
-}
-.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid .worksheet-block-width{
-  display:flex!important;
-  flex-direction:row!important;
-  flex-wrap:wrap!important;
-  align-items:center!important;
-  justify-content:flex-start!important;
-  gap:5px!important;
-  width:100%!important;
-  min-width:0!important;
-}
-.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid .worksheet-width-options{
-  display:flex!important;
-  flex-wrap:wrap!important;
-  align-items:center!important;
-  justify-content:flex-start!important;
-  gap:3px!important;
-  min-width:0!important;
-}
-.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid>.worksheet-block-tools>span>button{
-  flex:0 0 auto!important;
-}
-.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid>.worksheet-block-title{
-  display:block!important;
-  clear:both!important;
-  position:relative!important;
-  width:100%!important;
-  margin:0 0 12px!important;
+  width:5mm;
+  min-width:5mm;
+  max-width:5mm;
+  height:5mm;
+  min-height:5mm;
+  padding:0;
+  line-height:0;
+  box-sizing:border-box;
+  border:0.2mm solid #b8c2ba;
 }
