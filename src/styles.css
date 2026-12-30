@@ -1452,12 +1452,16 @@
 .experiment-builder .worksheet-edit-stage.is-document-preview .experiment-builder-block .experiment-print-content{display:block!important}
 .experiment-builder .worksheet-edit-stage.is-document-preview .experiment-builder-block .experiment-graph-tools{display:none!important}
 
-/* Axis labels: compact inline math with visible spacing between text, symbol and unit. */
-.experiment-axis-latex{display:flex;align-items:baseline;white-space:nowrap;font-size:12px;line-height:1.15;color:#263b2e;overflow:visible}.experiment-axis-label-content{display:inline-flex;align-items:baseline;gap:7px;white-space:nowrap}.experiment-axis-latex-y-center{justify-content:center;text-align:center}.experiment-axis-latex-y-left{justify-content:flex-start;text-align:left}.experiment-axis-latex-x{justify-content:flex-end;text-align:right}
-.experiment-axis-latex .katex{font-size:1em}
-.experiment-axis-latex .experiment-axis-word{font-family:Inter,Arial,sans-serif;font-size:11px;font-weight:500}
-.experiment-axis-latex .experiment-axis-symbol,.experiment-axis-latex .experiment-axis-unit{display:inline-flex;align-items:baseline}
-
+/* Axis labels are HTML blocks positioned over the responsive SVG graph wrapper. */
+.experiment-coordinate-grid{position:relative}
+.experiment-axis-overlay{position:absolute;z-index:2;pointer-events:none;color:#263b2e;font-size:12px;line-height:1.2;white-space:nowrap;max-width:calc(100% - 8px)}
+.experiment-axis-overlay>div{display:inline-flex;align-items:baseline;gap:7px;padding:1px 3px;background:rgba(255,255,255,.94);border-radius:3px}
+.experiment-axis-overlay-y.is-centered{transform:translateX(-50%);text-align:center}
+.experiment-axis-overlay-y.is-left{text-align:left}
+.experiment-axis-overlay-x{text-align:right}
+.experiment-axis-overlay .katex{font-size:1em}
+.experiment-axis-overlay .experiment-axis-word{font-family:Inter,Arial,sans-serif;font-size:12px;font-weight:500}
+.experiment-axis-overlay .experiment-axis-symbol,.experiment-axis-overlay .experiment-axis-unit{display:inline-flex;align-items:baseline}
 /* Compact function manager for experiment coordinate systems */
 .experiment-function-manager{grid-column:1/-1;display:flex;flex-direction:column;gap:8px;min-width:0}
 .experiment-function-manager-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#365b49;font-size:13px}
