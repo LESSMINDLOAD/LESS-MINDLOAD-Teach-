@@ -1236,6 +1236,6 @@
 
 /* Answer-grid: isolate the physical 5 mm cells from worksheet block sizing rules */
 .worksheet-answer-grid-scroll{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;overflow-x:auto!important;overflow-y:hidden!important;box-sizing:border-box!important;overscroll-behavior-x:contain}
-.worksheet-answer-grid-scroll>.worksheet-answer-grid{display:grid!important;grid-template-columns:repeat(var(--grid-cols),5mm)!important;grid-auto-rows:5mm!important;grid-auto-flow:row!important;gap:0!important;width:max-content!important;min-width:max-content!important;max-width:none!important;overflow:visible!important;box-sizing:content-box!important}
+.worksheet-answer-grid-scroll>.worksheet-answer-grid{display:grid!important;grid-auto-rows:5mm!important;grid-auto-flow:row!important;gap:0!important;width:max-content!important;min-width:max-content!important;max-width:none!important;overflow:visible!important;box-sizing:content-box!important}
 .worksheet-answer-grid-scroll>.worksheet-answer-grid>div{display:block!important;float:none!important;position:static!important;width:5mm!important;height:5mm!important;min-width:5mm!important;min-height:5mm!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;box-sizing:border-box!important;border:0.2mm solid #b8c2ba!important}
 .worksheet-edit-stage.is-document-preview .worksheet-answer-grid-scroll{max-width:100%!important}
