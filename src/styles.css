@@ -1222,3 +1222,14 @@
 .worksheet-order-row{touch-action:pan-y}
 .worksheet-order-grip{display:grid;place-items:center;min-width:30px;min-height:36px;border:1px solid #dce5dd;border-radius:6px;background:#f7faf7;color:#627568;font-size:19px;cursor:grab;touch-action:none;user-select:none}
 .worksheet-order-grip:active{cursor:grabbing;background:#eaf1eb}
+
+/* Stable editor layout for ordering statements */
+.worksheet-order-editor{display:flex;flex-direction:column;gap:7px;width:100%;min-width:0}
+.worksheet-order-item{display:flex;flex-direction:column;gap:5px;width:100%;min-width:0}
+.worksheet-order-row{display:grid;grid-template-columns:34px 28px minmax(0,1fr) 32px;align-items:center;gap:7px;width:100%;min-width:0}
+.worksheet-order-row textarea{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;resize:vertical;padding:8px 10px;border:1px solid #dce5dd;border-radius:7px;font:inherit;font-size:13px;line-height:1.4}
+.worksheet-order-grip{width:34px;min-width:34px;min-height:42px;touch-action:none;cursor:grab}
+.worksheet-inline-add{align-self:flex-start;margin-left:40px}
+.worksheet-answer-grid-editor{display:block;width:100%;min-width:0;overflow-x:auto;overflow-y:hidden}
+.worksheet-answer-grid-editor .worksheet-answer-grid{display:grid;grid-template-columns:repeat(var(--grid-cols),5mm);grid-auto-rows:5mm;grid-auto-flow:row;width:max-content;max-width:none;overflow:visible}
+.worksheet-answer-grid-editor .worksheet-answer-grid>div{display:block;width:5mm;height:5mm;min-width:5mm;min-height:5mm;box-sizing:border-box;margin:0;border:0.2mm solid #b8c2ba}
