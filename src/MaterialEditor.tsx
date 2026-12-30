@@ -25,19 +25,17 @@ const merktextWordTokens=(source:string)=>Array.from(new Set(source.match(/[A-Za
 
 function AnswerGrid({rows=3,columns,editable=false,onRowsChange}:{rows?:number;columns:number;editable?:boolean;onRowsChange?:(rows:number)=>void}){
  const safeRows=Math.max(1,Math.min(30,Number.isFinite(rows)?rows:3));
- const cellStyle={display:'block',flex:'0 0 5mm',width:'5mm',minWidth:'5mm',maxWidth:'5mm',height:'5mm',minHeight:'5mm',maxHeight:'5mm',boxSizing:'border-box' as const,backgroundColor:'#d9f3df',border:'1px solid #d12f2f',margin:0,padding:0};
- return <div className="answer-grid-test-root" style={{display:'flex',flexDirection:'column',alignItems:'stretch',gap:8,width:'100%',minWidth:0,maxWidth:'100%',overflow:'visible',boxSizing:'border-box'}}>
-  {editable&&<div className="answer-grid-test-controls" style={{display:'flex',alignItems:'center',flexWrap:'wrap',gap:8,width:'100%',minWidth:0,minHeight:34,position:'relative',zIndex:3}}>
-   <button type="button" className="edit-button" style={{display:'inline-flex',alignItems:'center',gap:5,visibility:'visible',opacity:1,position:'static'}} onClick={()=>onRowsChange?.(Math.min(30,safeRows+1))}><Plus size={12}/> Reihe hinzufügen</button>
-   <button type="button" className="edit-button" style={{display:'inline-flex',alignItems:'center',gap:5,visibility:'visible',opacity:1,position:'static'}} disabled={safeRows<=1} onClick={()=>onRowsChange?.(Math.max(1,safeRows-1))}>− Reihe entfernen</button>
+ const safeColumns=Math.max(1,Math.min(80,Math.floor(columns)||1));
+ return <div className="worksheet-answer-grid-table-wrap" style={{width:'100%',minWidth:0,maxWidth:'100%',boxSizing:'border-box'}}>
+  {editable&&<div className="worksheet-answer-grid-controls" style={{display:'flex',alignItems:'center',flexWrap:'wrap',gap:8,marginBottom:8}}>
+   <button type="button" className="edit-button" onClick={()=>onRowsChange?.(Math.min(30,safeRows+1))}><Plus size={12}/> Reihe hinzufügen</button>
+   <button type="button" className="edit-button" disabled={safeRows<=1} onClick={()=>onRowsChange?.(Math.max(1,safeRows-1))}>− Reihe entfernen</button>
    <strong style={{fontSize:11,color:'#486b55'}}>{safeRows} Reihen</strong>
   </div>}
-  <div className="answer-grid-test-scroll" style={{display:'block',width:'100%',minWidth:0,maxWidth:'100%',overflowX:'auto',overflowY:'hidden',boxSizing:'border-box',WebkitOverflowScrolling:'touch'}}>
-   <div className="answer-grid-test-cells" style={{display:'flex',flexDirection:'column',alignItems:'flex-start',width:'max-content',minWidth:'max-content',gap:0}}>
-    {Array.from({length:safeRows},(_,r)=><div className="answer-grid-test-row" key={r} style={{display:'flex',flexDirection:'row',flexWrap:'nowrap',width:'max-content',height:'5mm',minHeight:'5mm',maxHeight:'5mm',gap:0}}>
-     {Array.from({length:Math.max(1,columns)},(_,col)=><div className="answer-grid-test-cell" key={col} style={cellStyle}/>)}
-    </div>)}
-   </div>
+  <div style={{width:'100%',maxWidth:'100%',overflowX:'auto',overflowY:'hidden',WebkitOverflowScrolling:'touch'}}>
+   <table className="worksheet-answer-grid-table" aria-label="Rechenkästchen" style={{borderCollapse:'collapse',tableLayout:'fixed',width:'max-content',margin:0}}>
+    <tbody>{Array.from({length:safeRows},(_,r)=><tr key={r}>{Array.from({length:safeColumns},(_,col)=><td key={col} aria-hidden="true" style={{width:'5mm',minWidth:'5mm',maxWidth:'5mm',height:'5mm',minHeight:'5mm',padding:0,boxSizing:'border-box',border:'0.2mm solid #b8c2ba',background:'#fff'}}/>)}</tr>)}</tbody>
+   </table>
   </div>
  </div>
 }
