@@ -1486,3 +1486,14 @@
 @media print{
  .experiment-builder .experiment-builder-block .experiment-print-content{display:block!important}
 }
+
+/* Experiment builder: reusable worksheet components. */
+.experiment-builder .experiment-merkbox-editor>textarea{width:100%;min-height:22mm;padding:8px;border:1px solid #d5e0d7;border-radius:5px;font:inherit;resize:vertical}
+.experiment-builder .experiment-merkbox-preview{margin-top:8px;padding:10px 12px;border:1px solid var(--subject-accent,#477d58);border-radius:5px;background:#f0f5f1;color:#26382d;white-space:pre-wrap;overflow-wrap:anywhere}
+.experiment-builder .experiment-merkbox-preview>strong{display:block;margin-bottom:4px;color:var(--subject-accent,#477d58)}
+.experiment-builder .experiment-merkbox-preview>div{font-size:13px;line-height:1.45}
+.worksheet-block.worksheet-graph .experiment-coordinate-grid{margin-top:8px}
+.worksheet-block.worksheet-graph .experiment-graph-tools{margin-bottom:8px}
+.worksheet-block.worksheet-graph .experiment-function-manager{margin-top:8px}
+.worksheet-block.worksheet-graph .experiment-coordinate-grid{max-width:100%}
+.worksheet-block.worksheet-graph .experiment-axis-overlay{z-index:3}
