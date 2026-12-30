@@ -1487,3 +1487,38 @@
   clear:both!important;
   margin-top:2px!important;
 }
+
+
+/* Rechenkästchen: mehr vertikaler Abstand zwischen Blockname, Werkzeugen und Titel */
+.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid>.worksheet-block-tools{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:12px!important;
+  padding-bottom:5px!important;
+}
+.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid>.worksheet-block-tools>strong{
+  display:block!important;
+  margin:0 0 2px!important;
+  padding:0!important;
+  line-height:1.5!important;
+}
+.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid>.worksheet-block-tools>span{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:8px!important;
+  margin:0!important;
+  padding:0!important;
+  min-height:34px!important;
+}
+.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid>.worksheet-block-title{
+  display:block!important;
+  margin-top:7px!important;
+  margin-bottom:10px!important;
+  clear:both!important;
+}
+.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid .worksheet-answer-grid-controls{
+  margin-top:8px!important;
+  margin-bottom:12px!important;
+}
