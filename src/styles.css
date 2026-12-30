@@ -1163,3 +1163,11 @@
 .worksheet-merktext-callout>div{display:block;width:100%;max-width:none;box-sizing:border-box;padding:0!important;margin:0!important}
 .worksheet-merktext-callout>div .katex-display{margin:.35em 0}
 @media(max-width:700px){.worksheet-edit-stage.is-document-preview .worksheet-print-sheet{padding:24px 22px!important;min-height:unset!important}.worksheet-preview-tools{flex-wrap:wrap}}
+
+/* Optional worksheet block decoration */
+.worksheet-grid-canvas>.worksheet-block.worksheet-no-accent{border-left:1px solid #e5e9e5!important}
+.worksheet-grid-canvas>.worksheet-block.worksheet-has-divider{position:relative}
+.worksheet-grid-canvas>.worksheet-block.worksheet-has-divider:before{content:"";position:absolute;left:0;right:0;top:-8px;border-top:1px solid #aeb8b0;pointer-events:none}
+.worksheet-preview-tools button[title="Trennlinie davor"],.worksheet-preview-tools button[title="Linken Akzentstrich"]{font-size:14px;line-height:1}
+.worksheet-preview-tools button.active{background:var(--subject-accent);border-color:var(--subject-accent);color:#fff}
+.worksheet-preview-tools button:not(.active){opacity:.72}
