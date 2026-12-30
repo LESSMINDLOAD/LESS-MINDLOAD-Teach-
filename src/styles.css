@@ -1497,3 +1497,7 @@
 .worksheet-block.worksheet-graph .experiment-function-manager{margin-top:8px}
 .worksheet-block.worksheet-graph .experiment-coordinate-grid{max-width:100%}
 .worksheet-block.worksheet-graph .experiment-axis-overlay{z-index:3}
+
+.experiment-builder .worksheet-edit-stage.is-document-preview .experiment-merkbox-editor>textarea{display:none!important}
+.experiment-builder .worksheet-edit-stage.is-document-preview .experiment-merkbox-preview{display:block!important}
+@media print{.experiment-builder .experiment-merkbox-editor>textarea{display:none!important}.experiment-builder .experiment-merkbox-preview{display:block!important}}
