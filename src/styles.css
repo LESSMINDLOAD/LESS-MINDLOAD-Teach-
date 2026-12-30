@@ -1382,7 +1382,7 @@
 .experiment-graph-settings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .experiment-graph-settings label{display:grid;gap:4px;color:#718076;font-size:9px}
 .experiment-graph-settings input{width:100%;min-width:0;padding:6px;border:1px solid #dfe7e1;border-radius:5px;background:#fff;color:#26382d;font-size:10px}
-.experiment-coordinate-grid{width:100%;aspect-ratio:var(--graph-cols,32)/var(--graph-rows,24);max-height:180mm;overflow:hidden;border:1px solid #aebcaf;background-color:#fff;background-image:linear-gradient(to right,#aebcaf 0.25px,transparent 0.25px),linear-gradient(to bottom,#aebcaf 0.25px,transparent 0.25px);background-size:5mm 5mm;background-position:-.25px -.25px}
+.experiment-coordinate-grid{position:relative;width:100%;aspect-ratio:auto;max-height:180mm;overflow:visible;border:1px solid #aebcaf;background-color:#fff;background-image:linear-gradient(to right,#aebcaf 0.25px,transparent 0.25px),linear-gradient(to bottom,#aebcaf 0.25px,transparent 0.25px);background-size:5mm 5mm;background-position:-.25px -.25px}
 .experiment-coordinate-grid svg{display:block;width:100%;height:100%;overflow:visible}
 @media(max-width:700px){.experiment-graph-settings{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media print{
