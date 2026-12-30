@@ -1412,3 +1412,20 @@
  .experiment-builder-block>textarea{min-height:15mm;border:.2mm solid #dce5dd;font-size:9pt}
  .experiment-builder-block .experiment-coordinate-grid{max-height:none}
 }
+
+
+/* Experiment builder refinements */
+.experiment-builder .experiment-paper{background:#fff!important;background-image:none!important}
+.experiment-builder-block{background:#fff!important}
+.experiment-builder-visible-title{display:block;margin:2mm 0 2mm;padding:0 0 1.5mm;border-bottom:1px solid #dce5dd;color:#304b39;font-size:12px;font-weight:700;line-height:1.35}
+.experiment-builder-block .worksheet-block-title{margin-bottom:5px}
+.experiment-builder-block .experiment-coordinate-grid{background-color:#fff;background-image:linear-gradient(to right,#c6d3c8 .25px,transparent .25px),linear-gradient(to bottom,#c6d3c8 .25px,transparent .25px);background-size:var(--graph-grid-mm,5mm) var(--graph-grid-mm,5mm);background-position:0 0}
+.experiment-builder-block .experiment-coordinate-grid svg{display:block;width:100%;height:100%;overflow:visible}
+.experiment-builder-block .experiment-table-wrap textarea{min-height:9mm;resize:vertical}
+.experiment-builder-table{display:grid;gap:7px}
+.experiment-builder-table .experiment-table-controls{display:flex;gap:12px;flex-wrap:wrap}
+.experiment-builder-table table{width:100%;border-collapse:collapse;table-layout:fixed}
+.experiment-builder-table td{border:1px solid #bdcbbf;padding:2px;vertical-align:top}
+.experiment-builder-table textarea{width:100%;min-height:9mm;padding:5px;border:0;background:transparent;font-size:10px;resize:vertical}
+.experiment-height-control{white-space:nowrap}
+.experiment-height-control input{width:64px;min-height:28px;padding:4px 6px;font-size:12px}
