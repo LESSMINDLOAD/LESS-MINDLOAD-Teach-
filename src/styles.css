@@ -1477,3 +1477,12 @@
 .experiment-builder .experiment-builder-block{border:0!important;border-radius:0!important;box-shadow:none!important;padding:1.5mm 0!important;background:transparent!important}
 .experiment-builder .experiment-builder-visible-title{border:0!important;border-bottom:2px solid var(--subject-accent,#477d58)!important;border-radius:0!important;padding:0 0 2mm!important;margin:1mm 0 2mm!important;color:var(--subject-accent,#477d58)!important}
 .experiment-builder .experiment-paper-header .experiment-student-meta{display:flex;justify-content:flex-end;gap:8px}
+
+/* Experiment text fields: the heading divider becomes the top edge of the student response box. */
+.experiment-builder .experiment-builder-block>textarea:not([placeholder="LaTeX-Formel"]){border:1.5px solid var(--subject-accent,#477d58)!important;border-top-width:0!important;border-radius:0 0 5px 5px!important;padding:3mm!important;min-height:24mm!important;background:#fff!important;box-shadow:none!important}
+.experiment-builder .experiment-builder-block .experiment-print-content{display:none;box-sizing:border-box;min-height:24mm;padding:3mm;border:1.5px solid var(--subject-accent,#477d58);border-top-width:0;border-radius:0 0 5px 5px;background:#fff;white-space:pre-wrap;overflow-wrap:anywhere}
+.experiment-builder .experiment-builder-block .experiment-builder-visible-title{margin-bottom:0!important;padding-bottom:2mm!important;border-bottom:1.5px solid var(--subject-accent,#477d58)!important}
+.experiment-builder .worksheet-edit-stage.is-document-preview .experiment-builder-block .experiment-print-content{display:block!important}
+@media print{
+ .experiment-builder .experiment-builder-block .experiment-print-content{display:block!important}
+}
