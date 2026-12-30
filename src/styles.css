@@ -1373,3 +1373,20 @@
  .experiment-table-wrap textarea{min-height:8mm;font-size:8pt}
  .experiment-formula-preview{padding:2mm}
 }
+
+
+/* Experiment graph paper: 5 mm grid with configurable coordinate axes */
+.experiment-graph-tools{display:grid;gap:9px;padding:10px;border:1px solid #e1e9e2;border-radius:7px;background:#f8fbf8}
+.experiment-graph-tools>label{display:flex;align-items:center;gap:8px;color:#496b53;font-size:10px;font-weight:750}
+.experiment-graph-tools>label input{accent-color:var(--subject-accent,#477d58)}
+.experiment-graph-settings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.experiment-graph-settings label{display:grid;gap:4px;color:#718076;font-size:9px}
+.experiment-graph-settings input{width:100%;min-width:0;padding:6px;border:1px solid #dfe7e1;border-radius:5px;background:#fff;color:#26382d;font-size:10px}
+.experiment-coordinate-grid{width:100%;aspect-ratio:var(--graph-cols,32)/var(--graph-rows,24);max-height:180mm;overflow:hidden;border:1px solid #aebcaf;background-color:#fff;background-image:linear-gradient(to right,#cbd6cc 0.25px,transparent 0.25px),linear-gradient(to bottom,#cbd6cc 0.25px,transparent 0.25px);background-size:5mm 5mm;background-position:-.25px -.25px}
+.experiment-coordinate-grid svg{display:block;width:100%;height:100%;overflow:visible}
+@media(max-width:700px){.experiment-graph-settings{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{
+ .experiment-graph-tools{display:none!important}
+ .experiment-coordinate-grid{max-height:unset;break-inside:avoid;page-break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .experiment-coordinate-grid svg{width:100%;height:100%}
+}
