@@ -1176,3 +1176,24 @@
 .worksheet-grid-canvas>.worksheet-block.worksheet-has-vertical-divider{position:relative}
 .worksheet-grid-canvas>.worksheet-block.worksheet-has-vertical-divider:after{content:"";position:absolute;left:-6px;top:0;bottom:0;border-left:1px solid #aeb8b0;pointer-events:none}
 .worksheet-preview-tools button[title="Vertikale Trennlinie davor"]{font-size:15px;line-height:1}
+
+/* Consistent responsive sizing for every worksheet block in the live document preview */
+.worksheet-edit-stage.is-document-preview .worksheet-print-sheet>.worksheet-block{
+  width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;align-self:start!important;justify-self:stretch!important;
+}
+.worksheet-edit-stage.is-document-preview .worksheet-block>*{min-width:0;max-width:100%;box-sizing:border-box}
+.worksheet-edit-stage.is-document-preview .worksheet-preview-tools,
+.worksheet-edit-stage.is-document-preview .worksheet-print-title{grid-column:1/-1;width:100%;min-width:0;box-sizing:border-box}
+.worksheet-edit-stage.is-document-preview .worksheet-preview-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px}
+.worksheet-edit-stage.is-document-preview .worksheet-preview-tools>div{display:flex;flex-wrap:wrap;min-width:0;max-width:100%;gap:3px}
+.worksheet-edit-stage.is-document-preview .worksheet-choice-print{display:grid!important;width:100%!important;min-width:0!important;grid-template-columns:repeat(var(--choice-columns,2),minmax(0,1fr));align-items:start;overflow-wrap:anywhere}
+.worksheet-edit-stage.is-document-preview .worksheet-choice-print>div{min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:normal}
+.worksheet-edit-stage.is-document-preview .worksheet-matching-print{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%;min-width:0;gap:8px}
+.worksheet-edit-stage.is-document-preview .worksheet-matching-print>div{min-width:0;max-width:100%}
+.worksheet-edit-stage.is-document-preview .worksheet-print-table{display:table;width:100%!important;max-width:100%;table-layout:fixed;border-collapse:collapse}
+.worksheet-edit-stage.is-document-preview .worksheet-print-table td{min-width:0!important;overflow-wrap:anywhere;word-break:normal}
+.worksheet-edit-stage.is-document-preview .worksheet-formula-render,
+.worksheet-edit-stage.is-document-preview .worksheet-merktext-callout,
+.worksheet-edit-stage.is-document-preview .worksheet-print-content{width:100%;min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+.worksheet-edit-stage.is-document-preview .worksheet-inserted-image{display:block;width:auto;max-width:100%;height:auto;object-fit:contain}
+.worksheet-edit-stage.is-document-preview .worksheet-block.worksheet-has-vertical-divider:after{top:0;bottom:0}
