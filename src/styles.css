@@ -1355,3 +1355,37 @@
   align-items:flex-start!important;
   gap:0!important;
 }
+
+
+/* Narrow worksheet blocks: prevent intrinsic child widths from overlapping neighbors */
+.worksheet-grid-canvas>.worksheet-block{
+  min-width:0!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+  grid-template-columns:minmax(0,1fr)!important;
+}
+.worksheet-grid-canvas>.worksheet-block>*{
+  min-width:0!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+}
+.worksheet-grid-canvas .worksheet-merktext-callout,
+.worksheet-grid-canvas .worksheet-merktext-editor,
+.worksheet-grid-canvas .worksheet-merktext-editor .note-preview{
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+}
+.worksheet-grid-canvas .worksheet-block-tools{
+  min-width:0!important;
+  max-width:100%!important;
+  flex-wrap:wrap!important;
+}
+.worksheet-grid-canvas .worksheet-block-width{
+  min-width:0!important;
+  max-width:100%!important;
+  flex-wrap:wrap!important;
+}
