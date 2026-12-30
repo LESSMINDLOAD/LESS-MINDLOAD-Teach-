@@ -100,7 +100,7 @@ export default function MaterialEditor({material,subject,merktextSources,onBack,
     const raw=(b.content||'').replace(/\$\$/g,'').replace(/\$/g,'');addText(raw,12,false);
    }else if(b.kind==='cloze'||b.kind==='merktext'){
     const source=clozeMerktext(b.content,b.choices||[],teacherVersion).replace(/\[\[CLOZE:(\d+)\]\]/g,(_marker,length)=>'_'.repeat(Math.max(4,Number(length)*2)));
-    if(b.kind==='merktext'){const lines=source.split(String.fromCharCode(10)).flatMap(p=>doc.splitTextToSize(p,inner-2));const h=Math.max(15,lines.length*5+10);doc.setFillColor(240,245,241);doc.setDrawColor(accent);doc.roundedRect(x+pad,cy,inner,h,2,2,'FD');doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(accent);doc.text('Merke:',x+pad+4,cy+6);doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(35,45,38);doc.text(lines,x+pad+1,cy+11);cy+=h+2}else addText(source,9);
+    if(b.kind==='merktext'){doc.setFont('helvetica','normal');doc.setFontSize(9);const textInset=4;const textWidth=Math.max(10,inner-textInset*2);const lines=source.split(String.fromCharCode(10)).flatMap(p=>p?doc.splitTextToSize(p,textWidth):['']);const lineHeight=4.6;const h=Math.max(17,lines.length*lineHeight+15);doc.setFillColor(240,245,241);doc.setDrawColor(accent);doc.roundedRect(x+pad,cy,inner,h,2,2,'FD');doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(accent);doc.text('Merke:',x+pad+textInset,cy+6);doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(35,45,38);doc.text(lines,x+pad+textInset,cy+12,{lineHeightFactor:1.25});cy+=h+2}else addText(source,9);
    }else if(b.content)addText(b.content,b.kind==='heading'?13:10,b.kind==='heading');
    return Math.max(9,cy-top+3);
   };
