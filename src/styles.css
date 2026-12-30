@@ -1453,7 +1453,7 @@
 .experiment-builder .worksheet-edit-stage.is-document-preview .experiment-builder-block .experiment-graph-tools{display:none!important}
 
 /* Axis labels: compact inline math with visible spacing between text, symbol and unit. */
-.experiment-axis-latex{display:flex;align-items:baseline;gap:4px;white-space:nowrap;font-size:12px;line-height:1.15;color:#263b2e;overflow:visible}
+.experiment-axis-latex{display:flex;align-items:baseline;white-space:nowrap;font-size:12px;line-height:1.15;color:#263b2e;overflow:visible}.experiment-axis-label-content{display:inline-flex;align-items:baseline;gap:7px;white-space:nowrap}.experiment-axis-latex-y-center{justify-content:center;text-align:center}.experiment-axis-latex-y-left{justify-content:flex-start;text-align:left}.experiment-axis-latex-x{justify-content:flex-end;text-align:right}
 .experiment-axis-latex .katex{font-size:1em}
 .experiment-axis-latex .experiment-axis-word{font-family:Inter,Arial,sans-serif;font-size:11px;font-weight:500}
 .experiment-axis-latex .experiment-axis-symbol,.experiment-axis-latex .experiment-axis-unit{display:inline-flex;align-items:baseline}
@@ -1468,5 +1468,3 @@
 .experiment-function-color{width:10px;height:34px;border-radius:5px;align-self:end}
 .experiment-function-row>button{height:34px;border:1px solid #e5d6d6;border-radius:7px;background:#fff;color:#a33b3b;font-size:20px;cursor:pointer}
 @media(max-width:600px){.experiment-function-row{grid-template-columns:10px minmax(0,1fr) 32px}.experiment-function-row label:nth-of-type(2){grid-column:2/4}.experiment-function-row>button{grid-column:3;grid-row:1}}
-
-.experiment-axis-latex-x{justify-content:flex-end;text-align:right;white-space:nowrap;overflow:visible}
