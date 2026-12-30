@@ -1419,3 +1419,73 @@
   box-sizing:border-box;
   border:0.2mm solid #b8c2ba;
 }
+
+
+/* Rechenkästchen: bei schmalen Spalten die gemeinsame Toolbar umbrechen lassen,
+   statt Breitenwahl und Blockaktionen in dieselbe Zeile zu pressen. */
+.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid>.worksheet-block-tools{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  flex-wrap:wrap!important;
+  gap:7px 8px!important;
+  width:100%!important;
+  min-width:0!important;
+}
+.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid>.worksheet-block-tools>strong{
+  flex:0 1 auto!important;
+  min-width:0!important;
+  white-space:normal!important;
+}
+.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid>.worksheet-block-tools>span{
+  display:flex!important;
+  flex:1 1 100%!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  flex-wrap:wrap!important;
+  gap:5px!important;
+  width:100%!important;
+  min-width:0!important;
+}
+.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid .worksheet-block-width{
+  display:flex!important;
+  flex:0 1 auto!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  flex-wrap:wrap!important;
+  gap:4px!important;
+  width:auto!important;
+  min-width:0!important;
+  margin:0!important;
+}
+.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid .worksheet-width-options{
+  display:inline-flex!important;
+  flex:0 1 auto!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:2px!important;
+  min-width:0!important;
+}
+.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid>.worksheet-block-tools>span>button{
+  flex:0 0 27px!important;
+}
+.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid>.worksheet-block-title{
+  display:block!important;
+  position:static!important;
+  clear:both!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+}
+.worksheet-grid-canvas>.worksheet-block.worksheet-answer-grid .worksheet-answer-grid-controls{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:7px!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:2px 0 9px!important;
+}
