@@ -1389,3 +1389,53 @@
   max-width:100%!important;
   flex-wrap:wrap!important;
 }
+
+
+/* Rechenkästchen: Tabellenhöhe explizit aus den 5-mm-Zeilen ableiten */
+.worksheet-block.worksheet-answer-grid{
+  display:grid!important;
+  grid-auto-rows:max-content!important;
+  align-content:start!important;
+  min-height:0!important;
+  height:auto!important;
+  overflow:visible!important;
+}
+.worksheet-answer-grid-table-wrap{
+  display:block!important;
+  align-self:start!important;
+  height:auto!important;
+  min-height:0!important;
+  overflow:visible!important;
+}
+.worksheet-answer-grid-table{
+  display:table!important;
+  border-collapse:collapse!important;
+  border-spacing:0!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+}
+.worksheet-answer-grid-table tbody{
+  display:table-row-group!important;
+  height:auto!important;
+}
+.worksheet-answer-grid-table tr{
+  display:table-row!important;
+  height:5mm!important;
+  min-height:5mm!important;
+  max-height:5mm!important;
+}
+.worksheet-answer-grid-table td{
+  display:table-cell!important;
+  width:5mm!important;
+  min-width:5mm!important;
+  max-width:5mm!important;
+  height:5mm!important;
+  min-height:5mm!important;
+  max-height:5mm!important;
+  padding:0!important;
+  line-height:0!important;
+  vertical-align:top!important;
+  box-sizing:border-box!important;
+}
