@@ -26,15 +26,15 @@ const merktextWordTokens=(source:string)=>Array.from(new Set(source.match(/[A-Za
 function AnswerGrid({rows=3,columns,editable=false,onRowsChange}:{rows?:number;columns:number;editable?:boolean;onRowsChange?:(rows:number)=>void}){
  const safeRows=Math.max(1,Math.min(30,Number.isFinite(rows)?rows:3));
  const safeColumns=Math.max(1,Math.min(80,Math.floor(columns)||1));
- return <div className="worksheet-answer-grid-table-wrap" style={{width:'100%',minWidth:0,maxWidth:'100%',boxSizing:'border-box'}}>
-  {editable&&<div className="worksheet-answer-grid-controls" style={{display:'flex',alignItems:'center',flexWrap:'wrap',gap:8,marginBottom:8}}>
-   <button type="button" className="edit-button" onClick={()=>onRowsChange?.(Math.min(30,safeRows+1))}><Plus size={12}/> Reihe hinzufügen</button>
+ return <div className="worksheet-answer-grid-table-wrap">
+  {editable&&<div className="worksheet-answer-grid-controls">
+   <button type="button" className="edit-button" disabled={safeRows>=30} onClick={()=>onRowsChange?.(Math.min(30,safeRows+1))}><Plus size={12}/> Reihe hinzufügen</button>
    <button type="button" className="edit-button" disabled={safeRows<=1} onClick={()=>onRowsChange?.(Math.max(1,safeRows-1))}>− Reihe entfernen</button>
    <strong style={{fontSize:11,color:'#486b55'}}>{safeRows} Reihen</strong>
   </div>}
-  <div style={{width:'100%',maxWidth:'100%',overflowX:'auto',overflowY:'hidden',WebkitOverflowScrolling:'touch'}}>
-   <table className="worksheet-answer-grid-table" aria-label="Rechenkästchen" style={{borderCollapse:'collapse',tableLayout:'fixed',width:'max-content',margin:0}}>
-    <tbody>{Array.from({length:safeRows},(_,r)=><tr key={r}>{Array.from({length:safeColumns},(_,col)=><td key={col} aria-hidden="true" style={{width:'5mm',minWidth:'5mm',maxWidth:'5mm',height:'5mm',minHeight:'5mm',padding:0,boxSizing:'border-box',border:'0.2mm solid #b8c2ba',background:'#fff'}}/>)}</tr>)}</tbody>
+  <div className="worksheet-answer-grid-scroll">
+   <table className="worksheet-answer-grid-table" aria-label="Rechenkästchen">
+    <tbody>{Array.from({length:safeRows},(_,r)=><tr key={r}>{Array.from({length:safeColumns},(_,col)=><td key={col} aria-hidden="true"/>)}</tr>)}</tbody>
    </table>
   </div>
  </div>
