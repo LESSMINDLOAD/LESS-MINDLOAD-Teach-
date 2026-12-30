@@ -80,8 +80,6 @@ export default function MaterialEditor({material,subject,merktextSources,onBack,
  const updateExperimentBlock=(id:string,patch:any)=>setExperimentBlocks(old=>old.map(b=>b.id===id?{...b,...patch}:b))
  const moveExperimentBlock=(id:string,direction:number)=>setExperimentBlocks(old=>{const i=old.findIndex(b=>b.id===id),j=i+direction;if(i<0||j<0||j>=old.length)return old;const next=[...old];[next[i],next[j]]=[next[j],next[i]];return next})
  const reorderExperimentBlock=(source:string,target:string)=>setExperimentBlocks(old=>{const from=old.findIndex(b=>b.id===source),to=old.findIndex(b=>b.id===target);if(from<0||to<0||from===to)return old;const next=[...old];const [item]=next.splice(from,1);next.splice(to,0,item);return next})
- const resizeExperimentTable=(rows:number,cols:number)=>setExperiment((old:any)=>({...old,observationTable:{rows,cols,cells:Array.from({length:rows},(_,r)=>Array.from({length:cols},(_,c)=>old.observationTable?.cells?.[r]?.[c]||''))}}))
- const updateExperimentCell=(r:number,c:number,value:string)=>setExperiment((old:any)=>({...old,observationTable:{...old.observationTable,cells:(old.observationTable?.cells||[]).map((row:string[],ri:number)=>row.map((cell:string,ci:number)=>ri===r&&ci===c?value:cell))}}))
  const addBlock=(type:BlockKind)=>setBlocks(old=>[...old,newBlock(type)])
  const addMerktextBlock=(type:'image'|'diagram'|'graph')=>setMerktextBlocks(old=>[...old,newBlock(type)])
  const updateMerktextBlock=(id:string,patch:Partial<WorksheetBlock>)=>setMerktextBlocks(old=>old.map(b=>b.id===id?{...b,...patch}:b))
