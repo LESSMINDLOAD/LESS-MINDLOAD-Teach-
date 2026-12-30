@@ -1447,3 +1447,7 @@
  .experiment-builder-block .experiment-graph-tools{display:none!important}
  .experiment-builder-block .experiment-coordinate-grid{break-inside:avoid!important;page-break-inside:avoid!important}
 }
+
+.experiment-builder .worksheet-edit-stage.is-document-preview .experiment-builder-block>textarea{display:none!important}
+.experiment-builder .worksheet-edit-stage.is-document-preview .experiment-builder-block .experiment-print-content{display:block!important}
+.experiment-builder .worksheet-edit-stage.is-document-preview .experiment-builder-block .experiment-graph-tools{display:none!important}
