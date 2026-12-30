@@ -1213,3 +1213,12 @@
 .worksheet-grid-row-actions{display:flex;flex-wrap:wrap;gap:6px}
 .worksheet-edit-stage.is-document-preview .worksheet-order-print{width:100%;min-width:0}
 .worksheet-edit-stage.is-document-preview .worksheet-answer-grid{max-width:100%}
+
+/* Answer-grid: show the complete editable grid; allow horizontal scrolling on narrow screens */
+.worksheet-answer-grid-editor{min-width:0;width:100%}
+.worksheet-answer-grid-editor .worksheet-answer-grid{width:max-content;max-width:none;overflow:visible}
+.worksheet-answer-grid-editor{overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:4px}
+.worksheet-answer-grid-editor .worksheet-grid-row-actions{position:sticky;left:0}
+.worksheet-order-row{touch-action:pan-y}
+.worksheet-order-grip{display:grid;place-items:center;min-width:30px;min-height:36px;border:1px solid #dce5dd;border-radius:6px;background:#f7faf7;color:#627568;font-size:19px;cursor:grab;touch-action:none;user-select:none}
+.worksheet-order-grip:active{cursor:grabbing;background:#eaf1eb}
