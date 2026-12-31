@@ -69,7 +69,6 @@ export default function AssessmentBuilder({courses,units,lessons,materials,cours
  const startExam=()=>{setExam({id:uid(),title:examTitle||examType+' – '+(examCourse?courseLabel(examCourse):'Leistungsnachweis'),type:examType,courseId:examCourse,date:examDate,blocks:[],createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()});setTab('builder')}
  const saveExam=()=>{if(!exam)return;const saved={...exam,updatedAt:new Date().toISOString()};setStore(s=>({...s,exams:[saved,...s.exams.filter(e=>e.id!==saved.id)],tasks:s.tasks.map(t=>saved.blocks.some(b=>b.sourceTaskId===t.id)&&!t.usedIn.some(u=>u.assessmentId===saved.id)?{...t,usedIn:[...t.usedIn,{assessmentId:saved.id,title:saved.title,type:saved.type,date:saved.date}]}:t)}))}
  const addTaskToExam=(task:Task)=>{if(!exam)return;const kind=(task.structure?.kind&&['task','multiple-choice','matching','order-statements','cloze'].includes(task.structure.kind)?task.structure.kind:'task') as BlockKind;setExam(e=>e?{...e,blocks:[...e.blocks,{...makeBlock(kind),...task.structure,id:uid(),kind,title:task.title,content:task.content,structure:task.structure,sourceTaskId:task.id}]}:e);setLibraryPicker(false)}
- const addBlock=(kind:ExamBlock['kind'])=>setExam(e=>e?{...e,blocks:[...e.blocks,makeBlock(kind)]}:e)
  const openExam=(e:Exam)=>{setExam({...e,blocks:[...e.blocks]});setTab('builder')}
  const formats=Array.from(new Set(store.tasks.map(t=>t.format))).sort()
  const topics=Array.from(new Set(store.tasks.map(t=>t.topic).filter(Boolean))).sort()
