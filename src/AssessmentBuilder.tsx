@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Plus, Search, ClipboardList, FileText, Trash2, ArrowLeft, ArrowUp, ArrowDown, Printer, Save, AlertTriangle, Library, GraduationCap } from 'lucide-react'
 import Assessment from './Assessment'
-import { AnswerGrid } from './WorksheetPrimitives'
+import { AnswerGrid, type BlockKind, type WorksheetBlock } from './WorksheetPrimitives'
 import katex from 'katex'
 import 'katex/dist/katex.min.css'
 
@@ -10,8 +10,8 @@ type Lesson={id:string;title:string;unitId:string;date:string;period?:number}
 type Unit={id:string;courseId:string;title:string}
 type Material={id:string;title:string;kind:string;lessonId:string;phaseId?:string;fileName:string;fileKey?:string;content?:string;updatedAt?:string}
 type UsedIn={assessmentId:string;title:string;type:'KLN'|'GLN';date:string}
-type Task={id:string;title:string;content:string;structure?:any;format:string;subject:string;courseId:string;grade:string;topic:string;competencies:string[];prerequisites:string[];methods:string[];familyId:string;variantOf:string;origin:'Arbeitsblatt'|'Experiment'|'Eigenständig';sourceMaterialId?:string;sourceBlockId?:string;sourceMaterialTitle?:string;lessonId?:string;lessonDate?:string;usedIn:UsedIn[];createdAt:string}
-type ExamBlock={id:string;structure?:any;cells?:string[][];tableRows?:number;tableCols?:number;kind:'task'|'text'|'heading'|'formula'|'answer-grid'|'table'|'diagram'|'graph'|'image';title:string;content:string;colSpan:number;sourceTaskId?:string;gridRows?:number}
+type Task={id:string;title:string;content:string;structure?:any;format:string;subject:string;courseId:string;grade:string;topic:string;unitId?:string;unitTitle?:string;competencies:string[];prerequisites:string[];methods:string[];familyId:string;variantOf:string;origin:'Arbeitsblatt'|'Experiment'|'Eigenständig';sourceMaterialId?:string;sourceBlockId?:string;sourceMaterialTitle?:string;lessonId?:string;lessonDate?:string;usedIn:UsedIn[];createdAt:string}
+type ExamBlock=Omit<WorksheetBlock,'kind'>&{kind:BlockKind|'library-task';structure?:any;sourceTaskId?:string}
 type Exam={id:string;title:string;type:'KLN'|'GLN';courseId:string;date:string;blocks:ExamBlock[];createdAt:string;updatedAt:string}
 type Store={tasks:Task[];exams:Exam[]}
 type Props={courses:Course[];units:Unit[];lessons:Lesson[];materials:Material[];courseLabel:(id:string)=>string;globalSettings:any}
@@ -24,25 +24,25 @@ const formatLabel=(kind:string)=>({'task':'Freie Aufgabe','multiple-choice':'Mul
 const sourceTasks=(materials:Material[],courses:Course[],units:Unit[],lessons:Lesson[]):Task[]=>{
  const out:Task[]=[]
  for(const m of materials){
-  if(!['Aufgabe','Experiment'].includes(m.kind))continue
+  const isWorksheet=['Aufgabe','Arbeitsblatt','Aufgaben','Aufgabenblatt'].includes(m.kind)
+  const isExperiment=m.kind==='Experiment'
+  if(!isWorksheet&&!isExperiment)continue
   const payload=parse(m.content),lesson=lessons.find(l=>l.id===m.lessonId),unit=lesson?units.find(u=>u.id===lesson.unitId):undefined
   const course=unit?courses.find(c=>c.id===unit.courseId):undefined
   const add=(b:any,index:number,origin:'Arbeitsblatt'|'Experiment')=>{
-   const kind=String(b.kind||'task')
-   const text=String(b.content||b.text||'').trim()
+   const kind=String(b.kind||'task'),text=String(b.content||b.text||'').trim()
    const title=String(b.title||'').trim()||((origin==='Experiment'?'Experiment: ':'')+'Aufgabe '+(index+1))
-   if(!text&&kind!=='multiple-choice'&&kind!=='matching'&&kind!=='order-statements')return
+   if(!text&&!['multiple-choice','matching','order-statements'].includes(kind))return
    const id='import:'+m.id+':'+String(b.id||index)
-   out.push({id,title,content:text,structure:b,format:formatLabel(kind),subject:course?.subject||'',courseId:course?.id||'',grade:course?.grade||'',topic:m.title,competencies:Array.isArray(b.competencies)?b.competencies:[],prerequisites:Array.isArray(b.prerequisites)?b.prerequisites:[],methods:Array.isArray(b.methods)?b.methods:[],familyId:String(b.familyId||''),variantOf:String(b.variantOf||''),origin,sourceMaterialId:m.id,sourceBlockId:String(b.id||index),sourceMaterialTitle:m.title,lessonId:m.lessonId,lessonDate:lesson?.date||'',usedIn:[],createdAt:m.updatedAt||new Date().toISOString()})
+   out.push({id,title,content:text,structure:b,format:formatLabel(kind),subject:course?.subject||'',courseId:course?.id||'',grade:course?.grade||'',topic:String(b.topic||unit?.title||m.title),unitId:unit?.id,unitTitle:unit?.title,competencies:Array.isArray(b.competencies)?b.competencies:[],prerequisites:Array.isArray(b.prerequisites)?b.prerequisites:[],methods:Array.isArray(b.methods)?b.methods:[],familyId:String(b.familyId||''),variantOf:String(b.variantOf||''),origin,sourceMaterialId:m.id,sourceBlockId:String(b.id||index),sourceMaterialTitle:m.title,lessonId:m.lessonId,lessonDate:lesson?.date||'',usedIn:[],createdAt:m.updatedAt||new Date().toISOString()})
   }
-  if(m.kind==='Aufgabe'){
+  if(isWorksheet){
    const blocks=Array.isArray(payload.blocks)?payload.blocks:[]
    blocks.forEach((b:any,i:number)=>{if(taskKinds.includes(String(b.kind)))add(b,i,'Arbeitsblatt')})
   }else{
-   const exp=payload.experiment||{}
-   const blocks=Array.isArray(exp.blocks)?exp.blocks:[]
-   blocks.forEach((b:any,i:number)=>{if(['question','evaluation','task','analysis'].includes(String(b.kind)))add({...b,kind:String(b.kind)==='question'?'task':String(b.kind)==='evaluation'?'task':b.kind,title:b.title|| (b.kind==='evaluation'?'Auswertung':'Experimentauftrag')},i,'Experiment')})
-   if(!blocks.length&&String(exp.evaluation||'').trim())add({id:'evaluation',kind:'task',title:'Auswertung',content:exp.evaluation},0,'Experiment')
+   const exp=payload.experiment||{},blocks=Array.isArray(exp.blocks)?exp.blocks:[]
+   blocks.forEach((b:any,i:number)=>{if(['question','evaluation','task','analysis'].includes(String(b.kind)))add({...b,kind:['question','evaluation'].includes(String(b.kind))?'task':b.kind,title:b.title||(b.kind==='evaluation'?'Auswertung':'Experimentauftrag')},i,'Experiment')})
+   if(!blocks.length){if(String(exp.question||'').trim())add({id:'question',kind:'task',title:'Fragestellung',content:exp.question},0,'Experiment');if(String(exp.evaluation||'').trim())add({id:'evaluation',kind:'task',title:'Auswertung',content:exp.evaluation},1,'Experiment')}
   }
  }
  return out
@@ -53,14 +53,14 @@ const makeBlock=(kind:ExamBlock['kind']):ExamBlock=>({id:uid(),kind,title:kind==
 export default function AssessmentBuilder({courses,units,lessons,materials,courseLabel,globalSettings}:Props){
  const [store,setStore]=useState<Store>(()=>{try{return {...emptyStore,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{return emptyStore}})
  const [tab,setTab]=useState<'library'|'builder'|'archive'|'grades'>('library')
- const [search,setSearch]=useState(''),[subjectFilter,setSubjectFilter]=useState(''),[formatFilter,setFormatFilter]=useState(''),[courseFilter,setCourseFilter]=useState(''),[topicFilter,setTopicFilter]=useState(''),[competencyFilter,setCompetencyFilter]=useState('')
+ const [search,setSearch]=useState(''),[subjectFilter,setSubjectFilter]=useState(''),[formatFilter,setFormatFilter]=useState(''),[courseFilter,setCourseFilter]=useState(''),[gradeFilter,setGradeFilter]=useState(''),[unitFilter,setUnitFilter]=useState(''),[topicFilter,setTopicFilter]=useState(''),[competencyFilter,setCompetencyFilter]=useState('')
  const [showNewTask,setShowNewTask]=useState(false),[editingTaskId,setEditingTaskId]=useState(''),[newTask,setNewTask]=useState({title:'',content:'',subject:'',courseId:'',topic:'',format:'Freie Aufgabe',competencies:'',prerequisites:'',methods:''})
  const [exam,setExam]=useState<Exam|null>(null),[examType,setExamType]=useState<'KLN'|'GLN'>('GLN'),[examTitle,setExamTitle]=useState(''),[examCourse,setExamCourse]=useState(''),[examDate,setExamDate]=useState(today()),[libraryPicker,setLibraryPicker]=useState(false),[pickerSearch,setPickerSearch]=useState('')
  const imported=useMemo(()=>sourceTasks(materials,courses,units,lessons),[materials,courses,units,lessons])
  useEffect(()=>{setStore(current=>{const byId=new Map(current.tasks.map(t=>[t.id,t]));for(const task of imported){const old=byId.get(task.id);byId.set(task.id,old?{...task,...old,sourceMaterialId:task.sourceMaterialId,sourceBlockId:task.sourceBlockId,sourceMaterialTitle:task.sourceMaterialTitle,lessonDate:task.lessonDate,content:task.content,title:task.title,structure:task.structure,format:task.format,subject:task.subject,grade:task.grade}:task)}return {...current,tasks:Array.from(byId.values())}})},[imported])
  useEffect(()=>{localStorage.setItem(KEY,JSON.stringify(store))},[store])
  const subjects=Array.from(new Set([...courses.map(c=>c.subject),...store.tasks.map(t=>t.subject)].filter(Boolean))).sort()
- const filtered=store.tasks.filter(t=>(!search||[t.title,t.content,t.topic,t.sourceMaterialTitle,...t.competencies,...t.prerequisites].join(' ').toLocaleLowerCase().includes(search.toLocaleLowerCase()))&&(!subjectFilter||t.subject===subjectFilter)&&(!formatFilter||t.format===formatFilter)&&(!courseFilter||t.courseId===courseFilter)&&(!topicFilter||t.topic===topicFilter)&&(!competencyFilter||t.competencies.includes(competencyFilter)))
+ const availableCourses=courses.filter(c=>!subjectFilter||c.subject===subjectFilter);\n const availableUnits=units.filter(u=>(!courseFilter||u.courseId===courseFilter)&&(!subjectFilter||courses.find(c=>c.id===u.courseId)?.subject===subjectFilter));\n const grades=Array.from(new Set(courses.filter(c=>!subjectFilter||c.subject===subjectFilter).map(c=>c.grade).filter(Boolean))).sort();\n const filtered=store.tasks.filter(t=>(!search||[t.title,t.content,t.topic,t.unitTitle,t.sourceMaterialTitle,...t.competencies,...t.prerequisites].join(' ').toLocaleLowerCase().includes(search.toLocaleLowerCase()))&&(!subjectFilter||t.subject===subjectFilter)&&(!formatFilter||t.format===formatFilter)&&(!courseFilter||t.courseId===courseFilter)&&(!gradeFilter||t.grade===gradeFilter)&&(!unitFilter||t.unitId===unitFilter)&&(!topicFilter||t.topic===topicFilter)&&(!competencyFilter||t.competencies.includes(competencyFilter)))
  const updateTask=(id:string,patch:Partial<Task>)=>setStore(s=>({...s,tasks:s.tasks.map(t=>t.id===id?{...t,...patch}:t)}))
  const createTask=()=>{if(!newTask.title.trim()||!newTask.content.trim())return;const c=courses.find(x=>x.id===newTask.courseId);const task:Task={id:uid(),title:newTask.title.trim(),content:newTask.content.trim(),format:newTask.format,subject:newTask.subject||c?.subject||'',courseId:newTask.courseId,grade:c?.grade||'',topic:newTask.topic,competencies:newTask.competencies.split(',').map(x=>x.trim()).filter(Boolean),prerequisites:newTask.prerequisites.split(',').map(x=>x.trim()).filter(Boolean),methods:newTask.methods.split(',').map(x=>x.trim()).filter(Boolean),familyId:'',variantOf:'',origin:'Eigenständig',usedIn:[],createdAt:new Date().toISOString()};setStore(s=>({...s,tasks:[task,...s.tasks]}));setNewTask({title:'',content:'',subject:'',courseId:'',topic:'',format:'Freie Aufgabe',competencies:'',prerequisites:'',methods:''});setShowNewTask(false)}
  const startExam=()=>{setExam({id:uid(),title:examTitle||examType+' – '+(examCourse?courseLabel(examCourse):'Leistungsnachweis'),type:examType,courseId:examCourse,date:examDate,blocks:[],createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()});setTab('builder')}
