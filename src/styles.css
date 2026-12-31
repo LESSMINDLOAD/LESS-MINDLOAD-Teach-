@@ -1668,3 +1668,7 @@
 .week-event-school-event .week-event-symbol{background:#eee1c5;color:#947044}
 .week-event-personal{background:#eaf2ef;border-color:#d0e2d9;color:#416b59}
 .week-event-personal .week-event-symbol{background:#dcebe3;color:#4d7a65}
+
+.library-material-open{width:100%;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer;font:inherit}
+.library-material-open:hover{background:#f5f8f5;border-radius:9px}
+.library-material-action{margin-left:auto;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;color:#416b59;font-size:11px;font-weight:700}
