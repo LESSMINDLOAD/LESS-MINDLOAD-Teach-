@@ -1509,3 +1509,62 @@
 .worksheet-block.worksheet-graph .experiment-graph-settings,
 .worksheet-block.worksheet-graph .experiment-function-manager{min-width:0;max-width:100%}
 .worksheet-block.worksheet-graph .experiment-function-row{min-width:0}
+
+/* Leistungsüberprüfungen: Aufgabenbibliothek und eigenständiger Baukasten */
+.assessment-builder{display:grid;gap:16px;min-width:0}
+.assessment-builder-tabs{display:flex;flex-wrap:wrap;gap:7px;border-bottom:1px solid #e3e9e4;padding-bottom:10px}
+.assessment-builder-tabs button{display:flex;align-items:center;gap:7px;padding:9px 12px;border:1px solid #e1e8e2;border-radius:8px;background:#fff;color:#506357;font-size:12px;font-weight:650;cursor:pointer}
+.assessment-builder-tabs button.active{border-color:#9bb4a0;background:#eef5ef;color:#294b34}
+.assessment-builder-tabs button span{padding:1px 6px;border-radius:10px;background:#e8eee9;font-size:10px}
+.assessment-library-intro,.assessment-exam-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.assessment-library-intro h2{margin:4px 0 5px}
+.assessment-library-intro p{max-width:680px;margin:0}
+.assessment-library-filters{display:flex;align-items:end;gap:10px;flex-wrap:wrap}
+.assessment-library-filters>label{display:grid;gap:5px;color:#627267;font-size:11px;font-weight:650;min-width:145px}
+.assessment-library-filters input,.assessment-library-filters select,.assessment-task-form input,.assessment-task-form select,.assessment-task-form textarea,.assessment-form-grid input,.assessment-form-grid select,.assessment-exam-toolbar input,.assessment-exam-toolbar select,.assessment-exam-sheet input,.assessment-exam-sheet textarea,.assessment-exam-sheet select{width:100%;min-width:0;padding:9px 10px;border:1px solid #dfe6df;border-radius:7px;background:#fff;color:#29372d;font:inherit;font-size:12px}
+.assessment-search{display:flex;align-items:center;gap:8px;flex:1;min-width:210px;padding:0 10px;border:1px solid #dfe6df;border-radius:7px;background:#fff;color:#758379}
+.assessment-search input{border:0!important;outline:0;box-shadow:none!important;padding-left:0!important}
+.assessment-task-form h3{margin:0 0 14px}
+.assessment-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.assessment-form-grid label,.assessment-task-form>label{display:grid;gap:5px;color:#627267;font-size:11px;font-weight:650}
+.assessment-task-form textarea{min-height:100px;resize:vertical}
+.assessment-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+.assessment-task-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.assessment-task-card{display:grid;align-content:start;gap:10px;margin:0}
+.assessment-task-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.assessment-task-heading h3{margin:6px 0 0;color:#25352a;font-size:15px}
+.assessment-task-meta{display:flex;gap:5px;flex-wrap:wrap}
+.assessment-task-meta span,.assessment-exam-type{padding:3px 7px;border-radius:5px;background:#edf2ed;color:#526b58;font-size:10px;font-weight:700}
+.assessment-task-card>p{margin:0;white-space:pre-wrap;color:#39453d;font-size:12px;line-height:1.55}
+.assessment-task-details{display:grid;gap:4px;color:#748076;font-size:10px}
+.assessment-task-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:3px}
+.assessment-used-badge{display:inline-flex;align-items:center;gap:4px;flex-shrink:0;padding:4px 7px;border-radius:5px;background:#fff4df;color:#8a5a16;font-size:10px;font-weight:700}
+.assessment-exam-toolbar>div{display:flex;align-items:center;gap:8px;flex:1;min-width:220px}
+.assessment-exam-toolbar>div input:first-of-type{flex:1;min-width:130px;font-weight:700}
+.assessment-exam-toolbar>div select{max-width:200px}
+.assessment-exam-tools{display:flex;flex-wrap:wrap;gap:7px}
+.assessment-exam-tools button{display:inline-flex;align-items:center;gap:5px;padding:7px 9px;border:1px solid #dfe7df;border-radius:6px;background:#fff;color:#48604e;font-size:11px;cursor:pointer}
+.assessment-exam-sheet{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;align-content:start;gap:12px!important;width:min(100%,794px)!important;min-height:900px;margin:0 auto!important;padding:38px 42px!important}
+.assessment-exam-sheet>header,.assessment-exam-sheet>.worksheet-meta{grid-column:1/-1!important}
+.assessment-exam-sheet .worksheet-block{min-width:0}
+.assessment-exam-sheet .worksheet-block textarea{min-height:75px}
+.assessment-exam-sheet .worksheet-block-title{font-size:13px}
+.assessment-exam-sheet .worksheet-block-tools{display:flex;align-items:center;justify-content:space-between}
+.assessment-exam-sheet .worksheet-block-tools>span{display:flex;gap:4px}
+.assessment-exam-sheet .worksheet-block-tools button{display:grid;place-items:center;width:25px;height:24px;border:1px solid #e5e9e5;border-radius:5px;background:#fff;color:#65766a}
+.assessment-block-width{display:flex;align-items:center;gap:6px;color:#78857b;font-size:10px}
+.assessment-block-width select{max-width:120px;padding:4px}
+.assessment-picker-backdrop{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:18px;background:#17251dcc}
+.assessment-library-picker{width:min(650px,100%);max-height:80vh;overflow:auto;display:grid;gap:10px}
+.assessment-library-picker h3{margin:0}
+.assessment-picker-item{display:grid;gap:4px;padding:11px;border:1px solid #e1e8e2;border-radius:7px;background:#fff;text-align:left;cursor:pointer}
+.assessment-picker-item strong{color:#2c3b30;font-size:12px}
+.assessment-picker-item small{color:#758178;font-size:10px}
+.assessment-archive-row{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #edf0ed}
+.assessment-archive-row>div{display:grid;gap:5px;flex:1;min-width:0}
+.assessment-archive-row>div strong{color:#2c3b30;font-size:13px}
+.assessment-archive-row>div small{color:#7a867d;font-size:10px}
+.assessment-start-form h2{margin-top:0}
+.assessment-start-form>.primary-button{margin-top:14px}
+@media(max-width:760px){.assessment-task-list{grid-template-columns:1fr}.assessment-form-grid{grid-template-columns:1fr}.assessment-exam-sheet{padding:22px 18px!important;min-height:650px}.assessment-exam-toolbar>div{flex-wrap:wrap}.assessment-exam-toolbar>div input:first-of-type{flex-basis:100%}}
+@media print{body:has(.assessment-exam-sheet) *{visibility:hidden!important}body:has(.assessment-exam-sheet) .assessment-exam-sheet,body:has(.assessment-exam-sheet) .assessment-exam-sheet *{visibility:visible!important}body:has(.assessment-exam-sheet) .assessment-exam-sheet{position:absolute;left:0;top:0;width:100%!important;box-shadow:none!important;border:0!important;margin:0!important}}
