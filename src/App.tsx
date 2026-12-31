@@ -3,7 +3,7 @@ import AssessmentBuilder from './AssessmentBuilder'
 import Assessment from './Assessment'
 import MaterialEditor from './MaterialEditor'
 import katex from 'katex'
-import { ArrowLeft, ArrowRight, LayoutDashboard, BookOpen, CalendarClock, CalendarDays, Check, FileText, GraduationCap, Plus, Trash2, Sparkles, ShieldCheck, Send, Settings, FlaskConical, ClipboardList, Presentation } from 'lucide-react'
+import { ArrowLeft, ArrowRight, LayoutDashboard, BookOpen, CalendarClock, CalendarDays, Check, FileText, GraduationCap, Plus, Trash2, Sparkles, ShieldCheck, Send, Settings, FlaskConical, ClipboardList, Presentation, ChevronDown } from 'lucide-react'
 
 type Course={id:string;name:string;subject:string;grade:string;year:string;students:number;room:string;annualPlan?:string}
 type Slot={id:string;day:number;period:number;courseId:string;start:string;end:string}
