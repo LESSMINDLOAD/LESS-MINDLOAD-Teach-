@@ -1,4 +1,3 @@
-import React from 'react'
 
 export type BlockKind='order-statements'|'answer-grid'|'heading'|'text'|'task'|'multiple-choice'|'matching'|'image'|'formula'|'diagram'|'graph'|'table'|'solution'|'merktext'|'cloze'
 export type WorksheetBlock={id:string;kind:BlockKind;title:string;content:string;columns?:number;choices?:string[];fileKey?:string;fileName?:string;tableRows?:number;tableCols?:number;cells?:string[][];pairs?:{left:string;right:string}[];statements?:{id:string;text:string;number:number}[];gridRows?:number;sourceMaterialId?:string;colSpan?:number;dividerBefore?:boolean;verticalDividerBefore?:boolean;showAccent?:boolean}
