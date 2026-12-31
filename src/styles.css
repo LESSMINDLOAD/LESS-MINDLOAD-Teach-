@@ -1734,3 +1734,26 @@
 .app-shell[data-subject-theme="math"] .annual-plan-text,.app-shell[data-subject-theme="physics"] .annual-plan-text{color:var(--subject-ink)}
 .app-shell[data-subject-theme="math"] .panel,.app-shell[data-subject-theme="physics"] .panel{border-color:var(--subject-border)}
 .app-shell[data-subject-theme="math"] .detail-hero,.app-shell[data-subject-theme="physics"] .detail-hero{border-top:3px solid var(--subject-accent)}
+
+
+/* Fachfarben statt grüner Restflächen; Bausteine bleiben rahmenlos */
+.material-editor .worksheet-block,
+.material-editor .worksheet-grid-canvas>.worksheet-block,
+.material-editor .worksheet-print-sheet>.worksheet-block{
+ border:0!important;border-left:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding-left:0;padding-right:0
+}
+.material-editor .worksheet-block.worksheet-no-accent{border:0!important}
+.material-editor .worksheet-toolbar,
+.material-editor .material-kind-panel{border-color:var(--subject-accent-border);background:var(--subject-accent-soft)}
+.material-editor .worksheet-merktext-callout{border:0!important;border-left:3px solid var(--subject-accent)!important;border-radius:7px!important;background:var(--subject-accent-soft)!important}
+.material-editor .worksheet-merktext-callout>strong{color:var(--subject-accent)!important}
+.material-editor .note-preview{border:0!important;border-left:3px solid var(--subject-accent)!important;border-radius:7px!important;background:var(--subject-accent-soft)!important}
+.material-editor .worksheet-block-tools{color:var(--subject-ink)}
+.material-editor .worksheet-block-tools button{border-color:var(--subject-accent-border);color:var(--subject-ink)}
+.material-editor .worksheet-block-tools button.active,.material-editor .worksheet-width-options button.active{background:var(--subject-accent);border-color:var(--subject-accent);color:#fff}
+.material-editor .worksheet-block-title{border-bottom-color:var(--subject-accent-border)}
+.material-editor .experiment-paper-header{border-bottom-color:var(--subject-accent)!important}
+.material-editor .experiment-builder-visible-title{color:var(--subject-accent)}
+.material-editor .worksheet-sheet>header{border-bottom-color:var(--subject-accent)!important}
+.material-editor .worksheet-sheet>header span{color:var(--subject-accent)}
+.material-editor .worksheet-meta{border-color:var(--subject-accent-border)}
