@@ -1651,3 +1651,20 @@
 .week-holiday-card{margin-top:10px;min-height:820px;height:calc(8 * 100px + 7 * 10px);box-sizing:border-box;border:1px solid #eadfc9;border-radius:9px;background:#f7f0e4;color:#80643b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:18px 10px;text-align:center}.week-holiday-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:#eee1c9;color:#9b7848;font-size:23px;margin-bottom:5px}.week-holiday-card strong{font-size:13px;line-height:1.35;overflow-wrap:anywhere}.week-holiday-card>span:not(.week-holiday-icon){font-size:10px;color:#987b51}.week-holiday-card small{margin-top:8px;padding:5px 9px;border-radius:20px;background:#eee3d1;color:#80643b;font-size:9px;font-weight:700;letter-spacing:.02em}@media(max-width:620px){.week-holiday-card{min-height:760px;height:calc(8 * 92px + 7 * 8px)}}
 .week-lesson-blocked-period{background:#f7f0e4!important;border:1px solid #eadfc9!important;color:#80643b!important;cursor:default;text-align:left;align-content:center}.week-lesson-blocked-period strong{font-size:10px;line-height:1.35}.week-lesson-blocked-period small{font-size:9px;color:#987b51}
 .week-lesson-blocked-period{background:#f7f0e4!important;border:1px solid #eadfc9!important;color:#80643b!important;cursor:default;text-align:left;align-content:center}.week-lesson-blocked-period strong{font-size:10px;line-height:1.35}.week-lesson-blocked-period small{font-size:9px;color:#987b51}
+
+/* Calendar events are visually separate from ordinary lesson tiles. */
+.week-event-card{box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:5px;min-height:100%;margin-top:10px;padding:12px 10px;border:1px solid;border-radius:9px;text-align:left;overflow-wrap:anywhere}
+.week-event-card .week-event-symbol{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;font-size:15px;font-weight:700;margin-bottom:2px}
+.week-event-card strong{font-size:11px;line-height:1.35}
+.week-event-card small{font-size:9px;line-height:1.35}
+.week-event-kind{font-size:8px;line-height:1.3;font-weight:700;letter-spacing:.025em;text-transform:uppercase;opacity:.82}
+.week-event-holiday{background:#f7f0e4;border-color:#eadfc9;color:#80643b}
+.week-event-holiday .week-event-symbol{background:#eee1c9;color:#9b7848}
+.week-event-public-holiday{background:#fceee9;border-color:#f0d1c6;color:#98543d}
+.week-event-public-holiday .week-event-symbol{background:#f4ddd4;color:#a45e45}
+.week-event-flex-day{background:#f1edf9;border-color:#ded5ef;color:#68548b}
+.week-event-flex-day .week-event-symbol{background:#e5def2;color:#79649d}
+.week-event-school-event{background:#f8f0df;border-color:#e9d8b5;color:#876332}
+.week-event-school-event .week-event-symbol{background:#eee1c5;color:#947044}
+.week-event-personal{background:#eaf2ef;border-color:#d0e2d9;color:#416b59}
+.week-event-personal .week-event-symbol{background:#dcebe3;color:#4d7a65}
