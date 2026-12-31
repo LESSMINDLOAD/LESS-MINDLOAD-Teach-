@@ -1,9 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Plus, Search, ClipboardList, FileText, Trash2, ArrowLeft, ArrowUp, ArrowDown, Printer, Save, AlertTriangle, Library, GraduationCap } from 'lucide-react'
+import { Plus, Search, ClipboardList, FileText, Trash2, ArrowLeft, Printer, Save, AlertTriangle, Library, GraduationCap } from 'lucide-react'
 import Assessment from './Assessment'
 import MaterialEditor from './MaterialEditor'
-import { AnswerGrid, type BlockKind, type WorksheetBlock } from './WorksheetPrimitives'
-import katex from 'katex'
+import { type BlockKind, type WorksheetBlock } from './WorksheetPrimitives'
 import 'katex/dist/katex.min.css'
 
 type Course={id:string;name:string;subject:string;grade:string;year:string;students:number;room:string}
