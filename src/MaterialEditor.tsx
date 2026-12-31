@@ -2,10 +2,9 @@ import { useEffect, useMemo, useState } from 'react'
 import katex from 'katex'
 import { jsPDF } from 'jspdf'
 import 'katex/dist/katex.min.css'
+import { AnswerGrid, type BlockKind, type WorksheetBlock } from './WorksheetPrimitives'
 import { ArrowLeft, ArrowUp, ArrowDown, Copy, FileText, Image, Link2, Plus, Printer, Save, Trash2, Video, FlaskConical, ClipboardList, BookOpen, Presentation } from 'lucide-react'
 
-type BlockKind = 'order-statements'|'answer-grid'|'heading'|'text'|'task'|'multiple-choice'|'matching'|'image'|'formula'|'diagram'|'graph'|'table'|'solution'|'merktext'|'cloze'
-type WorksheetBlock = { id:string; kind:BlockKind; title:string; content:string; columns?:number; choices?:string[]; fileKey?:string; fileName?:string; tableRows?:number; tableCols?:number; cells?:string[][]; pairs?:{left:string;right:string}[]; statements?:{id:string;text:string;number:number}[]; gridRows?:number; sourceMaterialId?:string; colSpan?:number; dividerBefore?:boolean; verticalDividerBefore?:boolean; showAccent?:boolean }
 type Material = { id:string; title:string; kind:string; lessonId:string; phaseId?:string; fileName:string; fileKey?:string; fileSize?:number; content?:string; updatedAt?:string }
 type Props = { material:Material; subject:string; merktextSources:{id:string;title:string;content:string}[]; onBack:()=>void; onSave:(material:Material)=>void; onUpload:(file:File)=>Promise<{fileName:string;fileKey:string;fileSize:number}> }
 
@@ -25,22 +24,6 @@ const blockLabels:Record<BlockKind,string>={'order-statements':'Aussagen ordnen'
 const clozeMerktext=(source:string,terms:string[],teacher:boolean)=>{if(teacher)return source;let result=source;for(const rawTerm of terms){const term=rawTerm.trim();if(!term)continue;let from=0;while(from<result.length){const at=result.toLocaleLowerCase().indexOf(term.toLocaleLowerCase(),from);if(at<0)break;const before=at===0?'':result[at-1];const after=result[at+term.length]||'';const isWordChar=(ch:string):boolean=>{if(!ch)return false;return /[A-Za-z0-9_ÄÖÜäöüß]/.test(ch)};if(!isWordChar(before)&&!isWordChar(after)){const marker='[[CLOZE:'+term.length+']]';result=result.slice(0,at)+marker+result.slice(at+term.length);from=at+marker.length}else{from=at+term.length}}}return result}
 const merktextWordTokens=(source:string)=>Array.from(new Set(source.match(/[A-Za-zÄÖÜäöüß0-9]+(?:[-'][A-Za-zÄÖÜäöüß0-9]+)*/g)||[]))
 
-function AnswerGrid({rows=3,columns,editable=false,onRowsChange}:{rows?:number;columns:number;editable?:boolean;onRowsChange?:(rows:number)=>void}){
- const safeRows=Math.max(1,Math.min(30,Number.isFinite(rows)?rows:3));
- const safeColumns=Math.max(1,Math.min(80,Math.floor(columns)||1));
- return <div className="worksheet-answer-grid-table-wrap">
-  {editable&&<div className="worksheet-answer-grid-controls">
-   <button type="button" className="edit-button" disabled={safeRows>=30} onClick={()=>onRowsChange?.(Math.min(30,safeRows+1))}><Plus size={12}/> Reihe hinzufügen</button>
-   <button type="button" className="edit-button" disabled={safeRows<=1} onClick={()=>onRowsChange?.(Math.max(1,safeRows-1))}>− Reihe entfernen</button>
-   <strong style={{fontSize:11,color:'#486b55'}}>{safeRows} Reihen</strong>
-  </div>}
-  <div className="worksheet-answer-grid-scroll">
-   <table className="worksheet-answer-grid-table" aria-label="Rechenkästchen">
-    <tbody>{Array.from({length:safeRows},(_,r)=><tr key={r}>{Array.from({length:safeColumns},(_,col)=><td key={col} aria-hidden="true"/>)}</tr>)}</tbody>
-   </table>
-  </div>
- </div>
-}
 
 export default function MaterialEditor({material,subject,merktextSources,onBack,onSave,onUpload}:Props){
  const initial=parse(material.content)
