@@ -1591,3 +1591,19 @@
 .assessment-diagram-preview{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px;background:#f8faf8;border:1px solid #e3e9e3;border-radius:5px}
 .assessment-diagram-preview>div{display:grid;justify-items:center;gap:4px;color:#526357;font-size:11px}
 .assessment-diagram-preview>div>span{min-width:100px;padding:7px 12px;border:1px solid #b8c9ba;border-radius:5px;background:#fff;text-align:center}
+
+/* Compact previews in the assessment task library */
+.assessment-task-main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(190px,.85fr);gap:14px;align-items:start;min-width:0}
+.assessment-task-info{display:grid;align-content:start;gap:10px;min-width:0}
+.assessment-task-preview{min-width:0;min-height:118px;max-height:210px;overflow:auto;padding:10px 12px;border:1px solid #e1e8e2;border-radius:8px;background:#f8faf8;color:#35463a}
+.assessment-task-preview-label{margin-bottom:8px;color:#718075;font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.assessment-preview-options{display:grid;gap:6px}
+.assessment-preview-options>div{display:flex;align-items:flex-start;gap:7px;font-size:11px;line-height:1.35}
+.assessment-preview-options>div>span{display:grid;place-items:center;flex:0 0 19px;height:19px;border:1px solid #cbd8cd;border-radius:50%;background:#fff;color:#4b6b52;font-size:9px;font-weight:750}
+.assessment-preview-pairs{display:grid;gap:5px}
+.assessment-preview-pairs>div{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:10px}
+.assessment-preview-pairs>div>span{padding:5px 7px;border:1px solid #e0e7e0;border-radius:4px;background:#fff}
+.assessment-preview-order{margin:0;padding-left:20px;font-size:10px;line-height:1.45}
+.assessment-preview-text{font-size:11px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:900px){.assessment-task-main{grid-template-columns:minmax(0,1fr) minmax(150px,.8fr)}}
+@media(max-width:600px){.assessment-task-main{grid-template-columns:1fr}.assessment-task-preview{max-height:160px;min-height:80px}}
