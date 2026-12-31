@@ -71,7 +71,8 @@ export default function AssessmentBuilder({courses,units,lessons,materials,cours
  const removeBlock=(id:string)=>setExam(e=>e?{...e,blocks:e.blocks.filter(b=>b.id!==id)}:e)
  const moveBlock=(id:string,dir:number)=>setExam(e=>{if(!e)return e;const i=e.blocks.findIndex(b=>b.id===id),j=i+dir;if(i<0||j<0||j>=e.blocks.length)return e;const blocks=[...e.blocks];[blocks[i],blocks[j]]=[blocks[j],blocks[i]];return {...e,blocks}})
  const openExam=(e:Exam)=>{setExam({...e,blocks:[...e.blocks]});setTab('builder')}
- const formats=Array.from(new Set(store.tasks.map(t=>t.format))).sort()\n const topics=Array.from(new Set(store.tasks.map(t=>t.topic).filter(Boolean))).sort()\n const competencies=Array.from(new Set(store.tasks.flatMap(t=>t.competencies))).sort()
+ const formats=Array.from(new Set(store.tasks.map(t=>t.format))).sort()
+ const topics=Array.from(new Set(store.tasks.map(t=>t.topic).filter(Boolean))).sort()\n const competencies=Array.from(new Set(store.tasks.flatMap(t=>t.competencies))).sort()
  return <div className="assessment-builder">
   <div className="assessment-builder-tabs">
    <button className={tab==='library'?'active':''} onClick={()=>setTab('library')}><Library size={15}/> Aufgabenbibliothek <span>{store.tasks.length}</span></button>
