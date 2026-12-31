@@ -1848,3 +1848,8 @@
 .app-shell[data-subject-theme="physics"] .lesson-readonly-material b,
 .app-shell[data-subject-theme="physics"] .complete-book-card strong{color:#28533a!important}
 .app-shell[data-subject-theme="physics"] .lesson-readonly-material{background:#f1f6f1!important;border-color:#d5e3d7!important}
+
+
+/* Stundenanzahl-Badge in der Reihenübersicht folgt der Fachsignatur */
+.app-shell[data-subject-theme="math"] .library-count{background:#fbf2f4!important;border-color:#ead3d9!important;color:#963b50!important}
+.app-shell[data-subject-theme="physics"] .library-count{background:#f1f6f1!important;border-color:#d5e3d7!important;color:#356b4b!important}
