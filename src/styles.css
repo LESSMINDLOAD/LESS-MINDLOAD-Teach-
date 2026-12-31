@@ -1678,3 +1678,19 @@
 .course-list-row{display:flex;align-items:stretch;gap:12px;padding:13px 10px 13px 0}
 .course-color-stripe{display:block;flex:0 0 7px;align-self:stretch;min-height:54px;border-radius:0 5px 5px 0;background:var(--course-stripe)}
 .course-list-row .course-open{padding:4px 0}
+
+
+/* Dezente, umschaltbare Fach-Farbsignaturen */
+.app-shell[data-subject-theme="math"]{--subject-accent:#963b50;--subject-soft:#fbf2f4;--subject-border:#ead3d9;--subject-ink:#713044}
+.app-shell[data-subject-theme="physics"]{--subject-accent:#356b4b;--subject-soft:#f1f6f1;--subject-border:#d5e3d7;--subject-ink:#28533a}
+.app-shell[data-subject-theme="math"] .brand-mark,.app-shell[data-subject-theme="physics"] .brand-mark{background:var(--subject-accent)}
+.app-shell[data-subject-theme="math"] .nav-link.active,.app-shell[data-subject-theme="physics"] .nav-link.active{color:var(--subject-accent);border-bottom-color:var(--subject-accent)}
+.app-shell[data-subject-theme="math"] .primary-button,.app-shell[data-subject-theme="physics"] .primary-button{background:var(--subject-accent)}
+.app-shell[data-subject-theme="math"] .eyebrow-dark,.app-shell[data-subject-theme="physics"] .eyebrow-dark{color:var(--subject-accent)}
+.app-shell[data-subject-theme="math"] .panel h2,.app-shell[data-subject-theme="physics"] .panel h2{color:var(--subject-ink)}
+.app-shell[data-subject-theme="math"] .panel,.app-shell[data-subject-theme="physics"] .panel{border-top-color:var(--subject-border)}
+.app-shell[data-subject-theme="math"] .field input:focus,.app-shell[data-subject-theme="math"] .field select:focus,.app-shell[data-subject-theme="math"] .field textarea:focus,.app-shell[data-subject-theme="physics"] .field input:focus,.app-shell[data-subject-theme="physics"] .field select:focus,.app-shell[data-subject-theme="physics"] .field textarea:focus{border-color:var(--subject-accent);box-shadow:0 0 0 3px var(--subject-soft)}
+.subject-signature-toggle{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid #e3eae4;border-radius:10px;background:#fbfcfb;cursor:pointer}
+.subject-signature-toggle input{width:18px;height:18px;accent-color:#356b4b}
+.subject-signature-toggle span{display:grid;gap:4px}.subject-signature-toggle strong{font-size:12px;color:#2a3b31}.subject-signature-toggle small{font-size:10px;color:#839087;line-height:1.5}
+.subject-signature-preview{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.signature-swatch{padding:8px 11px;border:1px solid;border-radius:8px;font-size:10px;font-weight:700}.math-swatch{background:#fbf2f4;border-color:#ead3d9;color:#713044}.physics-swatch{background:#f1f6f1;border-color:#d5e3d7;color:#28533a}.neutral-swatch{background:#f3f7f3;border-color:#dce7df;color:#426a57}
