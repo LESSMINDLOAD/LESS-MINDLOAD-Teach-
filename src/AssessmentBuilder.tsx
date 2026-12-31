@@ -83,7 +83,7 @@ export default function AssessmentBuilder({courses,units,lessons,materials,cours
  const formats=Array.from(new Set(store.tasks.map(t=>t.format))).sort()
  const topics=Array.from(new Set(store.tasks.map(t=>t.topic).filter(Boolean))).sort()
  const competencies=Array.from(new Set(store.tasks.flatMap(t=>t.competencies))).sort()
- const visibleExams=plannerMode?store.exams.filter(e=>e.courseId===initialCourseId):store.exams
+ const visibleExams=(plannerMode||archiveOnly)?store.exams.filter(e=>e.courseId===initialCourseId):store.exams
  return <div className="assessment-builder">
   {!plannerMode&&!archiveOnly&&<div className="assessment-builder-tabs">
    <button className={tab==='library'?'active':''} onClick={()=>setTab('library')}><Library size={15}/> Aufgabenbibliothek <span>{store.tasks.length}</span></button>
