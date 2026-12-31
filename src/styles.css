@@ -1607,3 +1607,19 @@
 .assessment-preview-text{font-size:11px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:900px){.assessment-task-main{grid-template-columns:minmax(0,1fr) minmax(150px,.8fr)}}
 @media(max-width:600px){.assessment-task-main{grid-template-columns:1fr}.assessment-task-preview{max-height:160px;min-height:80px}}
+
+/* Required student identity line on worksheets and assessments */
+.worksheet-meta{display:grid!important;grid-template-columns:1fr 1fr;align-items:end;gap:18px!important}
+.worksheet-meta .worksheet-name-line{text-align:left}
+.worksheet-meta .worksheet-date-line{text-align:right}
+.worksheet-meta i{display:inline-block;height:1.1em;border-bottom:1px solid #59665d;vertical-align:bottom}
+.worksheet-meta .worksheet-name-line i{width:min(70%,330px)}
+.worksheet-meta .worksheet-date-line i{width:min(65%,180px)}
+.assessment-fixed-ending{display:grid;gap:12px;margin-top:22px;padding:14px 0 4px;border-top:2px solid var(--subject-accent,#477d58);break-inside:avoid;page-break-inside:avoid;color:#26382d}
+.assessment-fixed-ending>strong{text-align:center;font-size:17px;color:var(--subject-accent,#477d58)}
+.assessment-grade-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:11px}
+.assessment-grade-table th,.assessment-grade-table td{height:25px;border:1px solid #aebcaf;text-align:center}
+.assessment-grade-table th:first-child,.assessment-grade-table td:first-child{width:18%;text-align:left;padding-left:7px}
+.assessment-ending-fields{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding-top:5px;font-size:11px}
+.assessment-ending-fields span:last-child{text-align:right}
+@media print{.assessment-fixed-ending{break-inside:avoid!important;page-break-inside:avoid!important}}
