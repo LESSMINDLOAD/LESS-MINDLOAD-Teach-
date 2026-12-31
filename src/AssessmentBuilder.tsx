@@ -70,9 +70,6 @@ export default function AssessmentBuilder({courses,units,lessons,materials,cours
  const saveExam=()=>{if(!exam)return;const saved={...exam,updatedAt:new Date().toISOString()};setStore(s=>({...s,exams:[saved,...s.exams.filter(e=>e.id!==saved.id)],tasks:s.tasks.map(t=>saved.blocks.some(b=>b.sourceTaskId===t.id)&&!t.usedIn.some(u=>u.assessmentId===saved.id)?{...t,usedIn:[...t.usedIn,{assessmentId:saved.id,title:saved.title,type:saved.type,date:saved.date}]}:t)}))}
  const addTaskToExam=(task:Task)=>{if(!exam)return;const kind=(task.structure?.kind&&['task','multiple-choice','matching','order-statements','cloze'].includes(task.structure.kind)?task.structure.kind:'task') as BlockKind;setExam(e=>e?{...e,blocks:[...e.blocks,{...makeBlock(kind),...task.structure,id:uid(),kind,title:task.title,content:task.content,structure:task.structure,sourceTaskId:task.id}]}:e);setLibraryPicker(false)}
  const addBlock=(kind:ExamBlock['kind'])=>setExam(e=>e?{...e,blocks:[...e.blocks,makeBlock(kind)]}:e)
- const patchBlock=(id:string,patch:Partial<ExamBlock>)=>setExam(e=>e?{...e,blocks:e.blocks.map(b=>b.id===id?{...b,...patch}:b)}:e)
- const removeBlock=(id:string)=>setExam(e=>e?{...e,blocks:e.blocks.filter(b=>b.id!==id)}:e)
- const moveBlock=(id:string,dir:number)=>setExam(e=>{if(!e)return e;const i=e.blocks.findIndex(b=>b.id===id),j=i+dir;if(i<0||j<0||j>=e.blocks.length)return e;const blocks=[...e.blocks];[blocks[i],blocks[j]]=[blocks[j],blocks[i]];return {...e,blocks}})
  const openExam=(e:Exam)=>{setExam({...e,blocks:[...e.blocks]});setTab('builder')}
  const formats=Array.from(new Set(store.tasks.map(t=>t.format))).sort()
  const topics=Array.from(new Set(store.tasks.map(t=>t.topic).filter(Boolean))).sort()
