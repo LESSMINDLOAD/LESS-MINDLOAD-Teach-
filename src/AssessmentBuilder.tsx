@@ -1,24 +1,24 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Plus, Search, BookOpen, ClipboardList, FileText, Trash2, ArrowLeft, ArrowUp, ArrowDown, Printer, Save, Copy, AlertTriangle, Filter, Library, GraduationCap } from 'lucide-react'
+import { Plus, Search, ClipboardList, FileText, Trash2, ArrowLeft, ArrowUp, ArrowDown, Printer, Save, AlertTriangle, Library, GraduationCap } from 'lucide-react'
 import Assessment from './Assessment'
 import { AnswerGrid, type BlockKind } from './WorksheetPrimitives'
 
 type Course={id:string;name:string;subject:string;grade:string;year:string;students:number;room:string}
-type Lesson={id:string;title:string;unitId:string;date:string;period?:number}
+type Lesson={id:string;title:string;unitId:string;date:string;period?:number}\ntype Unit={id:string;courseId:string;title:string}
 type Material={id:string;title:string;kind:string;lessonId:string;phaseId?:string;fileName:string;fileKey?:string;content?:string;updatedAt?:string}
 type UsedIn={assessmentId:string;title:string;type:'KLN'|'GLN';date:string}
 type Task={id:string;title:string;content:string;format:string;subject:string;courseId:string;grade:string;topic:string;competencies:string[];prerequisites:string[];methods:string[];familyId:string;variantOf:string;origin:'Arbeitsblatt'|'Experiment'|'Eigenständig';sourceMaterialId?:string;sourceBlockId?:string;sourceMaterialTitle?:string;lessonId?:string;lessonDate?:string;usedIn:UsedIn[];createdAt:string}
 type ExamBlock={id:string;kind:'task'|'text'|'heading'|'formula'|'answer-grid'|'table'|'diagram'|'graph'|'image';title:string;content:string;colSpan:number;sourceTaskId?:string;gridRows?:number}
 type Exam={id:string;title:string;type:'KLN'|'GLN';courseId:string;date:string;blocks:ExamBlock[];createdAt:string;updatedAt:string}
 type Store={tasks:Task[];exams:Exam[]}
-type Props={courses:Course[];lessons:Lesson[];materials:Material[];courseLabel:(id:string)=>string;globalSettings:any}
+type Props={courses:Course[];units:Unit[];lessons:Lesson[];materials:Material[];courseLabel:(id:string)=>string;globalSettings:any}
 const KEY='less-mindload-assessment-builder-v1'
 const uid=()=>Math.random().toString(36).slice(2)+Date.now().toString(36)
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 const parse=(raw?:string):any=>{try{return raw?JSON.parse(raw):{}}catch{return {}}}
 const taskKinds=['task','multiple-choice','matching','order-statements','cloze']
 const formatLabel=(kind:string)=>({'task':'Freie Aufgabe','multiple-choice':'Multiple Choice','matching':'Zuordnung','order-statements':'Aussagen ordnen','cloze':'Lückentext','evaluation':'Auswertung','question':'Fragestellung','analysis':'Analyse'} as Record<string,string>)[kind]||kind
-const sourceTasks=(materials:Material[],courses:Course[],lessons:Lesson[]):Task[]=>{
+const sourceTasks=(materials:Material[],courses:Course[],units:Unit[],lessons:Lesson[]):Task[]=>{
  const out:Task[]=[]
  for(const m of materials){
   if(!['Aufgabe','Experiment'].includes(m.kind))continue
@@ -30,7 +30,7 @@ const sourceTasks=(materials:Material[],courses:Course[],lessons:Lesson[]):Task[
    const title=String(b.title||'').trim()||((origin==='Experiment'?'Experiment: ':'')+'Aufgabe '+(index+1))
    if(!text&&kind!=='multiple-choice'&&kind!=='matching'&&kind!=='order-statements')return
    const id='import:'+m.id+':'+String(b.id||index)
-   out.push({id,title,content:text,format:formatLabel(kind),subject:course?.subject||'',courseId:course?.id||'',grade:course?.grade||'',topic:m.title,competencies:[],prerequisites:[],methods:[],familyId:'',variantOf:'',origin,sourceMaterialId:m.id,sourceBlockId:String(b.id||index),sourceMaterialTitle:m.title,lessonId:m.lessonId,lessonDate:lesson?.date||'',usedIn:[],createdAt:m.updatedAt||new Date().toISOString()})
+   out.push({id,title,content:text,format:formatLabel(kind),subject:course?.subject||'',courseId:course?.id||'',grade:course?.grade||'',topic:m.title,competencies:Array.isArray(b.competencies)?b.competencies:[],prerequisites:Array.isArray(b.prerequisites)?b.prerequisites:[],methods:Array.isArray(b.methods)?b.methods:[],familyId:String(b.familyId||''),variantOf:String(b.variantOf||''),origin,sourceMaterialId:m.id,sourceBlockId:String(b.id||index),sourceMaterialTitle:m.title,lessonId:m.lessonId,lessonDate:lesson?.date||'',usedIn:[],createdAt:m.updatedAt||new Date().toISOString()})
   }
   if(m.kind==='Aufgabe'){
    const blocks=Array.isArray(payload.blocks)?payload.blocks:[]
@@ -47,13 +47,13 @@ const sourceTasks=(materials:Material[],courses:Course[],lessons:Lesson[]):Task[
 const emptyStore:Store={tasks:[],exams:[]}
 const makeBlock=(kind:ExamBlock['kind']):ExamBlock=>({id:uid(),kind,title:kind==='task'?'Aufgabe':kind==='heading'?'Überschrift':kind==='formula'?'Formel':'',content:'',colSpan:12,gridRows:3})
 
-export default function AssessmentBuilder({courses,lessons,materials,courseLabel,globalSettings}:Props){
+export default function AssessmentBuilder({courses,units,lessons,materials,courseLabel,globalSettings}:Props){
  const [store,setStore]=useState<Store>(()=>{try{return {...emptyStore,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{return emptyStore}})
  const [tab,setTab]=useState<'library'|'builder'|'archive'|'grades'>('library')
  const [search,setSearch]=useState(''),[subjectFilter,setSubjectFilter]=useState(''),[formatFilter,setFormatFilter]=useState(''),[courseFilter,setCourseFilter]=useState('')
  const [showNewTask,setShowNewTask]=useState(false),[newTask,setNewTask]=useState({title:'',content:'',subject:'',courseId:'',topic:'',format:'Freie Aufgabe',competencies:'',prerequisites:'',methods:''})
  const [exam,setExam]=useState<Exam|null>(null),[examType,setExamType]=useState<'KLN'|'GLN'>('GLN'),[examTitle,setExamTitle]=useState(''),[examCourse,setExamCourse]=useState(''),[examDate,setExamDate]=useState(today()),[libraryPicker,setLibraryPicker]=useState(false),[pickerSearch,setPickerSearch]=useState('')
- const imported=useMemo(()=>sourceTasks(materials,courses,lessons),[materials,courses,lessons])
+ const imported=useMemo(()=>sourceTasks(materials,courses,units,lessons),[materials,courses,units,lessons])
  useEffect(()=>{setStore(current=>{const byId=new Map(current.tasks.map(t=>[t.id,t]));for(const task of imported){const old=byId.get(task.id);byId.set(task.id,old?{...task,...old,sourceMaterialTitle:task.sourceMaterialTitle,lessonDate:task.lessonDate,content:task.content,title:task.title}:task)}return {...current,tasks:Array.from(byId.values())}})},[imported])
  useEffect(()=>{localStorage.setItem(KEY,JSON.stringify(store))},[store])
  const subjects=Array.from(new Set([...courses.map(c=>c.subject),...store.tasks.map(t=>t.subject)].filter(Boolean))).sort()
