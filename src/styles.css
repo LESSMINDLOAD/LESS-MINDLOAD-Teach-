@@ -1712,3 +1712,25 @@
 .material-editor .experiment-builder-block{border-left-color:var(--subject-accent)}
 .material-editor .worksheet-block-tools button.active,.material-editor .worksheet-width-options button.active{border-color:var(--subject-accent);background:var(--subject-accent-soft);color:var(--subject-accent)}
 .material-editor .worksheet-block-title:focus,.material-editor .worksheet-block textarea:focus{outline-color:var(--subject-accent)}
+
+
+/* Durchgängige Fachsignatur in Kurs- und Unterrichtsansichten */
+.app-shell[data-subject-theme="math"]{--subject-accent:#963b50;--subject-soft:#fbf2f4;--subject-border:#ead3d9;--subject-ink:#713044;--subject-soft-strong:#f6e5ea}
+.app-shell[data-subject-theme="physics"]{--subject-accent:#356b4b;--subject-soft:#f1f6f1;--subject-border:#d5e3d7;--subject-ink:#28533a;--subject-soft-strong:#e5efe6}
+.app-shell[data-subject-theme="math"] .annual-plan-panel,.app-shell[data-subject-theme="physics"] .annual-plan-panel{border-left-color:var(--subject-accent)}
+.app-shell[data-subject-theme="math"] .annual-plan-panel .eyebrow-dark,.app-shell[data-subject-theme="physics"] .annual-plan-panel .eyebrow-dark{color:var(--subject-accent)}
+.app-shell[data-subject-theme="math"] .annual-plan-panel .unit-card,.app-shell[data-subject-theme="physics"] .annual-plan-panel .unit-card{border-top-color:var(--subject-border)}
+.app-shell[data-subject-theme="math"] .course-open span,.app-shell[data-subject-theme="math"] .unit-overview-open,.app-shell[data-subject-theme="math"] .text-action,.app-shell[data-subject-theme="physics"] .course-open span,.app-shell[data-subject-theme="physics"] .unit-overview-open,.app-shell[data-subject-theme="physics"] .text-action{color:var(--subject-accent)}
+.app-shell[data-subject-theme="math"] .unit-overview-card,.app-shell[data-subject-theme="physics"] .unit-overview-card{border-bottom-color:var(--subject-border)}
+.app-shell[data-subject-theme="math"] .progress-track,.app-shell[data-subject-theme="physics"] .progress-track{background:var(--subject-border)}
+.app-shell[data-subject-theme="math"] .progress-track>span,.app-shell[data-subject-theme="physics"] .progress-track>span{background:var(--subject-accent)}
+.app-shell[data-subject-theme="math"] .inline-create,.app-shell[data-subject-theme="physics"] .inline-create{background:var(--subject-soft);border-color:var(--subject-border)}
+.app-shell[data-subject-theme="math"] .add-icon-button,.app-shell[data-subject-theme="physics"] .add-icon-button{background:var(--subject-soft);border-color:var(--subject-border);color:var(--subject-accent)}
+.app-shell[data-subject-theme="math"] .add-icon-button:hover,.app-shell[data-subject-theme="physics"] .add-icon-button:hover{background:var(--subject-soft-strong)}
+.app-shell[data-subject-theme="math"] .status.done,.app-shell[data-subject-theme="physics"] .status.done{background:var(--subject-soft-strong);color:var(--subject-accent)}
+.app-shell[data-subject-theme="math"] .unit-lessons,.app-shell[data-subject-theme="physics"] .unit-lessons{border-left-color:var(--subject-border)}
+.app-shell[data-subject-theme="math"] .lesson-linked-materials,.app-shell[data-subject-theme="physics"] .lesson-linked-materials{border-top-color:var(--subject-border)}
+.app-shell[data-subject-theme="math"] .linked-material,.app-shell[data-subject-theme="physics"] .linked-material{color:var(--subject-ink)}
+.app-shell[data-subject-theme="math"] .annual-plan-text,.app-shell[data-subject-theme="physics"] .annual-plan-text{color:var(--subject-ink)}
+.app-shell[data-subject-theme="math"] .panel,.app-shell[data-subject-theme="physics"] .panel{border-color:var(--subject-border)}
+.app-shell[data-subject-theme="math"] .detail-hero,.app-shell[data-subject-theme="physics"] .detail-hero{border-top:3px solid var(--subject-accent)}
