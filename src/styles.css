@@ -1568,3 +1568,15 @@
 .assessment-start-form>.primary-button{margin-top:14px}
 @media(max-width:760px){.assessment-task-list{grid-template-columns:1fr}.assessment-form-grid{grid-template-columns:1fr}.assessment-exam-sheet{padding:22px 18px!important;min-height:650px}.assessment-exam-toolbar>div{flex-wrap:wrap}.assessment-exam-toolbar>div input:first-of-type{flex-basis:100%}}
 @media print{body:has(.assessment-exam-sheet) *{visibility:hidden!important}body:has(.assessment-exam-sheet) .assessment-exam-sheet,body:has(.assessment-exam-sheet) .assessment-exam-sheet *{visibility:visible!important}body:has(.assessment-exam-sheet) .assessment-exam-sheet{position:absolute;left:0;top:0;width:100%!important;box-shadow:none!important;border:0!important;margin:0!important}}
+
+.assessment-task-edit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px;border:1px solid #e4eae4;border-radius:7px;background:#f8faf8}
+.assessment-task-edit label,.assessment-table-editor label{display:grid;gap:4px;color:#68776c;font-size:10px;font-weight:650}
+.assessment-task-edit input,.assessment-table-editor input{min-width:0;width:100%;padding:7px;border:1px solid #dfe6df;border-radius:5px;background:#fff;font-size:11px}
+.assessment-table-editor>div{display:flex;gap:10px;margin-bottom:8px}
+.assessment-table-editor>div input{width:75px}
+.assessment-table-editor table{width:100%;border-collapse:collapse;table-layout:fixed}
+.assessment-table-editor td{padding:2px;border:1px solid #dce5dd}
+.assessment-table-editor td input{border:0;border-radius:0}
+.assessment-formula-preview{padding:10px;text-align:center;overflow-x:auto;background:#fff;border:1px solid #edf0ed;border-radius:5px}
+.assessment-imported-options{display:grid;gap:4px;padding:8px 10px;background:#f6f8f6;border-radius:5px;color:#4c5a50;font-size:11px}
+@media(max-width:600px){.assessment-task-edit{grid-template-columns:1fr}}
