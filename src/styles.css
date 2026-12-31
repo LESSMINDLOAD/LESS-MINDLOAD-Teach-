@@ -1620,6 +1620,8 @@
 .assessment-grade-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:11px}
 .assessment-grade-table th,.assessment-grade-table td{height:25px;border:1px solid #aebcaf;text-align:center}
 .assessment-grade-table th:first-child,.assessment-grade-table td:first-child{width:18%;text-align:left;padding-left:7px}
-.assessment-ending-fields{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding-top:5px;font-size:11px}
-.assessment-ending-fields span:last-child{text-align:right}
+.assessment-ending-fields{display:grid;grid-template-columns:1fr;gap:18px;padding-top:5px;font-size:13px}
+.assessment-ending-fields>div{display:grid;grid-template-rows:auto 38px;gap:5px}
+.assessment-ending-fields>div strong{font-size:13px;font-weight:600}
+.assessment-ending-fields>div i{display:block;width:100%;border-bottom:1px solid #59665d}
 @media print{.assessment-fixed-ending{break-inside:avoid!important;page-break-inside:avoid!important}}
