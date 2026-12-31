@@ -1672,3 +1672,9 @@
 .library-material-open{width:100%;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer;font:inherit}
 .library-material-open:hover{background:#f5f8f5;border-radius:9px}
 .library-material-action{margin-left:auto;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;color:#416b59;font-size:11px;font-weight:700}
+
+
+/* Kurse: gut sichtbarer Fachfarbstreifen */
+.course-list-row{display:flex;align-items:stretch;gap:12px;padding:13px 10px 13px 0}
+.course-color-stripe{display:block;flex:0 0 7px;align-self:stretch;min-height:54px;border-radius:0 5px 5px 0;background:var(--course-stripe)}
+.course-list-row .course-open{padding:4px 0}
