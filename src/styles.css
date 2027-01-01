@@ -1888,3 +1888,10 @@
  .assessment-module .assessment-grade-entry .edit-button{white-space:nowrap}
  .assessment-module .assessment-focus-panel{overflow-wrap:anywhere}
 }
+
+
+/* School-year selector in the global top bar */
+.school-year-switch{height:34px;max-width:112px;padding:0 9px;border:1px solid #dce5dd;border-radius:9px;background:#fff;color:#355b40;font:700 12px Inter,Arial,sans-serif;cursor:pointer}
+.school-year-add{width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #dce5dd;border-radius:9px;background:#f4f8f4;color:#356b4b;cursor:pointer}
+.school-year-switch:focus-visible,.school-year-add:focus-visible{outline:2px solid #477d58;outline-offset:2px}
+@media(max-width:720px){.topbar{gap:7px}.school-year-switch{max-width:88px;height:32px;font-size:11px;padding:0 5px}.school-year-add{width:32px;height:32px}.version-badge{font-size:10px}}
