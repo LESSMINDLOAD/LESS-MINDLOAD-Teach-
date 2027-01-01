@@ -1853,3 +1853,38 @@
 /* Stundenanzahl-Badge in der Reihenübersicht folgt der Fachsignatur */
 .app-shell[data-subject-theme="math"] .library-count{background:#fbf2f4!important;border-color:#ead3d9!important;color:#963b50!important}
 .app-shell[data-subject-theme="physics"] .library-count{background:#f1f6f1!important;border-color:#d5e3d7!important;color:#356b4b!important}
+
+
+/* Responsive gradebook: fit the available tablet/mobile viewport */
+.assessment-module{width:100%;max-width:100%;min-width:0;box-sizing:border-box;overflow-x:clip}
+.assessment-module *{box-sizing:border-box}
+.assessment-module .panel,.assessment-module .assessment-focus-panel,.assessment-module .assessment-entry-launcher{min-width:0;max-width:100%}
+.assessment-module .assessment-course-toolbar,.assessment-module .assessment-entry-grid,.assessment-module .assessment-entry-heading,.assessment-module .panel-heading-row{min-width:0;max-width:100%;flex-wrap:wrap}
+.assessment-module .assessment-table-wrap{display:block;width:100%;max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch}
+.assessment-module .assessment-table{width:100%;min-width:860px;table-layout:auto;border-collapse:collapse}
+.assessment-module .assessment-table th,.assessment-module .assessment-table td{white-space:nowrap}
+.assessment-module .assessment-grade-chips{display:flex;flex-wrap:wrap;gap:4px;min-width:0}
+.assessment-module .assessment-grade-entry{display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-width:0}
+.assessment-module .assessment-grade-entry input{width:74px;min-width:0;max-width:100%}
+.assessment-module input,.assessment-module select,.assessment-module textarea{max-width:100%;min-width:0}
+.assessment-module .form-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));min-width:0}
+.assessment-module .assessment-course-toolbar button{min-width:0;max-width:100%;white-space:normal}
+@media(max-width:900px){
+ .app-shell .course-grades-section,.app-shell .course-grades-section>.assessment-module{width:100%;max-width:100%;min-width:0}
+ .assessment-module .assessment-table-wrap{margin-inline:0;width:100%;max-width:100%;padding-bottom:6px}
+ .assessment-module .assessment-table{min-width:820px}
+}
+@media(max-width:600px){
+ .assessment-module .panel{padding:12px;}
+ .assessment-module .panel-heading-row{align-items:flex-start;gap:8px}
+ .assessment-module .panel-heading-row>h2,.assessment-module .panel-heading-row>div{min-width:0;max-width:100%}
+ .assessment-module .assessment-course-toolbar{display:grid;grid-template-columns:1fr;gap:7px}
+ .assessment-module .assessment-course-toolbar button{width:100%;justify-content:center}
+ .assessment-module .assessment-entry-grid{grid-template-columns:1fr!important}
+ .assessment-module .assessment-table{min-width:790px}
+ .assessment-module .assessment-table th,.assessment-module .assessment-table td{padding:6px 7px;font-size:10px}
+ .assessment-module .assessment-grade-chip{white-space:nowrap}
+ .assessment-module .assessment-grade-entry{flex-wrap:nowrap}
+ .assessment-module .assessment-grade-entry .edit-button{white-space:nowrap}
+ .assessment-module .assessment-focus-panel{overflow-wrap:anywhere}
+}
