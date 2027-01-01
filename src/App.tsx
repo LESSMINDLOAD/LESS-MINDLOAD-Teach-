@@ -36,7 +36,7 @@ const schoolYearStorageKey=(year:string)=>'less-mindload-school-year-'+year
 const sharedMaterialsKey='less-mindload-shared-materials-v1'
 const initialSchoolYear='2026/27'
 const readSchoolYears=():string[]=>{try{const saved=JSON.parse(localStorage.getItem(schoolYearsKey)||'[]');return Array.isArray(saved)&&saved.length?saved:[initialSchoolYear]}catch{return [initialSchoolYear]}}
-const readYearData=(year:string):Data=>{try{const raw=localStorage.getItem(schoolYearStorageKey(year))||(year===initialSchoolYear?localStorage.getItem(storageKey):null);const parsed=raw?JSON.parse(raw):{};const shared=JSON.parse(localStorage.getItem(sharedMaterialsKey)||'[]');return {...blank,...parsed,materials:Array.isArray(shared)&&shared.length?shared:(parsed.materials||[]),documents:parsed.documents||[],timetableSettings:{...defaultTimetableSettings,...parsed.timetableSettings}}}catch{return blank}}
+const readYearData=(year:string):Data=>{try{const raw=localStorage.getItem(schoolYearStorageKey(year))||(year===initialSchoolYear?localStorage.getItem(storageKey):null);const parsed=raw?JSON.parse(raw):{};const shared=JSON.parse(localStorage.getItem(sharedMaterialsKey)||'[]');return {...blank,...parsed,materials:Array.isArray(shared)?shared:(parsed.materials||[]),documents:parsed.documents||[],timetableSettings:{...defaultTimetableSettings,...parsed.timetableSettings}}}catch{return blank}}
 const uid=()=>Math.random().toString(36).slice(2)+Date.now().toString(36)
 const ds=(d:Date)=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')
 const fmt=(s:string)=>s?new Date(s+'T12:00:00').toLocaleDateString('de-DE'):'—'
