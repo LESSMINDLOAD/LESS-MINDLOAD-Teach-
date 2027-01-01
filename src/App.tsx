@@ -37,7 +37,7 @@ const sharedMaterialsKey='less-mindload-shared-materials-v1'
 const initialSchoolYear='2026/27'
 const readSchoolYears=():string[]=>{try{const saved=JSON.parse(localStorage.getItem(schoolYearsKey)||'[]');return Array.isArray(saved)&&saved.length?saved:[initialSchoolYear]}catch{return [initialSchoolYear]}}
 const readYearData=(year:string):Data=>{try{const raw=localStorage.getItem(schoolYearStorageKey(year))||(year===initialSchoolYear?localStorage.getItem(storageKey):null);const parsed=raw?JSON.parse(raw):{};const shared=JSON.parse(localStorage.getItem(sharedMaterialsKey)||'[]');return {...blank,...parsed,materials:Array.isArray(shared)?shared:(parsed.materials||[]),documents:parsed.documents||[],timetableSettings:{...defaultTimetableSettings,...parsed.timetableSettings}}}catch{return blank}}
-const readLibraryYears=()=>readSchoolYears().flatMap(year=>{try{const raw=localStorage.getItem(schoolYearStorageKey(year))||(year===initialSchoolYear?localStorage.getItem(storageKey):null);const parsed=raw?JSON.parse(raw):{};return [{year,courses:Array.isArray(parsed.courses)?parsed.courses:[],units:Array.isArray(parsed.units)?parsed.units:[],lessons:Array.isArray(parsed.lessons)?parsed.lessons:[]}]}catch{return []}})
+const readLibraryYears=(activeYear:string,activeData:Data):{year:string;courses:Course[];units:Unit[];lessons:Lesson[]}[]=>{const discovered=new Set<string>([...readSchoolYears(),activeYear]);for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i)||'';if(key.startsWith('less-mindload-school-year-'))discovered.add(key.slice('less-mindload-school-year-'.length))}return Array.from(discovered).sort().map(year=>{try{const raw=localStorage.getItem(schoolYearStorageKey(year))||(year===initialSchoolYear||year===activeYear?localStorage.getItem(storageKey):null);const parsed=raw?JSON.parse(raw) as Partial<Data>:{};const current=year===activeYear?activeData:null;return {year,courses:current?.courses?.length?current.courses:(Array.isArray(parsed.courses)?parsed.courses:[]),units:current?.units?.length?current.units:(Array.isArray(parsed.units)?parsed.units:[]),lessons:current?.lessons?.length?current.lessons:(Array.isArray(parsed.lessons)?parsed.lessons:[])}}catch{return {year,courses:[],units:[],lessons:[]}}})}
 const uid=()=>Math.random().toString(36).slice(2)+Date.now().toString(36)
 const ds=(d:Date)=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')
 const fmt=(s:string)=>s?new Date(s+'T12:00:00').toLocaleDateString('de-DE'):'—'
@@ -63,7 +63,7 @@ function App(){
  const [pendingMove,setPendingMove]=useState<{lessonId:string;date:string}|null>(null)
   const [unitTab,setUnitTab]=useState<'lessons'|'notes'|'tasks'|'experiments'|'assessments'>('lessons')
  const [librarySubject,setLibrarySubject]=useState('')
- const libraryYears=readLibraryYears()
+ const libraryYears=readLibraryYears(activeSchoolYear,data)
  const [material,setMaterial]=useState<Material>({id:'',title:'',kind:'Arbeitsblatt',lessonId:'',phaseId:'',fileName:''})
  useEffect(()=>{const {materials,...yearData}=data;localStorage.setItem(schoolYearStorageKey(activeSchoolYear),JSON.stringify(yearData));localStorage.setItem(sharedMaterialsKey,JSON.stringify(materials));localStorage.setItem(storageKey,JSON.stringify(data))},[data,activeSchoolYear])
  useEffect(()=>{localStorage.setItem(schoolYearsKey,JSON.stringify(schoolYears));localStorage.setItem('less-mindload-active-school-year',activeSchoolYear)},[schoolYears,activeSchoolYear])
